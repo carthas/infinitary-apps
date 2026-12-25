@@ -68,6 +68,24 @@ function stoppedWake(wake: TypedWake): TypedWake {
   return wake.facts.kind === "report" ? { ...wake, facts: { ...wake.facts, stopped: true } } : wake;
 }
 
+/**
+ * The filings of a turn that wake the first mate: each one they read
+ * unasked, and a program it started. A normal filing alone never does.
+ */
+export function wakingFilings(filed: TurnActs["filed"]): TurnActs["filed"] {
+  return filed.filter((entry) => entry.read || entry.program);
+}
+
+/** What the sort reads of a turn's filings. */
+export function filedFacts(
+  filed: TurnActs["filed"],
+): Pick<ReportSortFacts, "filedFollowups" | "filedToRead"> {
+  return {
+    filedFollowups: wakingFilings(filed).length > 0,
+    filedToRead: filed.some((entry) => entry.read),
+  };
+}
+
 /** The idle ladder's rule ids: its wakes are the host's own, never a report's. */
 const IDLE_RULES: ReadonlySet<string> = new Set<IdleRule>([
   "idle-nudge",
@@ -141,7 +159,7 @@ export class ReportSorting {
           !declared?.waitsOn?.length &&
           !declared?.files?.length &&
           !declared?.result &&
-          turn.filed.length === 0 &&
+          wakingFilings(turn.filed).length === 0 &&
           turn.withdrawn.length === 0
         )
           return;
@@ -318,10 +336,11 @@ export class ReportSorting {
         crewmate: task.crewmate,
         excerpt: capWithOverflow(kept?.text ?? report, "task-report"),
         ...(rule ? { rule } : {}),
-        filed: filed.map(({ key, title, blocks, program }) => ({
+        filed: filed.map(({ key, title, blocks, priority, program }) => ({
           key,
           title,
           blocks,
+          priority,
           ...(program ? { program } : {}),
         })),
         ...(waits.length > 0 ? { waits } : {}),
@@ -428,7 +447,7 @@ export class ReportSorting {
       request,
       report,
       at: this.core.now(),
-      filed: task.filedThisTurn.length,
+      filed: wakingFilings(task.filedThisTurn).length,
       withdrawn: task.withdrawnThisTurn.length,
       recovery: relayRecovery(declared),
     };
@@ -445,7 +464,7 @@ export class ReportSorting {
       }
       const sort = sortReport({
         ...this.core.ladder.witnesses(task.id, this.core.now()),
-        filedFollowups: turn.filed.length > 0,
+        ...filedFacts(turn.filed),
         finished: declared?.finished === true,
         needsFirstmate: true,
         recovery: stall !== undefined || recoveryWays !== undefined,
@@ -474,7 +493,7 @@ export class ReportSorting {
       relayed &&
       needsFirstmate === relayed.request &&
       report === relayed.report &&
-      filed.length === relayed.filed &&
+      wakingFilings(filed).length === relayed.filed &&
       turn.withdrawn.length === relayed.withdrawn &&
       relayed.recovery !== undefined &&
       relayRecovery(declared) === relayed.recovery &&
@@ -494,8 +513,12 @@ export class ReportSorting {
       if (sort.rule === "answer-up") this.core.options.inbox.recordOnce(task.id, ANSWER_UP_ONCE);
       if (sort.wake) this.core.hooks().notifyOp(wake, "crewmate-report", task.id);
     });
-    // Follow-ups it filed wake the first mate; the program still reads its answer.
-    if (programPart && (sort.rule === "program-part" || sort.rule === "filed-followups"))
+    // Follow-ups it filed wake the first mate; the program still reads its
+    // answer, unless what they outranked holds the part open.
+    if (
+      programPart &&
+      (sort.rule === "program-part" || (sort.rule === "filed-followups" && !sort.outranked))
+    )
       void this.core.crewPrograms.closeProgramPart(task.id);
   }
 
@@ -517,7 +540,7 @@ export class ReportSorting {
         (!record?.shape?.result_schema && !declared?.wait && !declared?.needsFirstmate));
     return {
       ...witnesses,
-      filedFollowups: turn.filed.length > 0,
+      ...filedFacts(turn.filed),
       internalStep: record?.shape?.internal_step === true,
       finished: declared?.finished === true,
       answerHeard: this.core.options.inbox.woken(task.id, ANSWER_UP_ONCE),
