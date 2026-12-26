@@ -12,6 +12,7 @@ import {
   dropUnderwayLine,
   dropWaitingLine,
   PIN_WORDS,
+  startAnywayAsk,
   taskStatusOf,
 } from "@infinitary/ui";
 import type { BoardColumn, BoardLane } from "./boardTiles";
@@ -37,7 +38,9 @@ type DropEffects = NonNullable<PanelTaskDetail["dropEffects"]>;
  *   or hold stands, and after asking once when it could start at once.
  * - Working is the record's Start: it asks once, and refuses blocked, held,
  *   parent, queued, started and closed work, except started work in the
- *   backlog, which it picks up again.
+ *   backlog, which it picks up again, and queued work that waits only for
+ *   a computer with room: the captain may start it there anyway, asked once
+ *   with that computer named.
  * - Waiting on you is never a target: only a ready decision
  *   puts a task there.
  * - Done brings the task's completion card forward while one is up; the
@@ -82,7 +85,10 @@ export function isUnstartedWork(
 /** A move that asks once on the tile where it landed: its sentence and its confirm button. */
 export type BoardAsk = {
   kind: "ask";
-  op: Extract<PanelTaskMove, "queue-task" | "start-task" | "drop-task" | "stop-task">;
+  op: Extract<
+    PanelTaskMove,
+    "queue-task" | "start-task" | "start-anyway" | "drop-task" | "stop-task"
+  >;
   sentence: string;
   confirm: string;
 };
@@ -258,6 +264,15 @@ export function boardMoveOf(
     };
   }
   if (task.startPolicy === "when-ready") {
+    const room = task.queueWait?.startNow;
+    if (room && task.moves?.["start-anyway"]?.ok) {
+      return {
+        kind: "ask",
+        op: "start-anyway",
+        sentence: startAnywayAsk(room),
+        confirm: BOARD_LABELS.START_NOW_LABEL,
+      };
+    }
     return {
       kind: "refused",
       text: m.nowPanelBoardMoveAlreadyQueued(),
@@ -373,6 +388,7 @@ export function boardDoneText(key: string, op: PanelTaskMove): string {
     case "start-again":
       return m.nowPanelBoardDoneStartedAgain({ key });
     case "start-task":
+    case "start-anyway":
       return m.nowPanelBoardDoneStarting({ key });
     case "continue-task":
       return m.nowPanelBoardDoneContinued({ key });

@@ -5601,6 +5601,7 @@
     <string name="phoneWorkspaceTabs">Záložky</string>
     <string name="placeAs">jako %1$s</string>
     <string name="placeChose">Režim „Automaticky“ vybral %1$s: může spustit tento projekt a měl volnou kapacitu ke spuštění.</string>
+    <string name="placeChoseAnyway">Režim „Automaticky“ vybral %1$s: žádný počítač neměl volnou kapacitu a úkol se spustil na vaše slovo.</string>
     <string name="placeChoseBeside">Režim „Automaticky“ vybral %1$s: může spustit tento projekt a měl volnou kapacitu ke spuštění. Úkol tak zůstal u svého výchozího úkolu %2$s, aniž by se změnila preference modelu.</string>
     <string name="placeChoseOneTask">Režim „Automaticky“ vybral %1$s: může spustit tento projekt. Dokud má macOS málo paměti, spouští se tam vždy jen jeden úkol.</string>
     <string name="placeDirectedAwayWait">Čeká, až se počítač %1$s vrátí, jak říká vaše trvalá zásada: „%2$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
@@ -6848,6 +6849,7 @@
     <string name="recordSourceGone">Tento dřívější zdroj už není k dispozici.</string>
     <string name="recordStart">Spustit</string>
     <string name="recordStartAgain">Spustit znovu</string>
+    <string name="recordStartNow">Spustit hned</string>
     <string name="recordStarted">Člen posádky %1$s začal pracovat.</string>
     <string name="recordStartedCrewmate">Člen posádky začal pracovat.</string>
     <string name="recordStartedCrewmateOn">Člen posádky začal pracovat na modelu %1$s.</string>
@@ -11556,6 +11558,7 @@
     <string name="taskHoldParts">otevřené části</string>
     <string name="taskHoldProof">důkaz doručení</string>
     <string name="taskHoldRetired">zadržení, které už neexistuje</string>
+    <string name="taskHoldRoomWait">čekání na volnou kapacitu</string>
     <string name="taskHoldStory">uložený příběh</string>
     <string name="taskHoldWaits">čekání na jinou práci</string>
     <string name="taskKeptAboutClosed">Úkol byl uzavřen dne %1$s.</string>
@@ -11584,6 +11587,7 @@
     <string name="taskMarkersAdded">Markery přidané k tomuto úkolu: %1$s.</string>
     <string name="taskMarkersRemoved">Markery odebrané z tohoto úkolu: %1$s.</string>
     <string name="taskMoveCrashHeld">Aplikace se během jeho kola dvakrát nečekaně ukončila, takže jak bude pokračovat, rozhodne váš první důstojník.</string>
+    <string name="taskMoveNoRoomWait">Nečeká na volnou kapacitu na počítači.</string>
     <string name="taskMoveWithFirstmate">Je u vašeho prvního důstojníka.</string>
     <string name="taskNextMoveCrewStopped">Jeho člen posádky ho před %1$s zastavil a přesunul do backlogu: %3$s. Čeká na: %2$s. Dokud se nespustí, nic se k posouzení nevrátí.</string>
     <string name="taskNextMoveFirstmateSilent">Váš první důstojník o tom dostal dvakrát zprávu a neodpověděl.</string>
@@ -11647,6 +11651,10 @@
     <string name="taskRecordRenewedTools">Přešel do nové konverzace, protože se změnily nástroje, se kterými začala ta předchozí. Předchozí konverzace zůstává zachována.</string>
     <string name="taskRecordRenewedUpdate">Přešel do nové konverzace, protože se aplikace aktualizovala. Předchozí konverzace zůstává zachována.</string>
     <string name="taskRecordStartAgainRoom">Znovu se spouští sám: předplatné, na kterém běží, teď má volný limit</string>
+    <string name="taskStartAnywayCritical">%1$s má kriticky málo paměti. Spuštění tohoto úkolu ho může zpomalit.</string>
+    <string name="taskStartAnywayMemory">%1$s má málo volné paměti. Spuštění tohoto úkolu ho může zpomalit.</string>
+    <string name="taskStartAnywayProcessor">%1$s je zaneprázdněný jinou prací. Spuštění tohoto úkolu ho může zpomalit.</string>
+    <string name="taskStartAnywayWarning">%1$s má málo paměti. Spuštění tohoto úkolu ho může zpomalit.</string>
     <string name="taskStartWaitsTag">Úkol %1$s zatím nelze spustit: spustí se, až některý z tagů jeho projektu bude obsahovat veškerou sloučenou práci, na kterou čeká.</string>
     <string name="taskStartWithFirstmate">Úkol %1$s už má váš první důstojník: udělá ho vlastními nástroji, takže ho žádný člen posádky nespouští.</string>
     <string name="taskStatusAnswerReady">Odpověď připravena</string>

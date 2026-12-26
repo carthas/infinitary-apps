@@ -5430,6 +5430,7 @@
     <string name="phoneWorkspaceTabs">Onglets</string>
     <string name="placeAs">sous l’utilisateur %1$s</string>
     <string name="placeChose">Automatique a choisi %1$s : il peut exécuter ce projet et avait de la place pour démarrer.</string>
+    <string name="placeChoseAnyway">Automatique a choisi %1$s : aucun ordinateur n’avait de place, et elle a démarré sur votre parole.</string>
     <string name="placeChoseBeside">Automatique a choisi %1$s : il peut exécuter ce projet et avait de la place pour démarrer. La tâche est ainsi restée à côté de sa base, %2$s, sans changer la préférence de modèle.</string>
     <string name="placeChoseOneTask">Automatique a choisi %1$s : il peut exécuter ce projet. Une seule tâche à la fois y démarre tant que macOS manque de mémoire.</string>
     <string name="placeDirectedAwayWait">En attente du retour de %1$s, comme le dit votre consigne permanente : « %2$s ». Le travail existant reste là où il a commencé.</string>
@@ -6622,6 +6623,7 @@
     <string name="recordSourceGone">Cette source historique n’est plus disponible.</string>
     <string name="recordStart">Démarrer</string>
     <string name="recordStartAgain">Redémarrer</string>
+    <string name="recordStartNow">Démarrer maintenant</string>
     <string name="recordStarted">%1$s a démarré.</string>
     <string name="recordStartedCrewmate">Un équipier a démarré.</string>
     <string name="recordStartedCrewmateOn">Un équipier a démarré avec %1$s.</string>
@@ -11214,6 +11216,7 @@
     <string name="taskHoldParts">les parties ouvertes</string>
     <string name="taskHoldProof">la preuve de livraison</string>
     <string name="taskHoldRetired">une retenue qui n’existe plus</string>
+    <string name="taskHoldRoomWait">l’attente de place</string>
     <string name="taskHoldStory">le récit enregistré</string>
     <string name="taskHoldWaits">les attentes</string>
     <string name="taskKeptAboutClosed">La tâche a été close le %1$s.</string>
@@ -11240,6 +11243,7 @@
     <string name="taskMarkersAdded">Marqueurs ajoutés à cette tâche : %1$s.</string>
     <string name="taskMarkersRemoved">Marqueurs retirés de cette tâche : %1$s.</string>
     <string name="taskMoveCrashHeld">L\'app s\'est arrêtée de façon inattendue deux fois pendant son tour, donc votre second choisit comment elle continue.</string>
+    <string name="taskMoveNoRoomWait">Elle n’attend pas de place sur un ordinateur.</string>
     <string name="taskMoveWithFirstmate">Elle est entre les mains de votre second.</string>
     <string name="taskNextMoveCrewStopped">Son équipier l’a arrêtée il y a %1$s et l’a déplacée dans Réserve : %3$s. Elle attend : %2$s, et rien ne retourne en revue avant qu’elle démarre.</string>
     <string name="taskNextMoveFirstmateSilent">Votre second a été prévenu deux fois et n’a pas répondu.</string>
@@ -11303,6 +11307,10 @@
     <string name="taskRecordRenewedTools">Elle est passée à une nouvelle conversation, car les outils avec lesquels la précédente avait commencé ont changé. La précédente est conservée.</string>
     <string name="taskRecordRenewedUpdate">Elle est passée à une nouvelle conversation, car l\'app a été mise à jour. La précédente est conservée.</string>
     <string name="taskRecordStartAgainRoom">Redémarre d’elle-même : un abonnement là où elle s’exécute a maintenant de la marge</string>
+    <string name="taskStartAnywayCritical">%1$s manque de mémoire à un niveau critique. Démarrer cette tâche peut ralentir l’ordinateur.</string>
+    <string name="taskStartAnywayMemory">%1$s a peu de mémoire libre. Démarrer cette tâche peut ralentir l’ordinateur.</string>
+    <string name="taskStartAnywayProcessor">%1$s est occupé par d’autres travaux. Démarrer cette tâche peut ralentir l’ordinateur.</string>
+    <string name="taskStartAnywayWarning">%1$s manque de mémoire. Démarrer cette tâche peut ralentir l’ordinateur.</string>
     <string name="taskStartWaitsTag">Impossible de démarrer %1$s pour l’instant : elle démarre dès qu’un des tags de son projet contient tout le travail fusionné qu’elle attend.</string>
     <string name="taskStartWithFirstmate">%1$s est déjà chez votre second : il fait le travail avec ses propres outils, donc aucun membre d’équipage ne la démarre.</string>
     <string name="taskStatusAnswerReady">Réponse prête</string>

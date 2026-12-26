@@ -5259,6 +5259,7 @@
     <string name="phoneWorkspaceTabs">Tabs</string>
     <string name="placeAs">als %1$s</string>
     <string name="placeChose">Automatisch hat die Aufgabe %1$s zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten.</string>
+    <string name="placeChoseAnyway">Automatisch hat die Aufgabe %1$s zugewiesen: Kein Computer hatte Platz, und sie ist auf dein Wort gestartet.</string>
     <string name="placeChoseBeside">Automatisch hat die Aufgabe %1$s zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten. So blieb die Aufgabe bei ihrer Grundlage %2$s, ohne die Modellpräferenz zu ändern.</string>
     <string name="placeChoseOneTask">Automatisch hat die Aufgabe %1$s zugewiesen: Dort läuft dieses Projekt. Solange macOS wenig Arbeitsspeicher hat, startet dort immer nur eine Aufgabe.</string>
     <string name="placeDirectedAwayWait">Wartet, bis %1$s zurück ist, wie deine dauerhafte Vorgabe sagt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
@@ -6396,6 +6397,7 @@
     <string name="recordSourceGone">Diese frühere Quelle ist nicht mehr verfügbar.</string>
     <string name="recordStart">Starten</string>
     <string name="recordStartAgain">Erneut starten</string>
+    <string name="recordStartNow">Jetzt starten</string>
     <string name="recordStarted">%1$s hat gestartet.</string>
     <string name="recordStartedCrewmate">Ein Crewmitglied hat gestartet.</string>
     <string name="recordStartedCrewmateOn">Ein Crewmitglied hat mit %1$s gestartet.</string>
@@ -10872,6 +10874,7 @@
     <string name="taskHoldParts">die offenen Teile</string>
     <string name="taskHoldProof">der Nachweis der Auslieferung</string>
     <string name="taskHoldRetired">ein Halt, den es nicht mehr gibt</string>
+    <string name="taskHoldRoomWait">das Warten auf Platz</string>
     <string name="taskHoldStory">die gespeicherte Geschichte</string>
     <string name="taskHoldWaits">das Warten auf andere Arbeit</string>
     <string name="taskKeptAboutClosed">Die Aufgabe wurde am %1$s abgeschlossen.</string>
@@ -10896,6 +10899,7 @@
     <string name="taskMarkersAdded">Marker an dieser Aufgabe hinzugefügt: %1$s.</string>
     <string name="taskMarkersRemoved">Marker von dieser Aufgabe entfernt: %1$s.</string>
     <string name="taskMoveCrashHeld">Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb entscheidet dein erster Offizier, wie es weitergeht.</string>
+    <string name="taskMoveNoRoomWait">Sie wartet nicht auf Platz auf einem Computer.</string>
     <string name="taskMoveWithFirstmate">Sie liegt bei deinem ersten Offizier.</string>
     <string name="taskNextMoveCrewStopped">Ihr Crewmitglied hat sie vor %1$s gestoppt und ins Backlog verschoben: %3$s. Sie wartet auf: %2$s, und nichts geht zurück ins Review, bis sie startet.</string>
     <string name="taskNextMoveFirstmateSilent">Dein erster Offizier wurde zweimal informiert und hat nicht geantwortet.</string>
@@ -10959,6 +10963,10 @@
     <string name="taskRecordRenewedTools">Sie läuft in einem neuen Gespräch weiter, weil sich die Werkzeuge geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.</string>
     <string name="taskRecordRenewedUpdate">Sie läuft in einem neuen Gespräch weiter, weil die App aktualisiert wurde. Das frühere bleibt erhalten.</string>
     <string name="taskRecordStartAgainRoom">Startet von selbst neu: Ein Abo dort, wo sie läuft, hat jetzt Platz</string>
+    <string name="taskStartAnywayCritical">%1$s hat kritisch wenig Arbeitsspeicher. Diese Aufgabe zu starten kann den Computer verlangsamen.</string>
+    <string name="taskStartAnywayMemory">%1$s hat wenig freien Arbeitsspeicher. Diese Aufgabe zu starten kann den Computer verlangsamen.</string>
+    <string name="taskStartAnywayProcessor">%1$s ist mit anderer Arbeit ausgelastet. Diese Aufgabe zu starten kann den Computer verlangsamen.</string>
+    <string name="taskStartAnywayWarning">%1$s hat wenig Arbeitsspeicher. Diese Aufgabe zu starten kann den Computer verlangsamen.</string>
     <string name="taskStartWaitsTag">%1$s kann noch nicht starten: Sie startet, sobald eines der Tags ihres Projekts die gesamte zusammengeführte Arbeit enthält, auf die sie wartet.</string>
     <string name="taskStartWithFirstmate">%1$s liegt schon bei deinem ersten Offizier: Er erledigt sie mit seinen eigenen Werkzeugen, daher startet sie kein Crewmitglied.</string>
     <string name="taskStatusAnswerReady">Antwort bereit</string>

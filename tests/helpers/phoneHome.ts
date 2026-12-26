@@ -89,7 +89,7 @@ import { pointSenderAtRelay, startPhonePushRelay } from "./phonePushRelay";
 import { CARD_RECORDINGS } from "./phoneRecordings";
 import { removeEveryDevice } from "./phoneRemove";
 import { raiseRevisedCard, reviseRevisedCard } from "./phoneRevisedCard";
-import { seedRowMoves, seedTalkFixture, seedTalkTags } from "./phoneRowMoves";
+import { rowMovesCommand, seedTalkFixture, seedTalkTags } from "./phoneRowMoves";
 import { phoneRunCardControls, phoneRunCardCrew } from "./phoneRunCard";
 import { phoneSceneFixture } from "./phoneScene";
 import { phoneSceneDrift } from "./phoneSceneDrift";
@@ -3019,11 +3019,6 @@ export async function startPhoneHome(
         case "POST task-list-op":
           result = updateTaskList(core.services.tasks, await controlBody(request));
           break;
-        case "POST row-moves-fixture":
-          result = await seedRowMoves(core.services.tasks, "phone-work", homeName, () =>
-            core.dispatch("inf:tasks:board", []),
-          );
-          break;
         case "POST row-moves-dropped":
           await until(() => core.services.tasks.get("row-moves")?.status === "dropped");
           result = { writes };
@@ -3112,7 +3107,7 @@ export async function startPhoneHome(
           result = { ok: true, before: { ...readings } };
           await removeEveryDevice(core, await controlBody(request));
           break;
-        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the heavy cards, the catch-up commands, the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures, the panels' runbook, app panel and press controls and the new cards answer every other request.
+        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the heavy cards, the catch-up commands, the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the row moves, the run card, the launch pictures, the panels' runbook, app panel and press controls and the new cards answer every other request.
         default:
           result = await phoneCrewCardCommand(core, `${request.method} ${command}`);
           result ??= await moveReach.command(`${request.method} ${command}`);
@@ -3127,6 +3122,7 @@ export async function startPhoneHome(
             (await secretUses.command(`${request.method} ${command}`));
           result ??= await projectFilterCommand(core, writes, until, command ?? "");
           result ??= await tasksRestCommand(core, command ?? "");
+          result ??= await rowMovesCommand(core, `${request.method} ${command}`, homeName);
           // INF-5531 piece 2's live card, and INF-14427's card to share, a vote and a note from its link, and its links.
           result ??=
             (await cardReads.command(`${request.method} ${command}`)) ??

@@ -4748,6 +4748,7 @@ public enum PhoneMessages {
     public static func `phoneWorkspaceTabs`() -> String { PhoneWords.format("phoneWorkspaceTabs", []) }
     public static func `placeAs`(`user`: String) -> String { PhoneWords.format("placeAs", [`user`]) }
     public static func `placeChose`(`computer`: String) -> String { PhoneWords.format("placeChose", [`computer`]) }
+    public static func `placeChoseAnyway`(`computer`: String) -> String { PhoneWords.format("placeChoseAnyway", [`computer`]) }
     public static func `placeChoseBeside`(`computer`: String, `task`: String) -> String { PhoneWords.format("placeChoseBeside", [`computer`, `task`]) }
     public static func `placeChoseOneTask`(`computer`: String) -> String { PhoneWords.format("placeChoseOneTask", [`computer`]) }
     public static func `placeDirectedAwayWait`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedAwayWait", [`computer`, `direction`]) }
@@ -5720,6 +5721,7 @@ public enum PhoneMessages {
     public static func `recordSourceGone`() -> String { PhoneWords.format("recordSourceGone", []) }
     public static func `recordStart`() -> String { PhoneWords.format("recordStart", []) }
     public static func `recordStartAgain`() -> String { PhoneWords.format("recordStartAgain", []) }
+    public static func `recordStartNow`() -> String { PhoneWords.format("recordStartNow", []) }
     public static func `recordStarted`(`who`: String) -> String { PhoneWords.format("recordStarted", [`who`]) }
     public static func `recordStartedCrewmate`() -> String { PhoneWords.format("recordStartedCrewmate", []) }
     public static func `recordStartedCrewmateOn`(`model`: String) -> String { PhoneWords.format("recordStartedCrewmateOn", [`model`]) }
@@ -9848,6 +9850,7 @@ public enum PhoneMessages {
     public static func `taskHoldParts`() -> String { PhoneWords.format("taskHoldParts", []) }
     public static func `taskHoldProof`() -> String { PhoneWords.format("taskHoldProof", []) }
     public static func `taskHoldRetired`() -> String { PhoneWords.format("taskHoldRetired", []) }
+    public static func `taskHoldRoomWait`() -> String { PhoneWords.format("taskHoldRoomWait", []) }
     public static func `taskHoldStory`() -> String { PhoneWords.format("taskHoldStory", []) }
     public static func `taskHoldWaits`() -> String { PhoneWords.format("taskHoldWaits", []) }
     public static func `taskKeptAboutClosed`(`closed`: String) -> String { PhoneWords.format("taskKeptAboutClosed", [`closed`]) }
@@ -9866,6 +9869,7 @@ public enum PhoneMessages {
     public static func `taskMarkersAdded`(`markers`: String) -> String { PhoneWords.format("taskMarkersAdded", [`markers`]) }
     public static func `taskMarkersRemoved`(`markers`: String) -> String { PhoneWords.format("taskMarkersRemoved", [`markers`]) }
     public static func `taskMoveCrashHeld`() -> String { PhoneWords.format("taskMoveCrashHeld", []) }
+    public static func `taskMoveNoRoomWait`() -> String { PhoneWords.format("taskMoveNoRoomWait", []) }
     public static func `taskMoveWithFirstmate`() -> String { PhoneWords.format("taskMoveWithFirstmate", []) }
     public static func `taskNextMoveCrewStopped`(`ago`: String, `until`: String, `why`: String) -> String { PhoneWords.format("taskNextMoveCrewStopped", [`ago`, `until`, `why`]) }
     public static func `taskNextMoveFirstmateSilent`() -> String { PhoneWords.format("taskNextMoveFirstmateSilent", []) }
@@ -9929,6 +9933,10 @@ public enum PhoneMessages {
     public static func `taskRecordRenewedTools`() -> String { PhoneWords.format("taskRecordRenewedTools", []) }
     public static func `taskRecordRenewedUpdate`() -> String { PhoneWords.format("taskRecordRenewedUpdate", []) }
     public static func `taskRecordStartAgainRoom`() -> String { PhoneWords.format("taskRecordStartAgainRoom", []) }
+    public static func `taskStartAnywayCritical`(`computer`: String) -> String { PhoneWords.format("taskStartAnywayCritical", [`computer`]) }
+    public static func `taskStartAnywayMemory`(`computer`: String) -> String { PhoneWords.format("taskStartAnywayMemory", [`computer`]) }
+    public static func `taskStartAnywayProcessor`(`computer`: String) -> String { PhoneWords.format("taskStartAnywayProcessor", [`computer`]) }
+    public static func `taskStartAnywayWarning`(`computer`: String) -> String { PhoneWords.format("taskStartAnywayWarning", [`computer`]) }
     public static func `taskStartWaitsTag`(`task`: String) -> String { PhoneWords.format("taskStartWaitsTag", [`task`]) }
     public static func `taskStartWithFirstmate`(`task`: String) -> String { PhoneWords.format("taskStartWithFirstmate", [`task`]) }
     public static func `taskStatusAnswerReady`() -> String { PhoneWords.format("taskStatusAnswerReady", []) }
@@ -15243,6 +15251,7 @@ extension PhoneWords {
         "phoneWorkspaceTabs": [],
         "placeAs": ["user"],
         "placeChose": ["computer"],
+        "placeChoseAnyway": ["computer"],
         "placeChoseBeside": ["computer", "task"],
         "placeChoseOneTask": ["computer"],
         "placeDirectedAwayWait": ["computer", "direction"],
@@ -16215,6 +16224,7 @@ extension PhoneWords {
         "recordSourceGone": [],
         "recordStart": [],
         "recordStartAgain": [],
+        "recordStartNow": [],
         "recordStarted": ["who"],
         "recordStartedCrewmate": [],
         "recordStartedCrewmateOn": ["model"],
@@ -20343,6 +20353,7 @@ extension PhoneWords {
         "taskHoldParts": [],
         "taskHoldProof": [],
         "taskHoldRetired": [],
+        "taskHoldRoomWait": [],
         "taskHoldStory": [],
         "taskHoldWaits": [],
         "taskKeptAboutClosed": ["closed"],
@@ -20361,6 +20372,7 @@ extension PhoneWords {
         "taskMarkersAdded": ["markers"],
         "taskMarkersRemoved": ["markers"],
         "taskMoveCrashHeld": [],
+        "taskMoveNoRoomWait": [],
         "taskMoveWithFirstmate": [],
         "taskNextMoveCrewStopped": ["ago", "until", "why"],
         "taskNextMoveFirstmateSilent": [],
@@ -20424,6 +20436,10 @@ extension PhoneWords {
         "taskRecordRenewedTools": [],
         "taskRecordRenewedUpdate": [],
         "taskRecordStartAgainRoom": [],
+        "taskStartAnywayCritical": ["computer"],
+        "taskStartAnywayMemory": ["computer"],
+        "taskStartAnywayProcessor": ["computer"],
+        "taskStartAnywayWarning": ["computer"],
         "taskStartWaitsTag": ["task"],
         "taskStartWithFirstmate": ["task"],
         "taskStatusAnswerReady": [],

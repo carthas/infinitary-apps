@@ -5601,6 +5601,7 @@
     <string name="phoneWorkspaceTabs">Вкладки</string>
     <string name="placeAs">как %1$s</string>
     <string name="placeChose">Автоматически выбран %1$s: на нём можно запустить этот проект, и там было место для старта.</string>
+    <string name="placeChoseAnyway">Автоматически выбран %1$s: места не было ни на одном компьютере, и задача запустилась по вашему слову.</string>
     <string name="placeChoseBeside">Автоматически выбран %1$s: на нём можно запустить этот проект, и там было место для старта. Так задача осталась рядом со своей основой, %2$s, без изменения предпочтения модели.</string>
     <string name="placeChoseOneTask">Автоматически выбран %1$s: на нём можно запустить этот проект. Пока macOS не хватает памяти, там запускается по одной задаче.</string>
     <string name="placeDirectedAwayWait">Ожидание возвращения компьютера %1$s, как сказано в вашем постоянном указании: «%2$s». Уже начатая работа остаётся там, где началась.</string>
@@ -6848,6 +6849,7 @@
     <string name="recordSourceGone">Этот исторический источник больше недоступен.</string>
     <string name="recordStart">Запустить</string>
     <string name="recordStartAgain">Запустить снова</string>
+    <string name="recordStartNow">Запустить сейчас</string>
     <string name="recordStarted">%1$s начал работу.</string>
     <string name="recordStartedCrewmate">Член экипажа начал работу.</string>
     <string name="recordStartedCrewmateOn">Член экипажа начал работу на модели %1$s.</string>
@@ -11556,6 +11558,7 @@
     <string name="taskHoldParts">открытые части</string>
     <string name="taskHoldProof">подтверждение доставки</string>
     <string name="taskHoldRetired">задержка, которой больше нет</string>
+    <string name="taskHoldRoomWait">ожидание места</string>
     <string name="taskHoldStory">сохранённая история</string>
     <string name="taskHoldWaits">ожидание другой работы</string>
     <string name="taskKeptAboutClosed">Задача закрыта %1$s.</string>
@@ -11584,6 +11587,7 @@
     <string name="taskMarkersAdded">К этой задаче добавлены маркеры: %1$s.</string>
     <string name="taskMarkersRemoved">С этой задачи сняты маркеры: %1$s.</string>
     <string name="taskMoveCrashHeld">Приложение дважды неожиданно остановилось во время её хода, поэтому ваш старпом решает, как она продолжится.</string>
+    <string name="taskMoveNoRoomWait">Она не ждёт места на компьютере.</string>
     <string name="taskMoveWithFirstmate">Задача у вашего старпома.</string>
     <string name="taskNextMoveCrewStopped">Член экипажа остановил её %1$s назад и перенёс в бэклог: %3$s. Она ждёт, пока %2$s, и ничего не вернётся на ревью, пока её не запустят.</string>
     <string name="taskNextMoveFirstmateSilent">Вашему старпому сообщили дважды, и он не ответил.</string>
@@ -11647,6 +11651,10 @@
     <string name="taskRecordRenewedTools">Она перешла в новый разговор, потому что изменились инструменты, с которыми начался прежний. Прежний разговор сохранён.</string>
     <string name="taskRecordRenewedUpdate">Она перешла в новый разговор, потому что приложение обновилось. Прежний разговор сохранён.</string>
     <string name="taskRecordStartAgainRoom">Запускается снова сама: у подписки там, где она работает, теперь есть запас</string>
+    <string name="taskStartAnywayCritical">На %1$s критически мало памяти. Запуск этой задачи может замедлить компьютер.</string>
+    <string name="taskStartAnywayMemory">На %1$s мало свободной памяти. Запуск этой задачи может замедлить компьютер.</string>
+    <string name="taskStartAnywayProcessor">%1$s загружен другой работой. Запуск этой задачи может замедлить компьютер.</string>
+    <string name="taskStartAnywayWarning">На %1$s мало памяти. Запуск этой задачи может замедлить компьютер.</string>
     <string name="taskStartWaitsTag">Пока нельзя запустить задачу %1$s: она запустится, как только один из тегов её проекта будет содержать всю слитую работу, которую она ждёт.</string>
     <string name="taskStartWithFirstmate">Задача %1$s уже у вашего старпома: он делает работу своими инструментами, поэтому член экипажа её не запускает.</string>
     <string name="taskStatusAnswerReady">Ответ готов</string>

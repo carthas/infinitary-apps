@@ -508,6 +508,7 @@
         "!src/core/silence/guardProcess.integration.test.ts",
         "!src/core/runbooks/cleanupProcessReads.integration.test.ts",
         "!src/core/orchestrator/automaticSignInWait.integration.test.ts",
+        "!src/core/orchestrator/starts.anyway.integration.test.ts",
         "!src/core/orchestrator/changePresentations.files.test.ts",
         "!src/core/orchestrator/captainOverrides.checks.test.ts",
         "!src/core/orchestrator/captainOverrides.mergeClick.test.ts",

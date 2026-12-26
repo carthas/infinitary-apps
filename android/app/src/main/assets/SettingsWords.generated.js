@@ -30402,6 +30402,11 @@ ${events}` : prompt;
      * memory"); absent when it had room.
      */
     oneTask: literal(true).optional(),
+    /**
+     * No computer had room, and the captain's word started it on this one
+     * (docs/routing.md, "Starting a task that waits for room"); absent otherwise.
+     */
+    anyway: literal(true).optional(),
     demand: demandSchema,
     model: modelSchema,
     acceptedFallback: boolean(),
@@ -30451,6 +30456,8 @@ ${events}` : prompt;
     preparationStarted: boolean().optional()
   });
   const placementWaitKindSchema = _enum(["model", "room", "other"]);
+  const roomShortSchema = _enum(["critical", "warning", "memory", "processor"]);
+  const roomStartSchema = object({ computer: string(), short: roomShortSchema });
   object({
     kind: placementWaitKindSchema,
     words: string(),
@@ -30462,7 +30469,9 @@ ${events}` : prompt;
      */
     said: saidPartSchema.optional(),
     /** When this kind of placement wait began; unchanged by fresh resource readings. */
-    since: number().optional()
+    since: number().optional(),
+    /** Where the captain's word starts it past the room wait; only a room wait carries one. */
+    start_now: roomStartSchema.optional()
   });
   object({
     from: string().min(1),

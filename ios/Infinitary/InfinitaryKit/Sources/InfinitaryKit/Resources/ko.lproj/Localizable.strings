@@ -4572,6 +4572,7 @@
 "phoneWorkspaceTabs" = "탭";
 "placeAs" = "%1$@(으)로";
 "placeChose" = "자동이 %1$@을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요.";
+"placeChoseAnyway" = "자동이 %1$@을(를) 골랐어요. 여유가 있는 컴퓨터가 없었지만 말씀하신 대로 시작했어요.";
 "placeChoseBeside" = "자동이 %1$@을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요. 모델 선호도는 바꾸지 않고 이 작업을 기반 작업 %2$@ 곁에 두었어요.";
 "placeChoseOneTask" = "자동이 %1$@을(를) 골랐어요. 이 프로젝트를 실행할 수 있어요. macOS의 메모리가 부족한 동안에는 그곳에서 작업이 한 번에 하나씩 시작돼요.";
 "placeDirectedAwayWait" = "지침에 따라 %1$@이(가) 돌아오기를 기다리는 중이에요: “%2$@”. 기존 작업은 시작한 곳에 그대로 있어요.";
@@ -5489,6 +5490,7 @@
 "recordSourceGone" = "이 이전 출처는 더 이상 볼 수 없어요.";
 "recordStart" = "시작";
 "recordStartAgain" = "다시 시작";
+"recordStartNow" = "지금 시작";
 "recordStarted" = "%1$@이(가) 시작했어요.";
 "recordStartedCrewmate" = "선원이 시작했어요.";
 "recordStartedCrewmateOn" = "선원이 %1$@(으)로 시작했어요.";
@@ -9503,6 +9505,7 @@
 "taskHoldParts" = "열린 부분";
 "taskHoldProof" = "전달 증명";
 "taskHoldRetired" = "더 이상 없는 보류";
+"taskHoldRoomWait" = "여유를 기다리는 대기";
 "taskHoldStory" = "저장된 스토리";
 "taskHoldWaits" = "다른 작업 대기";
 "taskKeptAboutClosed" = "작업은 %1$@에 끝났어요.";
@@ -9519,6 +9522,7 @@
 "taskMarkersAdded" = "이 작업에 마커를 붙였어요: %1$@.";
 "taskMarkersRemoved" = "이 작업에서 마커를 뗐어요: %1$@.";
 "taskMoveCrashHeld" = "이 작업의 턴 중에 앱이 예기치 않게 두 번 멈춰서, 어떻게 이어 갈지는 일등항해사가 정해요.";
+"taskMoveNoRoomWait" = "컴퓨터의 여유를 기다리고 있지 않아요.";
 "taskMoveWithFirstmate" = "일등항해사가 맡고 있어요.";
 "taskNextMoveCrewStopped" = "담당 선원이 %1$@ 전에 중지하고 백로그로 옮겼어요: %3$@. 기다리는 것: %2$@. 시작하기 전까지는 아무것도 검토로 돌아가지 않아요.";
 "taskNextMoveFirstmateSilent" = "일등항해사에게 두 번 알렸지만 답이 없었어요.";
@@ -9582,6 +9586,10 @@
 "taskRecordRenewedTools" = "이전 대화를 시작할 때의 도구가 바뀌어 새 대화로 옮겼어요. 이전 대화는 그대로 남아 있어요.";
 "taskRecordRenewedUpdate" = "앱이 업데이트되어 새 대화로 옮겼어요. 이전 대화는 그대로 남아 있어요.";
 "taskRecordStartAgainRoom" = "저절로 다시 시작해요: 실행되는 곳의 구독에 이제 여유가 있어요";
+"taskStartAnywayCritical" = "%1$@의 메모리가 위험할 만큼 부족해요. 이 작업을 시작하면 느려질 수 있어요.";
+"taskStartAnywayMemory" = "%1$@에 남은 메모리가 적어요. 이 작업을 시작하면 느려질 수 있어요.";
+"taskStartAnywayProcessor" = "%1$@이(가) 다른 일로 바빠요. 이 작업을 시작하면 느려질 수 있어요.";
+"taskStartAnywayWarning" = "%1$@의 메모리가 부족해요. 이 작업을 시작하면 느려질 수 있어요.";
 "taskStartWaitsTag" = "%1$@은(는) 아직 시작할 수 없어요. 기다리는 병합된 일을 프로젝트의 태그 하나가 모두 담게 되면 시작해요.";
 "taskStartWithFirstmate" = "%1$@은(는) 이미 일등항해사가 맡고 있어요. 자기 도구로 일하므로 크루가 시작하지 않아요.";
 "taskStatusAnswerReady" = "답변 준비됨";

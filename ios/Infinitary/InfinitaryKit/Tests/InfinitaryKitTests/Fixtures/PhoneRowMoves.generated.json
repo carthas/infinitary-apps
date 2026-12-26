@@ -54,6 +54,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": false,
             "text": "It has not started. Drop task drops it."
@@ -217,6 +221,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": false,
@@ -382,6 +390,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": false,
             "text": "It has not started. Drop task drops it."
@@ -540,6 +552,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": false,
@@ -701,6 +717,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": false,
             "text": "It has not started. Drop task drops it."
@@ -859,6 +879,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": false,
@@ -1020,6 +1044,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": false,
@@ -1186,6 +1214,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": true
@@ -1354,6 +1386,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": true
           },
@@ -1515,6 +1551,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": false,
             "text": "It has not started. Drop task drops it."
@@ -1674,6 +1714,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": false,
             "text": "It has not started. Drop task drops it."
@@ -1777,6 +1821,851 @@
       }
     },
     {
+      "name": "queued, waiting for room: warning",
+      "row": {
+        "id": "t-3130",
+        "key": "INF-3130",
+        "projectId": "p-har",
+        "parentId": null,
+        "kind": "work",
+        "title": "Weigh the anchor",
+        "goal": null,
+        "priority": 2,
+        "status": "open",
+        "activity": null,
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": null,
+        "model": null,
+        "tier": null,
+        "repo": null,
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1794018600000,
+        "updatedAt": 1794070740000,
+        "startedAt": null,
+        "closedAt": null,
+        "queueWait": {
+          "line": "Waiting for a computer with room",
+          "since": 1794070440000,
+          "startNow": {
+            "computer": "Harbour Mac",
+            "short": "warning"
+          }
+        },
+        "moves": {
+          "answer-done": {
+            "ok": false,
+            "text": "It has no answer ready."
+          },
+          "dismiss-question": {
+            "ok": false,
+            "text": "This is not a question."
+          },
+          "start-task": {
+            "ok": false,
+            "text": "It is queued. It starts by itself once nothing holds it."
+          },
+          "start-again": {
+            "ok": false,
+            "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": true
+          },
+          "stop-task": {
+            "ok": false,
+            "text": "It has not started. Drop task drops it."
+          },
+          "continue-task": {
+            "ok": false,
+            "text": "Only interrupted work continues."
+          },
+          "drop-task": {
+            "ok": true
+          },
+          "queue-task": {
+            "ok": false,
+            "text": "It is already queued."
+          },
+          "unqueue-task": {
+            "ok": true
+          },
+          "show-card": {
+            "ok": false,
+            "text": "It has no card to show."
+          }
+        }
+      },
+      "lane": "queued",
+      "menu": [
+        {
+          "id": "open",
+          "label": "Open record"
+        },
+        {
+          "id": "unqueue",
+          "label": "Back to backlog",
+          "detail": "Waits for your word again · at once",
+          "disabled": false,
+          "target": "backlog"
+        },
+        {
+          "id": "start",
+          "label": "Start now",
+          "detail": "Asks once · the record's Start",
+          "disabled": false,
+          "target": "working"
+        },
+        {
+          "id": "pin",
+          "label": "Pin",
+          "detail": "Keeps it at the top of Tasks · at once"
+        },
+        {
+          "separator": true
+        },
+        {
+          "id": "drop",
+          "label": "Drop task",
+          "detail": "Asks once",
+          "disabled": false,
+          "danger": true,
+          "target": "drop"
+        }
+      ],
+      "moves": {
+        "waiting": {
+          "kind": "refused",
+          "text": "Only a ready decision puts a task in Waiting on you."
+        },
+        "backlog": {
+          "kind": "now",
+          "op": "unqueue-task",
+          "text": "It now waits for your word. Its blockers and holds stay.",
+          "done": "INF-3130 moved to Backlog. It waits for your word; its blockers and holds stay."
+        },
+        "queued": {
+          "kind": "none",
+          "text": "Already here. The order follows priority and age, so this drop changes nothing."
+        },
+        "working": {
+          "kind": "ask",
+          "op": "start-anyway",
+          "sentence": "Harbour Mac is low on memory. Starting this task can slow it down.",
+          "confirm": "Start now"
+        },
+        "landed": {
+          "kind": "refused",
+          "text": "No merge card is up for it, so nothing can finish it from here."
+        },
+        "drop": {
+          "kind": "ask",
+          "op": "drop-task",
+          "sentence": "Drop INF-3130? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "confirm": "Drop task"
+        }
+      },
+      "rowStart": {
+        "label": "Start",
+        "reason": "It is queued. It starts by itself once nothing holds it."
+      },
+      "group": "queued",
+      "home": null,
+      "controls": {
+        "start": null,
+        "pin": "pin"
+      }
+    },
+    {
+      "name": "queued, waiting for room: critical",
+      "row": {
+        "id": "t-3131",
+        "key": "INF-3131",
+        "projectId": "p-har",
+        "parentId": null,
+        "kind": "work",
+        "title": "Weigh the anchor",
+        "goal": null,
+        "priority": 2,
+        "status": "open",
+        "activity": null,
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": null,
+        "model": null,
+        "tier": null,
+        "repo": null,
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1794018660000,
+        "updatedAt": 1794070740000,
+        "startedAt": null,
+        "closedAt": null,
+        "queueWait": {
+          "line": "Waiting for a computer with room",
+          "since": 1794070440000,
+          "startNow": {
+            "computer": "Harbour Mac",
+            "short": "critical"
+          }
+        },
+        "moves": {
+          "answer-done": {
+            "ok": false,
+            "text": "It has no answer ready."
+          },
+          "dismiss-question": {
+            "ok": false,
+            "text": "This is not a question."
+          },
+          "start-task": {
+            "ok": false,
+            "text": "It is queued. It starts by itself once nothing holds it."
+          },
+          "start-again": {
+            "ok": false,
+            "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": true
+          },
+          "stop-task": {
+            "ok": false,
+            "text": "It has not started. Drop task drops it."
+          },
+          "continue-task": {
+            "ok": false,
+            "text": "Only interrupted work continues."
+          },
+          "drop-task": {
+            "ok": true
+          },
+          "queue-task": {
+            "ok": false,
+            "text": "It is already queued."
+          },
+          "unqueue-task": {
+            "ok": true
+          },
+          "show-card": {
+            "ok": false,
+            "text": "It has no card to show."
+          }
+        }
+      },
+      "lane": "queued",
+      "menu": [
+        {
+          "id": "open",
+          "label": "Open record"
+        },
+        {
+          "id": "unqueue",
+          "label": "Back to backlog",
+          "detail": "Waits for your word again · at once",
+          "disabled": false,
+          "target": "backlog"
+        },
+        {
+          "id": "start",
+          "label": "Start now",
+          "detail": "Asks once · the record's Start",
+          "disabled": false,
+          "target": "working"
+        },
+        {
+          "id": "pin",
+          "label": "Pin",
+          "detail": "Keeps it at the top of Tasks · at once"
+        },
+        {
+          "separator": true
+        },
+        {
+          "id": "drop",
+          "label": "Drop task",
+          "detail": "Asks once",
+          "disabled": false,
+          "danger": true,
+          "target": "drop"
+        }
+      ],
+      "moves": {
+        "waiting": {
+          "kind": "refused",
+          "text": "Only a ready decision puts a task in Waiting on you."
+        },
+        "backlog": {
+          "kind": "now",
+          "op": "unqueue-task",
+          "text": "It now waits for your word. Its blockers and holds stay.",
+          "done": "INF-3131 moved to Backlog. It waits for your word; its blockers and holds stay."
+        },
+        "queued": {
+          "kind": "none",
+          "text": "Already here. The order follows priority and age, so this drop changes nothing."
+        },
+        "working": {
+          "kind": "ask",
+          "op": "start-anyway",
+          "sentence": "Harbour Mac is critically low on memory. Starting this task can slow it down.",
+          "confirm": "Start now"
+        },
+        "landed": {
+          "kind": "refused",
+          "text": "No merge card is up for it, so nothing can finish it from here."
+        },
+        "drop": {
+          "kind": "ask",
+          "op": "drop-task",
+          "sentence": "Drop INF-3131? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "confirm": "Drop task"
+        }
+      },
+      "rowStart": {
+        "label": "Start",
+        "reason": "It is queued. It starts by itself once nothing holds it."
+      },
+      "group": "queued",
+      "home": null,
+      "controls": {
+        "start": null,
+        "pin": "pin"
+      }
+    },
+    {
+      "name": "queued, waiting for room: memory",
+      "row": {
+        "id": "t-3132",
+        "key": "INF-3132",
+        "projectId": "p-har",
+        "parentId": null,
+        "kind": "work",
+        "title": "Weigh the anchor",
+        "goal": null,
+        "priority": 2,
+        "status": "open",
+        "activity": null,
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": null,
+        "model": null,
+        "tier": null,
+        "repo": null,
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1794018720000,
+        "updatedAt": 1794070740000,
+        "startedAt": null,
+        "closedAt": null,
+        "queueWait": {
+          "line": "Waiting for a computer with room",
+          "since": 1794070440000,
+          "startNow": {
+            "computer": "Harbour Mac",
+            "short": "memory"
+          }
+        },
+        "moves": {
+          "answer-done": {
+            "ok": false,
+            "text": "It has no answer ready."
+          },
+          "dismiss-question": {
+            "ok": false,
+            "text": "This is not a question."
+          },
+          "start-task": {
+            "ok": false,
+            "text": "It is queued. It starts by itself once nothing holds it."
+          },
+          "start-again": {
+            "ok": false,
+            "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": true
+          },
+          "stop-task": {
+            "ok": false,
+            "text": "It has not started. Drop task drops it."
+          },
+          "continue-task": {
+            "ok": false,
+            "text": "Only interrupted work continues."
+          },
+          "drop-task": {
+            "ok": true
+          },
+          "queue-task": {
+            "ok": false,
+            "text": "It is already queued."
+          },
+          "unqueue-task": {
+            "ok": true
+          },
+          "show-card": {
+            "ok": false,
+            "text": "It has no card to show."
+          }
+        }
+      },
+      "lane": "queued",
+      "menu": [
+        {
+          "id": "open",
+          "label": "Open record"
+        },
+        {
+          "id": "unqueue",
+          "label": "Back to backlog",
+          "detail": "Waits for your word again · at once",
+          "disabled": false,
+          "target": "backlog"
+        },
+        {
+          "id": "start",
+          "label": "Start now",
+          "detail": "Asks once · the record's Start",
+          "disabled": false,
+          "target": "working"
+        },
+        {
+          "id": "pin",
+          "label": "Pin",
+          "detail": "Keeps it at the top of Tasks · at once"
+        },
+        {
+          "separator": true
+        },
+        {
+          "id": "drop",
+          "label": "Drop task",
+          "detail": "Asks once",
+          "disabled": false,
+          "danger": true,
+          "target": "drop"
+        }
+      ],
+      "moves": {
+        "waiting": {
+          "kind": "refused",
+          "text": "Only a ready decision puts a task in Waiting on you."
+        },
+        "backlog": {
+          "kind": "now",
+          "op": "unqueue-task",
+          "text": "It now waits for your word. Its blockers and holds stay.",
+          "done": "INF-3132 moved to Backlog. It waits for your word; its blockers and holds stay."
+        },
+        "queued": {
+          "kind": "none",
+          "text": "Already here. The order follows priority and age, so this drop changes nothing."
+        },
+        "working": {
+          "kind": "ask",
+          "op": "start-anyway",
+          "sentence": "Harbour Mac has little spare memory. Starting this task can slow it down.",
+          "confirm": "Start now"
+        },
+        "landed": {
+          "kind": "refused",
+          "text": "No merge card is up for it, so nothing can finish it from here."
+        },
+        "drop": {
+          "kind": "ask",
+          "op": "drop-task",
+          "sentence": "Drop INF-3132? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "confirm": "Drop task"
+        }
+      },
+      "rowStart": {
+        "label": "Start",
+        "reason": "It is queued. It starts by itself once nothing holds it."
+      },
+      "group": "queued",
+      "home": null,
+      "controls": {
+        "start": null,
+        "pin": "pin"
+      }
+    },
+    {
+      "name": "queued, waiting for room: processor",
+      "row": {
+        "id": "t-3133",
+        "key": "INF-3133",
+        "projectId": "p-har",
+        "parentId": null,
+        "kind": "work",
+        "title": "Weigh the anchor",
+        "goal": null,
+        "priority": 2,
+        "status": "open",
+        "activity": null,
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": null,
+        "model": null,
+        "tier": null,
+        "repo": null,
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1794018780000,
+        "updatedAt": 1794070740000,
+        "startedAt": null,
+        "closedAt": null,
+        "queueWait": {
+          "line": "Waiting for a computer with room",
+          "since": 1794070440000,
+          "startNow": {
+            "computer": "Harbour Mac",
+            "short": "processor"
+          }
+        },
+        "moves": {
+          "answer-done": {
+            "ok": false,
+            "text": "It has no answer ready."
+          },
+          "dismiss-question": {
+            "ok": false,
+            "text": "This is not a question."
+          },
+          "start-task": {
+            "ok": false,
+            "text": "It is queued. It starts by itself once nothing holds it."
+          },
+          "start-again": {
+            "ok": false,
+            "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": true
+          },
+          "stop-task": {
+            "ok": false,
+            "text": "It has not started. Drop task drops it."
+          },
+          "continue-task": {
+            "ok": false,
+            "text": "Only interrupted work continues."
+          },
+          "drop-task": {
+            "ok": true
+          },
+          "queue-task": {
+            "ok": false,
+            "text": "It is already queued."
+          },
+          "unqueue-task": {
+            "ok": true
+          },
+          "show-card": {
+            "ok": false,
+            "text": "It has no card to show."
+          }
+        }
+      },
+      "lane": "queued",
+      "menu": [
+        {
+          "id": "open",
+          "label": "Open record"
+        },
+        {
+          "id": "unqueue",
+          "label": "Back to backlog",
+          "detail": "Waits for your word again · at once",
+          "disabled": false,
+          "target": "backlog"
+        },
+        {
+          "id": "start",
+          "label": "Start now",
+          "detail": "Asks once · the record's Start",
+          "disabled": false,
+          "target": "working"
+        },
+        {
+          "id": "pin",
+          "label": "Pin",
+          "detail": "Keeps it at the top of Tasks · at once"
+        },
+        {
+          "separator": true
+        },
+        {
+          "id": "drop",
+          "label": "Drop task",
+          "detail": "Asks once",
+          "disabled": false,
+          "danger": true,
+          "target": "drop"
+        }
+      ],
+      "moves": {
+        "waiting": {
+          "kind": "refused",
+          "text": "Only a ready decision puts a task in Waiting on you."
+        },
+        "backlog": {
+          "kind": "now",
+          "op": "unqueue-task",
+          "text": "It now waits for your word. Its blockers and holds stay.",
+          "done": "INF-3133 moved to Backlog. It waits for your word; its blockers and holds stay."
+        },
+        "queued": {
+          "kind": "none",
+          "text": "Already here. The order follows priority and age, so this drop changes nothing."
+        },
+        "working": {
+          "kind": "ask",
+          "op": "start-anyway",
+          "sentence": "Harbour Mac is busy with other work. Starting this task can slow it down.",
+          "confirm": "Start now"
+        },
+        "landed": {
+          "kind": "refused",
+          "text": "No merge card is up for it, so nothing can finish it from here."
+        },
+        "drop": {
+          "kind": "ask",
+          "op": "drop-task",
+          "sentence": "Drop INF-3133? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "confirm": "Drop task"
+        }
+      },
+      "rowStart": {
+        "label": "Start",
+        "reason": "It is queued. It starts by itself once nothing holds it."
+      },
+      "group": "queued",
+      "home": null,
+      "controls": {
+        "start": null,
+        "pin": "pin"
+      }
+    },
+    {
+      "name": "queued, waiting for something other than room",
+      "row": {
+        "id": "t-3134",
+        "key": "INF-3134",
+        "projectId": "p-har",
+        "parentId": null,
+        "kind": "work",
+        "title": "Weigh the kedge",
+        "goal": null,
+        "priority": 2,
+        "status": "open",
+        "activity": null,
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": null,
+        "model": null,
+        "tier": null,
+        "repo": null,
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1794018840000,
+        "updatedAt": 1794070740000,
+        "startedAt": null,
+        "closedAt": null,
+        "queueWait": {
+          "line": "Waiting for a computer with a sign-in",
+          "since": 1794070440000
+        },
+        "moves": {
+          "answer-done": {
+            "ok": false,
+            "text": "It has no answer ready."
+          },
+          "dismiss-question": {
+            "ok": false,
+            "text": "This is not a question."
+          },
+          "start-task": {
+            "ok": false,
+            "text": "It is queued. It starts by itself once nothing holds it."
+          },
+          "start-again": {
+            "ok": false,
+            "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
+          "stop-task": {
+            "ok": false,
+            "text": "It has not started. Drop task drops it."
+          },
+          "continue-task": {
+            "ok": false,
+            "text": "Only interrupted work continues."
+          },
+          "drop-task": {
+            "ok": true
+          },
+          "queue-task": {
+            "ok": false,
+            "text": "It is already queued."
+          },
+          "unqueue-task": {
+            "ok": true
+          },
+          "show-card": {
+            "ok": false,
+            "text": "It has no card to show."
+          }
+        }
+      },
+      "lane": "queued",
+      "menu": [
+        {
+          "id": "open",
+          "label": "Open record"
+        },
+        {
+          "id": "unqueue",
+          "label": "Back to backlog",
+          "detail": "Waits for your word again · at once",
+          "disabled": false,
+          "target": "backlog"
+        },
+        {
+          "id": "start",
+          "label": "Start now",
+          "detail": "It is already queued to start by itself. A drag cannot force a start.",
+          "disabled": true,
+          "target": "working"
+        },
+        {
+          "id": "pin",
+          "label": "Pin",
+          "detail": "Keeps it at the top of Tasks · at once"
+        },
+        {
+          "separator": true
+        },
+        {
+          "id": "drop",
+          "label": "Drop task",
+          "detail": "Asks once",
+          "disabled": false,
+          "danger": true,
+          "target": "drop"
+        }
+      ],
+      "moves": {
+        "waiting": {
+          "kind": "refused",
+          "text": "Only a ready decision puts a task in Waiting on you."
+        },
+        "backlog": {
+          "kind": "now",
+          "op": "unqueue-task",
+          "text": "It now waits for your word. Its blockers and holds stay.",
+          "done": "INF-3134 moved to Backlog. It waits for your word; its blockers and holds stay."
+        },
+        "queued": {
+          "kind": "none",
+          "text": "Already here. The order follows priority and age, so this drop changes nothing."
+        },
+        "working": {
+          "kind": "refused",
+          "text": "It is already queued to start by itself. A drag cannot force a start."
+        },
+        "landed": {
+          "kind": "refused",
+          "text": "No merge card is up for it, so nothing can finish it from here."
+        },
+        "drop": {
+          "kind": "ask",
+          "op": "drop-task",
+          "sentence": "Drop INF-3134? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "confirm": "Drop task"
+        }
+      },
+      "rowStart": {
+        "label": "Start",
+        "reason": "It is queued. It starts by itself once nothing holds it."
+      },
+      "group": "queued",
+      "home": null,
+      "controls": {
+        "start": null,
+        "pin": "pin"
+      }
+    },
+    {
       "name": "queued, starting",
       "row": {
         "id": "t-3112",
@@ -1834,6 +2723,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": false,
@@ -1991,6 +2884,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": false,
             "text": "It has not started. Drop task drops it."
@@ -2136,6 +3033,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": true
@@ -2287,6 +3188,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": true
@@ -2447,6 +3352,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": true
           },
@@ -2600,6 +3509,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": true
@@ -2755,6 +3668,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": true
           },
@@ -2903,6 +3820,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": true
@@ -3054,6 +3975,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": true
           },
@@ -3203,6 +4128,10 @@
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": true
           },
@@ -3340,6 +4269,10 @@
             "text": "This question waits for your choice."
           },
           "start-again": {
+            "ok": false,
+            "text": "This question waits for your choice."
+          },
+          "start-anyway": {
             "ok": false,
             "text": "This question waits for your choice."
           },
@@ -3488,6 +4421,10 @@
             "text": "This action waits for you, not a crewmate."
           },
           "start-again": {
+            "ok": false,
+            "text": "This action waits for you, not a crewmate."
+          },
+          "start-anyway": {
             "ok": false,
             "text": "This action waits for you, not a crewmate."
           },
@@ -3705,6 +4642,10 @@
           "start-again": {
             "ok": true
           },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
+          },
           "stop-task": {
             "ok": false,
             "text": "It cannot be stopped from here."
@@ -3920,6 +4861,10 @@
           "start-again": {
             "ok": false,
             "text": "Only dropped work without a replacement or parts starts again."
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": false,
@@ -4158,6 +5103,10 @@
           },
           "start-again": {
             "ok": true
+          },
+          "start-anyway": {
+            "ok": false,
+            "text": "It does not wait for room on a computer."
           },
           "stop-task": {
             "ok": false,

@@ -5088,6 +5088,7 @@
     <string name="phoneWorkspaceTabs">탭</string>
     <string name="placeAs">%1$s(으)로</string>
     <string name="placeChose">자동이 %1$s을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요.</string>
+    <string name="placeChoseAnyway">자동이 %1$s을(를) 골랐어요. 여유가 있는 컴퓨터가 없었지만 말씀하신 대로 시작했어요.</string>
     <string name="placeChoseBeside">자동이 %1$s을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요. 모델 선호도는 바꾸지 않고 이 작업을 기반 작업 %2$s 곁에 두었어요.</string>
     <string name="placeChoseOneTask">자동이 %1$s을(를) 골랐어요. 이 프로젝트를 실행할 수 있어요. macOS의 메모리가 부족한 동안에는 그곳에서 작업이 한 번에 하나씩 시작돼요.</string>
     <string name="placeDirectedAwayWait">지침에 따라 %1$s이(가) 돌아오기를 기다리는 중이에요: “%2$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
@@ -6170,6 +6171,7 @@
     <string name="recordSourceGone">이 이전 출처는 더 이상 볼 수 없어요.</string>
     <string name="recordStart">시작</string>
     <string name="recordStartAgain">다시 시작</string>
+    <string name="recordStartNow">지금 시작</string>
     <string name="recordStarted">%1$s이(가) 시작했어요.</string>
     <string name="recordStartedCrewmate">선원이 시작했어요.</string>
     <string name="recordStartedCrewmateOn">선원이 %1$s(으)로 시작했어요.</string>
@@ -10530,6 +10532,7 @@
     <string name="taskHoldParts">열린 부분</string>
     <string name="taskHoldProof">전달 증명</string>
     <string name="taskHoldRetired">더 이상 없는 보류</string>
+    <string name="taskHoldRoomWait">여유를 기다리는 대기</string>
     <string name="taskHoldStory">저장된 스토리</string>
     <string name="taskHoldWaits">다른 작업 대기</string>
     <string name="taskKeptAboutClosed">작업은 %1$s에 끝났어요.</string>
@@ -10552,6 +10555,7 @@
     <string name="taskMarkersAdded">이 작업에 마커를 붙였어요: %1$s.</string>
     <string name="taskMarkersRemoved">이 작업에서 마커를 뗐어요: %1$s.</string>
     <string name="taskMoveCrashHeld">이 작업의 턴 중에 앱이 예기치 않게 두 번 멈춰서, 어떻게 이어 갈지는 일등항해사가 정해요.</string>
+    <string name="taskMoveNoRoomWait">컴퓨터의 여유를 기다리고 있지 않아요.</string>
     <string name="taskMoveWithFirstmate">일등항해사가 맡고 있어요.</string>
     <string name="taskNextMoveCrewStopped">담당 선원이 %1$s 전에 중지하고 백로그로 옮겼어요: %3$s. 기다리는 것: %2$s. 시작하기 전까지는 아무것도 검토로 돌아가지 않아요.</string>
     <string name="taskNextMoveFirstmateSilent">일등항해사에게 두 번 알렸지만 답이 없었어요.</string>
@@ -10615,6 +10619,10 @@
     <string name="taskRecordRenewedTools">이전 대화를 시작할 때의 도구가 바뀌어 새 대화로 옮겼어요. 이전 대화는 그대로 남아 있어요.</string>
     <string name="taskRecordRenewedUpdate">앱이 업데이트되어 새 대화로 옮겼어요. 이전 대화는 그대로 남아 있어요.</string>
     <string name="taskRecordStartAgainRoom">저절로 다시 시작해요: 실행되는 곳의 구독에 이제 여유가 있어요</string>
+    <string name="taskStartAnywayCritical">%1$s의 메모리가 위험할 만큼 부족해요. 이 작업을 시작하면 느려질 수 있어요.</string>
+    <string name="taskStartAnywayMemory">%1$s에 남은 메모리가 적어요. 이 작업을 시작하면 느려질 수 있어요.</string>
+    <string name="taskStartAnywayProcessor">%1$s이(가) 다른 일로 바빠요. 이 작업을 시작하면 느려질 수 있어요.</string>
+    <string name="taskStartAnywayWarning">%1$s의 메모리가 부족해요. 이 작업을 시작하면 느려질 수 있어요.</string>
     <string name="taskStartWaitsTag">%1$s은(는) 아직 시작할 수 없어요. 기다리는 병합된 일을 프로젝트의 태그 하나가 모두 담게 되면 시작해요.</string>
     <string name="taskStartWithFirstmate">%1$s은(는) 이미 일등항해사가 맡고 있어요. 자기 도구로 일하므로 크루가 시작하지 않아요.</string>
     <string name="taskStatusAnswerReady">답변 준비됨</string>

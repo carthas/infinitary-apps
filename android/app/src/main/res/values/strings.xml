@@ -5259,6 +5259,7 @@
     <string name="phoneWorkspaceTabs">Tabs</string>
     <string name="placeAs">as %1$s</string>
     <string name="placeChose">Automatic chose %1$s: it can run this project and had room to start.</string>
+    <string name="placeChoseAnyway">Automatic chose %1$s: no computer had room, and it started on your word.</string>
     <string name="placeChoseBeside">Automatic chose %1$s: it can run this project and had room to start. This kept the task beside its basis, %2$s, without changing model preference.</string>
     <string name="placeChoseOneTask">Automatic chose %1$s: it can run this project. One task starts there at a time while macOS is short on memory.</string>
     <string name="placeDirectedAwayWait">Waiting for %1$s to come back, as your standing direction says: “%2$s”. Existing work stays where it started.</string>
@@ -6396,6 +6397,7 @@
     <string name="recordSourceGone">This historical source is no longer available.</string>
     <string name="recordStart">Start</string>
     <string name="recordStartAgain">Start again</string>
+    <string name="recordStartNow">Start now</string>
     <string name="recordStarted">%1$s started.</string>
     <string name="recordStartedCrewmate">A crewmate started.</string>
     <string name="recordStartedCrewmateOn">A crewmate started on %1$s.</string>
@@ -10872,6 +10874,7 @@
     <string name="taskHoldParts">the open parts</string>
     <string name="taskHoldProof">the delivery proof</string>
     <string name="taskHoldRetired">a retired hold</string>
+    <string name="taskHoldRoomWait">the wait for room</string>
     <string name="taskHoldStory">the saved story</string>
     <string name="taskHoldWaits">the waits</string>
     <string name="taskKeptAboutClosed">The task closed on %1$s.</string>
@@ -10896,6 +10899,7 @@
     <string name="taskMarkersAdded">Markers added to this task: %1$s.</string>
     <string name="taskMarkersRemoved">Markers taken off this task: %1$s.</string>
     <string name="taskMoveCrashHeld">The app stopped unexpectedly twice during its turn, so your first mate chooses how it goes on.</string>
+    <string name="taskMoveNoRoomWait">It does not wait for room on a computer.</string>
     <string name="taskMoveWithFirstmate">It is with your first mate.</string>
     <string name="taskNextMoveCrewStopped">Its crewmate stopped it %1$s ago and moved it to the backlog: %3$s. It waits until %2$s, and nothing returns to review until it starts.</string>
     <string name="taskNextMoveFirstmateSilent">Your first mate was told twice and did not answer.</string>
@@ -10959,6 +10963,10 @@
     <string name="taskRecordRenewedTools">It moved to a new conversation, because the tools its earlier one started with changed. The earlier one is kept.</string>
     <string name="taskRecordRenewedUpdate">It moved to a new conversation, because the app was updated. The earlier one is kept.</string>
     <string name="taskRecordStartAgainRoom">Starting again by itself: a subscription where it runs has room now</string>
+    <string name="taskStartAnywayCritical">%1$s is critically low on memory. Starting this task can slow it down.</string>
+    <string name="taskStartAnywayMemory">%1$s has little spare memory. Starting this task can slow it down.</string>
+    <string name="taskStartAnywayProcessor">%1$s is busy with other work. Starting this task can slow it down.</string>
+    <string name="taskStartAnywayWarning">%1$s is low on memory. Starting this task can slow it down.</string>
     <string name="taskStartWaitsTag">Cannot start %1$s yet: it starts once one of its project\'s tags holds all the merged work it waits on.</string>
     <string name="taskStartWithFirstmate">%1$s is with your first mate already: it does the work with its own tools, so no crewmate starts it.</string>
     <string name="taskStatusAnswerReady">Answer ready</string>

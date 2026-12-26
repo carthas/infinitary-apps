@@ -553,7 +553,7 @@ public enum PhoneRecordWords {
     public static let cards = PhoneMessages.`taskTabCards`()
     public static let activity = PhoneMessages.`taskTabActivity`()
     public static let crewmate = PhoneMessages.`taskTabCrewmate`()
-    public static let next = ["start": PhoneMessages.`recordStart`(), "try-again": PhoneMessages.`recordTryAgain`(), "starting": PhoneMessages.`recordStarting`(), "start-again": PhoneMessages.`recordStartAgain`(), "continue": PhoneMessages.`recordContinue`(), "show-card": PhoneMessages.`recordShowCard`(), "answer-done": PhoneMessages.`cardAnswerDone`()]
+    public static let next = ["start": PhoneMessages.`recordStart`(), "try-again": PhoneMessages.`recordTryAgain`(), "starting": PhoneMessages.`recordStarting`(), "start-anyway": PhoneMessages.`recordStartNow`(), "start-again": PhoneMessages.`recordStartAgain`(), "continue": PhoneMessages.`recordContinue`(), "show-card": PhoneMessages.`recordShowCard`(), "answer-done": PhoneMessages.`cardAnswerDone`()]
     public static let dropTask = PhoneMessages.`recordDropTask`()
     public static let dropCancel = PhoneMessages.`recordDropCancel`()
     public static let dropReviewStale = PhoneMessages.`recordDropReviewStale`()

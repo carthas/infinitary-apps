@@ -5943,6 +5943,7 @@
     <string name="phoneWorkspaceTabs">علامات التبويب</string>
     <string name="placeAs">باسم %1$s</string>
     <string name="placeChose">اختار التلقائي %1$s: يمكنه تشغيل هذا المشروع وكانت لديه سعة للبدء.</string>
+    <string name="placeChoseAnyway">اختار التلقائي %1$s: لم تتوفر سعة على أي حاسوب، وبدأت المهمة بكلمة منك.</string>
     <string name="placeChoseBeside">اختار التلقائي %1$s: يمكنه تشغيل هذا المشروع وكانت لديه سعة للبدء. وبهذا بقيت المهمة بجانب أساسها، %2$s، دون تغيير تفضيل النموذج.</string>
     <string name="placeChoseOneTask">اختار التلقائي %1$s: يمكنه تشغيل هذا المشروع. تبدأ عليه مهمة واحدة في كل مرة ما دامت ذاكرة macOS منخفضة.</string>
     <string name="placeDirectedAwayWait">في انتظار عودة %1$s كما يقول توجيهك الدائم: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
@@ -7300,6 +7301,7 @@
     <string name="recordSourceGone">لم يعد هذا المصدر التاريخي متاحًا.</string>
     <string name="recordStart">بدء</string>
     <string name="recordStartAgain">بدء من جديد</string>
+    <string name="recordStartNow">البدء الآن</string>
     <string name="recordStarted">بدأ %1$s.</string>
     <string name="recordStartedCrewmate">بدأ فرد من الطاقم.</string>
     <string name="recordStartedCrewmateOn">بدأ فرد من الطاقم باستخدام %1$s.</string>
@@ -12240,6 +12242,7 @@
     <string name="taskHoldParts">الأجزاء المفتوحة</string>
     <string name="taskHoldProof">إثبات التسليم</string>
     <string name="taskHoldRetired">تعليق لم يعد موجودًا</string>
+    <string name="taskHoldRoomWait">انتظار السعة</string>
     <string name="taskHoldStory">القصة المحفوظة</string>
     <string name="taskHoldWaits">انتظار العمل الآخر</string>
     <string name="taskKeptAboutClosed">أُغلقت المهمة في %1$s.</string>
@@ -12272,6 +12275,7 @@
     <string name="taskMarkersAdded">أُضيفت علامات إلى هذه المهمة: %1$s.</string>
     <string name="taskMarkersRemoved">أُزيلت علامات عن هذه المهمة: %1$s.</string>
     <string name="taskMoveCrashHeld">توقّف التطبيق فجأة مرتين أثناء دورها، لذا يختار نائب القبطان كيف تستمر.</string>
+    <string name="taskMoveNoRoomWait">إنها لا تنتظر سعة على حاسوب.</string>
     <string name="taskMoveWithFirstmate">إنها مع نائب القبطان.</string>
     <string name="taskNextMoveCrewStopped">أوقفها فرد الطاقم قبل %1$s ونقلها إلى المهام المؤجلة: %3$s. تنتظر: %2$s، ولا يعود شيء إلى المراجعة حتى تبدأ.</string>
     <string name="taskNextMoveFirstmateSilent">أُبلغ نائب القبطان مرتين ولم يرد.</string>
@@ -12335,6 +12339,10 @@
     <string name="taskRecordRenewedTools">انتقلت إلى محادثة جديدة لأن الأدوات التي بدأت بها المحادثة السابقة تغيّرت. المحادثة السابقة محفوظة.</string>
     <string name="taskRecordRenewedUpdate">انتقلت إلى محادثة جديدة لأن التطبيق حُدّث. المحادثة السابقة محفوظة.</string>
     <string name="taskRecordStartAgainRoom">تبدأ من تلقاء نفسها مجددًا: صار لدى اشتراك حيث تعمل متسع لها الآن</string>
+    <string name="taskStartAnywayCritical">ذاكرة %1$s منخفضة إلى حد حرج. قد يؤدي بدء هذه المهمة إلى إبطائه.</string>
+    <string name="taskStartAnywayMemory">الذاكرة المتاحة على %1$s قليلة. قد يؤدي بدء هذه المهمة إلى إبطائه.</string>
+    <string name="taskStartAnywayProcessor">%1$s مشغول بعمل آخر. قد يؤدي بدء هذه المهمة إلى إبطائه.</string>
+    <string name="taskStartAnywayWarning">ذاكرة %1$s منخفضة. قد يؤدي بدء هذه المهمة إلى إبطائه.</string>
     <string name="taskStartWaitsTag">لا يمكن بدء %1$s بعد: تبدأ حين يحمل أحد وسوم مشروعها كل العمل المدمج الذي تنتظره.</string>
     <string name="taskStartWithFirstmate">%1$s لدى نائب القبطان الآن: يعمل عليها بأدواته، فلا يبدؤها أي فرد من الطاقم.</string>
     <string name="taskStatusAnswerReady">الإجابة جاهزة</string>

@@ -5601,6 +5601,7 @@
     <string name="phoneWorkspaceTabs">Zakładki</string>
     <string name="placeAs">jako %1$s</string>
     <string name="placeChose">Automatycznie wybrano %1$s: można na nim uruchomić ten projekt i było miejsce na start.</string>
+    <string name="placeChoseAnyway">Automatycznie wybrano %1$s: żaden komputer nie miał miejsca, a zadanie uruchomiło się na twoje słowo.</string>
     <string name="placeChoseBeside">Automatycznie wybrano %1$s: można na nim uruchomić ten projekt i było miejsce na start. Dzięki temu zadanie zostało obok swojej podstawy, %2$s, bez zmiany preferencji modelu.</string>
     <string name="placeChoseOneTask">Automatycznie wybrano %1$s: można na nim uruchomić ten projekt. Gdy macOS ma mało pamięci, uruchamia się tam jedno zadanie naraz.</string>
     <string name="placeDirectedAwayWait">Oczekiwanie na powrót komputera %1$s, zgodnie z twoją stałą wytyczną: „%2$s”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
@@ -6848,6 +6849,7 @@
     <string name="recordSourceGone">To historyczne źródło nie jest już dostępne.</string>
     <string name="recordStart">Uruchom</string>
     <string name="recordStartAgain">Uruchom ponownie</string>
+    <string name="recordStartNow">Uruchom teraz</string>
     <string name="recordStarted">%1$s rozpoczął pracę.</string>
     <string name="recordStartedCrewmate">Członek załogi rozpoczął pracę.</string>
     <string name="recordStartedCrewmateOn">Członek załogi rozpoczął pracę na modelu %1$s.</string>
@@ -11556,6 +11558,7 @@
     <string name="taskHoldParts">otwarte części</string>
     <string name="taskHoldProof">potwierdzenie dostarczenia</string>
     <string name="taskHoldRetired">blokada, której już nie ma</string>
+    <string name="taskHoldRoomWait">oczekiwanie na miejsce</string>
     <string name="taskHoldStory">zapisany opis zmiany</string>
     <string name="taskHoldWaits">oczekiwanie na inną pracę</string>
     <string name="taskKeptAboutClosed">Zadanie zamknięto %1$s.</string>
@@ -11584,6 +11587,7 @@
     <string name="taskMarkersAdded">Znaczniki dodane do tego zadania: %1$s.</string>
     <string name="taskMarkersRemoved">Znaczniki zdjęte z tego zadania: %1$s.</string>
     <string name="taskMoveCrashHeld">Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc o dalszym ciągu decyduje twój pierwszy oficer.</string>
+    <string name="taskMoveNoRoomWait">Nie czeka na miejsce na komputerze.</string>
     <string name="taskMoveWithFirstmate">Jest u twojego pierwszego oficera.</string>
     <string name="taskNextMoveCrewStopped">Członek załogi zatrzymał je %1$s temu i przeniósł do backlogu: %3$s. Czeka na: %2$s, a do recenzji nic nie wróci, dopóki się nie uruchomi.</string>
     <string name="taskNextMoveFirstmateSilent">Twój pierwszy oficer został powiadomiony dwa razy i nie odpowiedział.</string>
@@ -11647,6 +11651,10 @@
     <string name="taskRecordRenewedTools">Przeszło do nowej rozmowy, ponieważ zmieniły się narzędzia, z którymi zaczęła się wcześniejsza. Wcześniejsza rozmowa jest zachowana.</string>
     <string name="taskRecordRenewedUpdate">Przeszło do nowej rozmowy, ponieważ aplikacja została zaktualizowana. Wcześniejsza rozmowa jest zachowana.</string>
     <string name="taskRecordStartAgainRoom">Uruchamia się ponownie sama: subskrypcja tam, gdzie działa, ma teraz zapas</string>
+    <string name="taskStartAnywayCritical">%1$s ma krytycznie mało pamięci. Uruchomienie tego zadania może spowolnić ten komputer.</string>
+    <string name="taskStartAnywayMemory">%1$s ma mało wolnej pamięci. Uruchomienie tego zadania może spowolnić ten komputer.</string>
+    <string name="taskStartAnywayProcessor">%1$s wykonuje dużo innej pracy. Uruchomienie tego zadania może spowolnić ten komputer.</string>
+    <string name="taskStartAnywayWarning">%1$s ma mało pamięci. Uruchomienie tego zadania może spowolnić ten komputer.</string>
     <string name="taskStartWaitsTag">Nie można jeszcze uruchomić zadania %1$s: uruchomi się, gdy jeden z tagów jego projektu obejmie całą scaloną pracę, na którą ono czeka.</string>
     <string name="taskStartWithFirstmate">Zadaniem %1$s zajmuje się już twój pierwszy oficer: wykonuje pracę własnymi narzędziami, więc nie uruchamia go żaden członek załogi.</string>
     <string name="taskStatusAnswerReady">Odpowiedź gotowa</string>

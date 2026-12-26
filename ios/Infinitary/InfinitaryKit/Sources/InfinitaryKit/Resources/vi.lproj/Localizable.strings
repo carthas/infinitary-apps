@@ -4572,6 +4572,7 @@
 "phoneWorkspaceTabs" = "Thẻ mục";
 "placeAs" = "dưới tên người dùng %1$@";
 "placeChose" = "Tự động đã chọn %1$@: máy có thể chạy dự án này và còn chỗ để bắt đầu.";
+"placeChoseAnyway" = "Tự động đã chọn %1$@: không máy tính nào còn chỗ và tác vụ đã bắt đầu theo lời bạn.";
 "placeChoseBeside" = "Tự động đã chọn %1$@: máy có thể chạy dự án này và còn chỗ để bắt đầu. Nhờ vậy tác vụ ở cạnh tác vụ gốc %2$@ mà không đổi ưu tiên mô hình.";
 "placeChoseOneTask" = "Tự động đã chọn %1$@: máy có thể chạy dự án này. Mỗi lần chỉ một tác vụ bắt đầu ở đó khi macOS còn ít bộ nhớ.";
 "placeDirectedAwayWait" = "Đang chờ %1$@ quay lại, theo chỉ dẫn cố định của bạn: “%2$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
@@ -5489,6 +5490,7 @@
 "recordSourceGone" = "Nguồn lịch sử này không còn khả dụng.";
 "recordStart" = "Bắt đầu";
 "recordStartAgain" = "Bắt đầu lại";
+"recordStartNow" = "Bắt đầu ngay";
 "recordStarted" = "%1$@ đã bắt đầu.";
 "recordStartedCrewmate" = "Một thủy thủ đã bắt đầu.";
 "recordStartedCrewmateOn" = "Một thủy thủ đã bắt đầu trên %1$@.";
@@ -9501,6 +9503,7 @@
 "taskHoldParts" = "các phần đang mở";
 "taskHoldProof" = "bằng chứng bàn giao";
 "taskHoldRetired" = "một mục tạm giữ không còn dùng";
+"taskHoldRoomWait" = "việc chờ chỗ trống";
 "taskHoldStory" = "bản mô tả đã lưu";
 "taskHoldWaits" = "các mục đang chờ";
 "taskKeptAboutClosed" = "Tác vụ đã đóng vào %1$@.";
@@ -9517,6 +9520,7 @@
 "taskMarkersAdded" = "Đã gắn mã đánh dấu cho tác vụ này: %1$@.";
 "taskMarkersRemoved" = "Đã gỡ mã đánh dấu khỏi tác vụ này: %1$@.";
 "taskMoveCrashHeld" = "Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên thuyền phó của bạn chọn cách tiếp tục.";
+"taskMoveNoRoomWait" = "Tác vụ không chờ chỗ trống trên máy tính.";
 "taskMoveWithFirstmate" = "Tác vụ đang ở chỗ thuyền phó của bạn.";
 "taskNextMoveCrewStopped" = "Thủy thủ của tác vụ đã dừng nó %1$@ trước và chuyển về Kho chờ: %3$@. Đang chờ: %2$@, và không có gì quay lại rà soát cho đến khi nó bắt đầu.";
 "taskNextMoveFirstmateSilent" = "Thuyền phó của bạn đã được báo hai lần và không trả lời.";
@@ -9580,6 +9584,10 @@
 "taskRecordRenewedTools" = "Tác vụ đã chuyển sang cuộc trò chuyện mới vì các công cụ có từ khi cuộc trò chuyện trước bắt đầu đã thay đổi. Cuộc trò chuyện trước vẫn được giữ lại.";
 "taskRecordRenewedUpdate" = "Tác vụ đã chuyển sang cuộc trò chuyện mới vì ứng dụng đã được cập nhật. Cuộc trò chuyện trước vẫn được giữ lại.";
 "taskRecordStartAgainRoom" = "Tự khởi chạy lại: một gói đăng ký nơi nó chạy giờ đã còn hạn mức";
+"taskStartAnywayCritical" = "%1$@ còn cực ít bộ nhớ. Bắt đầu tác vụ này có thể làm máy chậm lại.";
+"taskStartAnywayMemory" = "%1$@ còn ít bộ nhớ trống. Bắt đầu tác vụ này có thể làm máy chậm lại.";
+"taskStartAnywayProcessor" = "%1$@ đang bận việc khác. Bắt đầu tác vụ này có thể làm máy chậm lại.";
+"taskStartAnywayWarning" = "%1$@ còn ít bộ nhớ. Bắt đầu tác vụ này có thể làm máy chậm lại.";
 "taskStartWaitsTag" = "Chưa thể khởi chạy %1$@: tác vụ sẽ khởi chạy khi một tag của dự án chứa tất cả công việc đã gộp mà nó đang chờ.";
 "taskStartWithFirstmate" = "%1$@ đã ở chỗ thuyền phó của bạn: thuyền phó tự thực hiện bằng các công cụ của mình, nên không có thủy thủ nào khởi chạy nó.";
 "taskStatusAnswerReady" = "Đã có câu trả lời";

@@ -5088,6 +5088,7 @@
     <string name="phoneWorkspaceTabs">タブ</string>
     <string name="placeAs">\u0020%1$s として</string>
     <string name="placeChose">自動は %1$s を選びました。このプロジェクトを実行でき、開始する余裕がありました。</string>
+    <string name="placeChoseAnyway">自動は %1$s を選びました。余裕のあるコンピューターはありませんでしたが、あなたの指示で開始しました。</string>
     <string name="placeChoseBeside">自動は %1$s を選びました。このプロジェクトを実行でき、開始する余裕がありました。これにより、モデルの優先順位を変えずに、このタスクを元になったタスク %2$s のそばに置きました。</string>
     <string name="placeChoseOneTask">自動は %1$s を選びました。このプロジェクトを実行できます。macOS のメモリが不足している間、そこで開始するタスクは一度に 1 件です。</string>
     <string name="placeDirectedAwayWait">方針どおり %1$s が戻るのを待っています:「%2$s」。既存の作業は始まった場所に残ります。</string>
@@ -6170,6 +6171,7 @@
     <string name="recordSourceGone">この過去の出典はもう利用できません。</string>
     <string name="recordStart">開始</string>
     <string name="recordStartAgain">もう一度開始</string>
+    <string name="recordStartNow">今すぐ開始</string>
     <string name="recordStarted">%1$s が開始しました。</string>
     <string name="recordStartedCrewmate">乗組員が開始しました。</string>
     <string name="recordStartedCrewmateOn">乗組員が %1$s で開始しました。</string>
@@ -10530,6 +10532,7 @@
     <string name="taskHoldParts">未完了のパート</string>
     <string name="taskHoldProof">完了の証明</string>
     <string name="taskHoldRetired">廃止された項目</string>
+    <string name="taskHoldRoomWait">余裕ができるまでの待機</string>
     <string name="taskHoldStory">保存したストーリー</string>
     <string name="taskHoldWaits">ほかの作業の待ち</string>
     <string name="taskKeptAboutClosed">タスクは%1$sに終了しました。</string>
@@ -10552,6 +10555,7 @@
     <string name="taskMarkersAdded">このタスクにマーカーを付けました: %1$s。</string>
     <string name="taskMarkersRemoved">このタスクからマーカーを外しました: %1$s。</string>
     <string name="taskMoveCrashHeld">このタスクのターン中にアプリが予期せず2回停止したため、続け方は一等航海士が選びます。</string>
+    <string name="taskMoveNoRoomWait">コンピューターの余裕を待っている状態ではありません。</string>
     <string name="taskMoveWithFirstmate">一等航海士が担当しています。</string>
     <string name="taskNextMoveCrewStopped">担当の乗組員が %1$s 前に停止し、バックログに移動しました: %3$s。待っているもの: %2$s。開始されるまで、何もレビューに戻りません。</string>
     <string name="taskNextMoveFirstmateSilent">一等航海士に 2 回伝えましたが、応答がありませんでした。</string>
@@ -10615,6 +10619,10 @@
     <string name="taskRecordRenewedTools">以前の会話の開始時からツールが変わったため、新しい会話に移りました。以前の会話は残っています。</string>
     <string name="taskRecordRenewedUpdate">アプリがアップデートされたため、新しい会話に移りました。以前の会話は残っています。</string>
     <string name="taskRecordStartAgainRoom">自動でもう一度開始します：実行先のサブスクリプションに余裕ができました</string>
+    <string name="taskStartAnywayCritical">%1$s のメモリが危険なほど不足しています。このタスクを開始すると、動作が遅くなることがあります。</string>
+    <string name="taskStartAnywayMemory">%1$s の空きメモリはわずかです。このタスクを開始すると、動作が遅くなることがあります。</string>
+    <string name="taskStartAnywayProcessor">%1$s はほかの作業で混み合っています。このタスクを開始すると、動作が遅くなることがあります。</string>
+    <string name="taskStartAnywayWarning">%1$s のメモリが不足しています。このタスクを開始すると、動作が遅くなることがあります。</string>
     <string name="taskStartWaitsTag">%1$s はまだ開始できません。待っているマージ済みの作業すべてをプロジェクトのいずれかのタグが含んだときに開始します。</string>
     <string name="taskStartWithFirstmate">%1$s はすでに一等航海士が担当しています。自分のツールで作業するので、クルーは開始しません。</string>
     <string name="taskStatusAnswerReady">回答の準備完了</string>

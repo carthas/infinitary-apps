@@ -4572,6 +4572,7 @@
 "phoneWorkspaceTabs" = "Zakładki";
 "placeAs" = "jako %1$@";
 "placeChose" = "Automatycznie wybrano %1$@: można na nim uruchomić ten projekt i było miejsce na start.";
+"placeChoseAnyway" = "Automatycznie wybrano %1$@: żaden komputer nie miał miejsca, a zadanie uruchomiło się na twoje słowo.";
 "placeChoseBeside" = "Automatycznie wybrano %1$@: można na nim uruchomić ten projekt i było miejsce na start. Dzięki temu zadanie zostało obok swojej podstawy, %2$@, bez zmiany preferencji modelu.";
 "placeChoseOneTask" = "Automatycznie wybrano %1$@: można na nim uruchomić ten projekt. Gdy macOS ma mało pamięci, uruchamia się tam jedno zadanie naraz.";
 "placeDirectedAwayWait" = "Oczekiwanie na powrót komputera %1$@, zgodnie z twoją stałą wytyczną: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
@@ -5489,6 +5490,7 @@
 "recordSourceGone" = "To historyczne źródło nie jest już dostępne.";
 "recordStart" = "Uruchom";
 "recordStartAgain" = "Uruchom ponownie";
+"recordStartNow" = "Uruchom teraz";
 "recordStarted" = "%1$@ rozpoczął pracę.";
 "recordStartedCrewmate" = "Członek załogi rozpoczął pracę.";
 "recordStartedCrewmateOn" = "Członek załogi rozpoczął pracę na modelu %1$@.";
@@ -9501,6 +9503,7 @@
 "taskHoldParts" = "otwarte części";
 "taskHoldProof" = "potwierdzenie dostarczenia";
 "taskHoldRetired" = "blokada, której już nie ma";
+"taskHoldRoomWait" = "oczekiwanie na miejsce";
 "taskHoldStory" = "zapisany opis zmiany";
 "taskHoldWaits" = "oczekiwanie na inną pracę";
 "taskKeptAboutClosed" = "Zadanie zamknięto %1$@.";
@@ -9517,6 +9520,7 @@
 "taskMarkersAdded" = "Znaczniki dodane do tego zadania: %1$@.";
 "taskMarkersRemoved" = "Znaczniki zdjęte z tego zadania: %1$@.";
 "taskMoveCrashHeld" = "Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc o dalszym ciągu decyduje twój pierwszy oficer.";
+"taskMoveNoRoomWait" = "Nie czeka na miejsce na komputerze.";
 "taskMoveWithFirstmate" = "Jest u twojego pierwszego oficera.";
 "taskNextMoveCrewStopped" = "Członek załogi zatrzymał je %1$@ temu i przeniósł do backlogu: %3$@. Czeka na: %2$@, a do recenzji nic nie wróci, dopóki się nie uruchomi.";
 "taskNextMoveFirstmateSilent" = "Twój pierwszy oficer został powiadomiony dwa razy i nie odpowiedział.";
@@ -9580,6 +9584,10 @@
 "taskRecordRenewedTools" = "Przeszło do nowej rozmowy, ponieważ zmieniły się narzędzia, z którymi zaczęła się wcześniejsza. Wcześniejsza rozmowa jest zachowana.";
 "taskRecordRenewedUpdate" = "Przeszło do nowej rozmowy, ponieważ aplikacja została zaktualizowana. Wcześniejsza rozmowa jest zachowana.";
 "taskRecordStartAgainRoom" = "Uruchamia się ponownie sama: subskrypcja tam, gdzie działa, ma teraz zapas";
+"taskStartAnywayCritical" = "%1$@ ma krytycznie mało pamięci. Uruchomienie tego zadania może spowolnić ten komputer.";
+"taskStartAnywayMemory" = "%1$@ ma mało wolnej pamięci. Uruchomienie tego zadania może spowolnić ten komputer.";
+"taskStartAnywayProcessor" = "%1$@ wykonuje dużo innej pracy. Uruchomienie tego zadania może spowolnić ten komputer.";
+"taskStartAnywayWarning" = "%1$@ ma mało pamięci. Uruchomienie tego zadania może spowolnić ten komputer.";
 "taskStartWaitsTag" = "Nie można jeszcze uruchomić zadania %1$@: uruchomi się, gdy jeden z tagów jego projektu obejmie całą scaloną pracę, na którą ono czeka.";
 "taskStartWithFirstmate" = "Zadaniem %1$@ zajmuje się już twój pierwszy oficer: wykonuje pracę własnymi narzędziami, więc nie uruchamia go żaden członek załogi.";
 "taskStatusAnswerReady" = "Odpowiedź gotowa";

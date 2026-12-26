@@ -5430,6 +5430,7 @@
     <string name="phoneWorkspaceTabs">Abas</string>
     <string name="placeAs">como %1$s</string>
     <string name="placeChose">O Automático escolheu %1$s: ele pode executar este projeto e tinha espaço para começar.</string>
+    <string name="placeChoseAnyway">O Automático escolheu %1$s: nenhum computador tinha espaço, e ela começou porque você mandou.</string>
     <string name="placeChoseBeside">O Automático escolheu %1$s: ele pode executar este projeto e tinha espaço para começar. Assim a tarefa ficou junto à sua base, %2$s, sem mudar a preferência de modelo.</string>
     <string name="placeChoseOneTask">O Automático escolheu %1$s: ele pode executar este projeto. Lá começa uma tarefa por vez enquanto o macOS está com pouca memória.</string>
     <string name="placeDirectedAwayWait">Aguardando %1$s voltar, como diz sua diretriz permanente: “%2$s”. O trabalho existente fica onde começou.</string>
@@ -6622,6 +6623,7 @@
     <string name="recordSourceGone">Esta fonte histórica não está mais disponível.</string>
     <string name="recordStart">Iniciar</string>
     <string name="recordStartAgain">Iniciar de novo</string>
+    <string name="recordStartNow">Iniciar agora</string>
     <string name="recordStarted">%1$s começou.</string>
     <string name="recordStartedCrewmate">Um tripulante começou.</string>
     <string name="recordStartedCrewmateOn">Um tripulante começou com %1$s.</string>
@@ -11214,6 +11216,7 @@
     <string name="taskHoldParts">as partes em aberto</string>
     <string name="taskHoldProof">a prova de entrega</string>
     <string name="taskHoldRetired">uma retenção que não existe mais</string>
+    <string name="taskHoldRoomWait">a espera por espaço</string>
     <string name="taskHoldStory">a história salva</string>
     <string name="taskHoldWaits">as esperas</string>
     <string name="taskKeptAboutClosed">A tarefa foi fechada em %1$s.</string>
@@ -11240,6 +11243,7 @@
     <string name="taskMarkersAdded">Marcadores adicionados a esta tarefa: %1$s.</string>
     <string name="taskMarkersRemoved">Marcadores tirados desta tarefa: %1$s.</string>
     <string name="taskMoveCrashHeld">O app parou de forma inesperada duas vezes durante a vez dela, então seu imediato escolhe como ela continua.</string>
+    <string name="taskMoveNoRoomWait">Ela não está aguardando espaço em um computador.</string>
     <string name="taskMoveWithFirstmate">Está com seu imediato.</string>
     <string name="taskNextMoveCrewStopped">O tripulante dela a parou há %1$s e a moveu para o Backlog: %3$s. Ela aguarda: %2$s, e nada volta para revisão até ela começar.</string>
     <string name="taskNextMoveFirstmateSilent">Seu imediato foi avisado duas vezes e não respondeu.</string>
@@ -11303,6 +11307,10 @@
     <string name="taskRecordRenewedTools">Ela passou para uma nova conversa porque as ferramentas com que a anterior começou mudaram. A anterior foi mantida.</string>
     <string name="taskRecordRenewedUpdate">Ela passou para uma nova conversa porque o app foi atualizado. A anterior foi mantida.</string>
     <string name="taskRecordStartAgainRoom">Iniciando de novo sozinha: uma assinatura onde ela roda tem folga agora</string>
+    <string name="taskStartAnywayCritical">%1$s está com a memória em nível crítico. Iniciar esta tarefa pode deixar o computador lento.</string>
+    <string name="taskStartAnywayMemory">%1$s tem pouca memória livre. Iniciar esta tarefa pode deixar o computador lento.</string>
+    <string name="taskStartAnywayProcessor">%1$s está ocupado com outro trabalho. Iniciar esta tarefa pode deixar o computador lento.</string>
+    <string name="taskStartAnywayWarning">%1$s está com pouca memória. Iniciar esta tarefa pode deixar o computador lento.</string>
     <string name="taskStartWaitsTag">Ainda não é possível iniciar %1$s: ela começa quando uma das tags do projeto contém todo o trabalho mesclado que ela aguarda.</string>
     <string name="taskStartWithFirstmate">%1$s já está com seu imediato: ele faz o trabalho com as próprias ferramentas, então nenhum tripulante a inicia.</string>
     <string name="taskStatusAnswerReady">Resposta pronta</string>

@@ -5088,6 +5088,7 @@
     <string name="phoneWorkspaceTabs">分頁</string>
     <string name="placeAs">以 %1$s 身分</string>
     <string name="placeChose">自動選擇了 %1$s：它可以執行這個專案，而且有空間開始。</string>
+    <string name="placeChoseAnyway">自動選擇了 %1$s：沒有電腦有空間，依你的吩咐開始了。</string>
     <string name="placeChoseBeside">自動選擇了 %1$s：它可以執行這個專案，而且有空間開始。這讓任務留在它所依據的任務 %2$s 旁邊，沒有改變模型偏好。</string>
     <string name="placeChoseOneTask">自動選擇了 %1$s：它可以執行這個專案。macOS 記憶體不足時，那裡一次只開始一個任務。</string>
     <string name="placeDirectedAwayWait">依照你的長期指引等待 %1$s 回來：「%2$s」。現有的工作留在開始的地方。</string>
@@ -6170,6 +6171,7 @@
     <string name="recordSourceGone">這個歷史來源已經無法取得。</string>
     <string name="recordStart">開始</string>
     <string name="recordStartAgain">重新開始</string>
+    <string name="recordStartNow">立即開始</string>
     <string name="recordStarted">%1$s 已開始。</string>
     <string name="recordStartedCrewmate">一位船員已開始。</string>
     <string name="recordStartedCrewmateOn">一位船員已使用 %1$s 開始。</string>
@@ -10530,6 +10532,7 @@
     <string name="taskHoldParts">未完成的部分</string>
     <string name="taskHoldProof">交付證明</string>
     <string name="taskHoldRetired">已停用的項目</string>
+    <string name="taskHoldRoomWait">等待空間</string>
     <string name="taskHoldStory">已儲存的變更說明</string>
     <string name="taskHoldWaits">對其他工作的等待</string>
     <string name="taskKeptAboutClosed">任務於 %1$s 關閉。</string>
@@ -10552,6 +10555,7 @@
     <string name="taskMarkersAdded">這項任務加上了標識：%1$s。</string>
     <string name="taskMarkersRemoved">這項任務拿掉了標識：%1$s。</string>
     <string name="taskMoveCrashHeld">應用程式在它的回合中意外停止了兩次，所以由你的大副決定如何繼續。</string>
+    <string name="taskMoveNoRoomWait">它沒有在等待電腦騰出空間。</string>
     <string name="taskMoveWithFirstmate">它在你的大副手上。</string>
     <string name="taskNextMoveCrewStopped">它的船員在 %1$s 前停止了它並移到待辦清單：%3$s。它在等待：%2$s。在它開始之前，不會有任何內容回到審查。</string>
     <string name="taskNextMoveFirstmateSilent">已告知你的大副兩次，它沒有回應。</string>
@@ -10615,6 +10619,10 @@
     <string name="taskRecordRenewedTools">它已轉到新的對話，因為之前的對話開始時所用的工具有了變化。之前的對話已保留。</string>
     <string name="taskRecordRenewedUpdate">它已轉到新的對話，因為應用程式已更新。之前的對話已保留。</string>
     <string name="taskRecordStartAgainRoom">自動重新開始：執行處的訂閱方案現在有餘裕了</string>
+    <string name="taskStartAnywayCritical">%1$s 的記憶體嚴重不足。開始這個任務可能會讓它變慢。</string>
+    <string name="taskStartAnywayMemory">%1$s 的可用記憶體不多。開始這個任務可能會讓它變慢。</string>
+    <string name="taskStartAnywayProcessor">%1$s 正忙於其他工作。開始這個任務可能會讓它變慢。</string>
+    <string name="taskStartAnywayWarning">%1$s 的記憶體不足。開始這個任務可能會讓它變慢。</string>
     <string name="taskStartWaitsTag">暫時無法開始 %1$s：當其專案的某個標籤包含它所等待的全部已合併工作時，它才會開始。</string>
     <string name="taskStartWithFirstmate">%1$s 已交給你的大副：它用自己的工具完成這項工作，所以不會有船員開始它。</string>
     <string name="taskStatusAnswerReady">答案已準備好</string>

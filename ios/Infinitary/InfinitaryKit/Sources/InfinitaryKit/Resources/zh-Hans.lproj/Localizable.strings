@@ -4572,6 +4572,7 @@
 "phoneWorkspaceTabs" = "标签页";
 "placeAs" = "以 %1$@ 身份";
 "placeChose" = "自动选择了 %1$@：它可以运行这个项目，并且有空间开始。";
+"placeChoseAnyway" = "自动选择了 %1$@：没有电脑有空间，按你的吩咐开始了。";
 "placeChoseBeside" = "自动选择了 %1$@：它可以运行这个项目，并且有空间开始。这让任务留在它所基于的任务 %2$@ 旁边，没有改变模型偏好。";
 "placeChoseOneTask" = "自动选择了 %1$@：它可以运行这个项目。macOS 内存不足时，那里一次只开始一个任务。";
 "placeDirectedAwayWait" = "按你的长期指引等待 %1$@ 回来：“%2$@”。已有的工作留在开始的地方。";
@@ -5489,6 +5490,7 @@
 "recordSourceGone" = "这个历史来源已不可用。";
 "recordStart" = "开始";
 "recordStartAgain" = "重新开始";
+"recordStartNow" = "立即开始";
 "recordStarted" = "%1$@ 已开始。";
 "recordStartedCrewmate" = "一位船员已开始。";
 "recordStartedCrewmateOn" = "一位船员已使用 %1$@ 开始。";
@@ -9501,6 +9503,7 @@
 "taskHoldParts" = "未完成的部分";
 "taskHoldProof" = "交付证明";
 "taskHoldRetired" = "已停用的项目";
+"taskHoldRoomWait" = "等待空间";
 "taskHoldStory" = "已保存的改动说明";
 "taskHoldWaits" = "对其他工作的等待";
 "taskKeptAboutClosed" = "任务于 %1$@ 关闭。";
@@ -9517,6 +9520,7 @@
 "taskMarkersAdded" = "这个任务加上了标识：%1$@。";
 "taskMarkersRemoved" = "这个任务去掉了标识：%1$@。";
 "taskMoveCrashHeld" = "应用在它的回合中意外停止了两次，所以由你的大副决定如何继续。";
+"taskMoveNoRoomWait" = "它没有在等待电脑腾出空间。";
 "taskMoveWithFirstmate" = "它在你的大副手上。";
 "taskNextMoveCrewStopped" = "它的船员在 %1$@ 前停止了它并移到待办列表：%3$@。它在等待：%2$@。在它开始之前，不会有任何内容回到审查。";
 "taskNextMoveFirstmateSilent" = "已告知你的大副两次，它没有回应。";
@@ -9580,6 +9584,10 @@
 "taskRecordRenewedTools" = "它已转到新的对话，因为之前的对话开始时所用的工具有了变化。之前的对话已保留。";
 "taskRecordRenewedUpdate" = "它已转到新的对话，因为应用已更新。之前的对话已保留。";
 "taskRecordStartAgainRoom" = "自动重新开始：运行处的订阅现在有余量了";
+"taskStartAnywayCritical" = "%1$@ 的内存严重不足。开始这个任务可能会让它变慢。";
+"taskStartAnywayMemory" = "%1$@ 的可用内存不多。开始这个任务可能会让它变慢。";
+"taskStartAnywayProcessor" = "%1$@ 正忙于其他工作。开始这个任务可能会让它变慢。";
+"taskStartAnywayWarning" = "%1$@ 的内存不足。开始这个任务可能会让它变慢。";
 "taskStartWaitsTag" = "暂时无法开始 %1$@：当其项目的某个标签包含它所等待的全部已合并工作时，它才会开始。";
 "taskStartWithFirstmate" = "%1$@ 已交给你的大副：它用自己的工具完成这项工作，所以不会有船员开始它。";
 "taskStatusAnswerReady" = "回答已就绪";

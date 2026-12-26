@@ -622,7 +622,7 @@ object PhoneRecordWords {
     val crewmate: String
         get() = PhoneMessages.`taskTabCrewmate`()
     val next: Map<String, String>
-        get() = mapOf("start" to PhoneMessages.`recordStart`(), "try-again" to PhoneMessages.`recordTryAgain`(), "starting" to PhoneMessages.`recordStarting`(), "start-again" to PhoneMessages.`recordStartAgain`(), "continue" to PhoneMessages.`recordContinue`(), "show-card" to PhoneMessages.`recordShowCard`(), "answer-done" to PhoneMessages.`cardAnswerDone`())
+        get() = mapOf("start" to PhoneMessages.`recordStart`(), "try-again" to PhoneMessages.`recordTryAgain`(), "starting" to PhoneMessages.`recordStarting`(), "start-anyway" to PhoneMessages.`recordStartNow`(), "start-again" to PhoneMessages.`recordStartAgain`(), "continue" to PhoneMessages.`recordContinue`(), "show-card" to PhoneMessages.`recordShowCard`(), "answer-done" to PhoneMessages.`cardAnswerDone`())
     val dropTask: String
         get() = PhoneMessages.`recordDropTask`()
     val dropCancel: String

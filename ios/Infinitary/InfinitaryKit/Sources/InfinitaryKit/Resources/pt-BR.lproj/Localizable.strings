@@ -4572,6 +4572,7 @@
 "phoneWorkspaceTabs" = "Abas";
 "placeAs" = "como %1$@";
 "placeChose" = "O Automático escolheu %1$@: ele pode executar este projeto e tinha espaço para começar.";
+"placeChoseAnyway" = "O Automático escolheu %1$@: nenhum computador tinha espaço, e ela começou porque você mandou.";
 "placeChoseBeside" = "O Automático escolheu %1$@: ele pode executar este projeto e tinha espaço para começar. Assim a tarefa ficou junto à sua base, %2$@, sem mudar a preferência de modelo.";
 "placeChoseOneTask" = "O Automático escolheu %1$@: ele pode executar este projeto. Lá começa uma tarefa por vez enquanto o macOS está com pouca memória.";
 "placeDirectedAwayWait" = "Aguardando %1$@ voltar, como diz sua diretriz permanente: “%2$@”. O trabalho existente fica onde começou.";
@@ -5489,6 +5490,7 @@
 "recordSourceGone" = "Esta fonte histórica não está mais disponível.";
 "recordStart" = "Iniciar";
 "recordStartAgain" = "Iniciar de novo";
+"recordStartNow" = "Iniciar agora";
 "recordStarted" = "%1$@ começou.";
 "recordStartedCrewmate" = "Um tripulante começou.";
 "recordStartedCrewmateOn" = "Um tripulante começou com %1$@.";
@@ -9501,6 +9503,7 @@
 "taskHoldParts" = "as partes em aberto";
 "taskHoldProof" = "a prova de entrega";
 "taskHoldRetired" = "uma retenção que não existe mais";
+"taskHoldRoomWait" = "a espera por espaço";
 "taskHoldStory" = "a história salva";
 "taskHoldWaits" = "as esperas";
 "taskKeptAboutClosed" = "A tarefa foi fechada em %1$@.";
@@ -9517,6 +9520,7 @@
 "taskMarkersAdded" = "Marcadores adicionados a esta tarefa: %1$@.";
 "taskMarkersRemoved" = "Marcadores tirados desta tarefa: %1$@.";
 "taskMoveCrashHeld" = "O app parou de forma inesperada duas vezes durante a vez dela, então seu imediato escolhe como ela continua.";
+"taskMoveNoRoomWait" = "Ela não está aguardando espaço em um computador.";
 "taskMoveWithFirstmate" = "Está com seu imediato.";
 "taskNextMoveCrewStopped" = "O tripulante dela a parou há %1$@ e a moveu para o Backlog: %3$@. Ela aguarda: %2$@, e nada volta para revisão até ela começar.";
 "taskNextMoveFirstmateSilent" = "Seu imediato foi avisado duas vezes e não respondeu.";
@@ -9580,6 +9584,10 @@
 "taskRecordRenewedTools" = "Ela passou para uma nova conversa porque as ferramentas com que a anterior começou mudaram. A anterior foi mantida.";
 "taskRecordRenewedUpdate" = "Ela passou para uma nova conversa porque o app foi atualizado. A anterior foi mantida.";
 "taskRecordStartAgainRoom" = "Iniciando de novo sozinha: uma assinatura onde ela roda tem folga agora";
+"taskStartAnywayCritical" = "%1$@ está com a memória em nível crítico. Iniciar esta tarefa pode deixar o computador lento.";
+"taskStartAnywayMemory" = "%1$@ tem pouca memória livre. Iniciar esta tarefa pode deixar o computador lento.";
+"taskStartAnywayProcessor" = "%1$@ está ocupado com outro trabalho. Iniciar esta tarefa pode deixar o computador lento.";
+"taskStartAnywayWarning" = "%1$@ está com pouca memória. Iniciar esta tarefa pode deixar o computador lento.";
 "taskStartWaitsTag" = "Ainda não é possível iniciar %1$@: ela começa quando uma das tags do projeto contém todo o trabalho mesclado que ela aguarda.";
 "taskStartWithFirstmate" = "%1$@ já está com seu imediato: ele faz o trabalho com as próprias ferramentas, então nenhum tripulante a inicia.";
 "taskStatusAnswerReady" = "Resposta pronta";

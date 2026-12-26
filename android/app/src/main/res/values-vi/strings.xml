@@ -5088,6 +5088,7 @@
     <string name="phoneWorkspaceTabs">Thẻ mục</string>
     <string name="placeAs">dưới tên người dùng %1$s</string>
     <string name="placeChose">Tự động đã chọn %1$s: máy có thể chạy dự án này và còn chỗ để bắt đầu.</string>
+    <string name="placeChoseAnyway">Tự động đã chọn %1$s: không máy tính nào còn chỗ và tác vụ đã bắt đầu theo lời bạn.</string>
     <string name="placeChoseBeside">Tự động đã chọn %1$s: máy có thể chạy dự án này và còn chỗ để bắt đầu. Nhờ vậy tác vụ ở cạnh tác vụ gốc %2$s mà không đổi ưu tiên mô hình.</string>
     <string name="placeChoseOneTask">Tự động đã chọn %1$s: máy có thể chạy dự án này. Mỗi lần chỉ một tác vụ bắt đầu ở đó khi macOS còn ít bộ nhớ.</string>
     <string name="placeDirectedAwayWait">Đang chờ %1$s quay lại, theo chỉ dẫn cố định của bạn: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
@@ -6170,6 +6171,7 @@
     <string name="recordSourceGone">Nguồn lịch sử này không còn khả dụng.</string>
     <string name="recordStart">Bắt đầu</string>
     <string name="recordStartAgain">Bắt đầu lại</string>
+    <string name="recordStartNow">Bắt đầu ngay</string>
     <string name="recordStarted">%1$s đã bắt đầu.</string>
     <string name="recordStartedCrewmate">Một thủy thủ đã bắt đầu.</string>
     <string name="recordStartedCrewmateOn">Một thủy thủ đã bắt đầu trên %1$s.</string>
@@ -10530,6 +10532,7 @@
     <string name="taskHoldParts">các phần đang mở</string>
     <string name="taskHoldProof">bằng chứng bàn giao</string>
     <string name="taskHoldRetired">một mục tạm giữ không còn dùng</string>
+    <string name="taskHoldRoomWait">việc chờ chỗ trống</string>
     <string name="taskHoldStory">bản mô tả đã lưu</string>
     <string name="taskHoldWaits">các mục đang chờ</string>
     <string name="taskKeptAboutClosed">Tác vụ đã đóng vào %1$s.</string>
@@ -10552,6 +10555,7 @@
     <string name="taskMarkersAdded">Đã gắn mã đánh dấu cho tác vụ này: %1$s.</string>
     <string name="taskMarkersRemoved">Đã gỡ mã đánh dấu khỏi tác vụ này: %1$s.</string>
     <string name="taskMoveCrashHeld">Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên thuyền phó của bạn chọn cách tiếp tục.</string>
+    <string name="taskMoveNoRoomWait">Tác vụ không chờ chỗ trống trên máy tính.</string>
     <string name="taskMoveWithFirstmate">Tác vụ đang ở chỗ thuyền phó của bạn.</string>
     <string name="taskNextMoveCrewStopped">Thủy thủ của tác vụ đã dừng nó %1$s trước và chuyển về Kho chờ: %3$s. Đang chờ: %2$s, và không có gì quay lại rà soát cho đến khi nó bắt đầu.</string>
     <string name="taskNextMoveFirstmateSilent">Thuyền phó của bạn đã được báo hai lần và không trả lời.</string>
@@ -10615,6 +10619,10 @@
     <string name="taskRecordRenewedTools">Tác vụ đã chuyển sang cuộc trò chuyện mới vì các công cụ có từ khi cuộc trò chuyện trước bắt đầu đã thay đổi. Cuộc trò chuyện trước vẫn được giữ lại.</string>
     <string name="taskRecordRenewedUpdate">Tác vụ đã chuyển sang cuộc trò chuyện mới vì ứng dụng đã được cập nhật. Cuộc trò chuyện trước vẫn được giữ lại.</string>
     <string name="taskRecordStartAgainRoom">Tự khởi chạy lại: một gói đăng ký nơi nó chạy giờ đã còn hạn mức</string>
+    <string name="taskStartAnywayCritical">%1$s còn cực ít bộ nhớ. Bắt đầu tác vụ này có thể làm máy chậm lại.</string>
+    <string name="taskStartAnywayMemory">%1$s còn ít bộ nhớ trống. Bắt đầu tác vụ này có thể làm máy chậm lại.</string>
+    <string name="taskStartAnywayProcessor">%1$s đang bận việc khác. Bắt đầu tác vụ này có thể làm máy chậm lại.</string>
+    <string name="taskStartAnywayWarning">%1$s còn ít bộ nhớ. Bắt đầu tác vụ này có thể làm máy chậm lại.</string>
     <string name="taskStartWaitsTag">Chưa thể khởi chạy %1$s: tác vụ sẽ khởi chạy khi một tag của dự án chứa tất cả công việc đã gộp mà nó đang chờ.</string>
     <string name="taskStartWithFirstmate">%1$s đã ở chỗ thuyền phó của bạn: thuyền phó tự thực hiện bằng các công cụ của mình, nên không có thủy thủ nào khởi chạy nó.</string>
     <string name="taskStatusAnswerReady">Đã có câu trả lời</string>
