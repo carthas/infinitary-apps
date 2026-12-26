@@ -2111,6 +2111,7 @@ devicesAwayUpdating
 devicesBrowserAdd		
 devicesBrowserCodeLabel		
 devicesBrowserConnected		
+devicesBrowserConnectedTailscale	name	
 devicesBrowserCopy		
 devicesBrowserExpired		
 devicesBrowserMakeFailed		

@@ -580,6 +580,7 @@ async function buildServices(
     computerName: () => devices.names.own() ?? sourceComputer,
     emit,
   });
+  pairedBrowsers.attachBuiltIn(tailscale);
   readTaskFacts = (read) =>
     settings.readProjection(() =>
       repos.readProjection(() =>
