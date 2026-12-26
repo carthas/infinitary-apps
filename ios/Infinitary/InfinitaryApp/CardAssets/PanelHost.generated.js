@@ -134028,6 +134028,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Automatic chose ${computer}: it can run this project and had room to start.`;
   }
+  function placeChoseAnyway(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار التلقائي ${computer}: لم تتوفر سعة على أي حاسوب، وبدأت المهمة بكلمة منك.`;
+      case "cs":
+        return `Režim „Automaticky“ vybral ${computer}: žádný počítač neměl volnou kapacitu a úkol se spustil na vaše slovo.`;
+      case "de":
+        return `Automatisch hat die Aufgabe ${computer} zugewiesen: Kein Computer hatte Platz, und sie ist auf dein Wort gestartet.`;
+      case "es":
+        return `Automático eligió ${computer}: ninguna computadora tenía espacio y empezó porque tú lo dijiste.`;
+      case "fr":
+        return `Automatique a choisi ${computer} : aucun ordinateur n’avait de place, et elle a démarré sur votre parole.`;
+      case "ja":
+        return `自動は ${computer} を選びました。余裕のあるコンピューターはありませんでしたが、あなたの指示で開始しました。`;
+      case "ko":
+        return `자동이 ${computer}을(를) 골랐어요. 여유가 있는 컴퓨터가 없었지만 말씀하신 대로 시작했어요.`;
+      case "pl":
+        return `Automatycznie wybrano ${computer}: żaden komputer nie miał miejsca, a zadanie uruchomiło się na twoje słowo.`;
+      case "pt-BR":
+        return `O Automático escolheu ${computer}: nenhum computador tinha espaço, e ela começou porque você mandou.`;
+      case "ru":
+        return `Автоматически выбран ${computer}: места не было ни на одном компьютере, и задача запустилась по вашему слову.`;
+      case "vi":
+        return `Tự động đã chọn ${computer}: không máy tính nào còn chỗ và tác vụ đã bắt đầu theo lời bạn.`;
+      case "zh-Hans":
+        return `自动选择了 ${computer}：没有电脑有空间，按你的吩咐开始了。`;
+      case "zh-Hant":
+        return `自動選擇了 ${computer}：沒有電腦有空間，依你的吩咐開始了。`;
+      case "en-XA":
+        return `[Åûţöɱáţîç çĥöšé ${computer}: ñö çöɱþûţéŕ ĥáð ŕööɱ, áñð îţ šţáŕţéð öñ ýöûŕ ŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automatic chose ‬${computer}‮: no computer had room, and it started on your word.‬`;
+    }
+    return `Automatic chose ${computer}: no computer had room, and it started on your word.`;
+  }
   function placeChoseBeside(input2) {
     const computer = input2.computer;
     const task = input2.task;
@@ -174206,6 +174242,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Start again‬`;
     }
     return `Start again`;
+  }
+  function recordStartNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البدء الآن`;
+      case "cs":
+        return `Spustit hned`;
+      case "de":
+        return `Jetzt starten`;
+      case "es":
+        return `Iniciar ahora`;
+      case "fr":
+        return `Démarrer maintenant`;
+      case "ja":
+        return `今すぐ開始`;
+      case "ko":
+        return `지금 시작`;
+      case "pl":
+        return `Uruchom teraz`;
+      case "pt-BR":
+        return `Iniciar agora`;
+      case "ru":
+        return `Запустить сейчас`;
+      case "vi":
+        return `Bắt đầu ngay`;
+      case "zh-Hans":
+        return `立即开始`;
+      case "zh-Hant":
+        return `立即開始`;
+      case "en-XA":
+        return `[Šţáŕţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Start now‬`;
+    }
+    return `Start now`;
   }
   function recordStarted(input2) {
     const who = input2.who;
@@ -331441,6 +331512,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `a retired hold`;
   }
+  function taskHoldRoomWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتظار السعة`;
+      case "cs":
+        return `čekání na volnou kapacitu`;
+      case "de":
+        return `das Warten auf Platz`;
+      case "es":
+        return `la espera de espacio`;
+      case "fr":
+        return `l’attente de place`;
+      case "ja":
+        return `余裕ができるまでの待機`;
+      case "ko":
+        return `여유를 기다리는 대기`;
+      case "pl":
+        return `oczekiwanie na miejsce`;
+      case "pt-BR":
+        return `a espera por espaço`;
+      case "ru":
+        return `ожидание места`;
+      case "vi":
+        return `việc chờ chỗ trống`;
+      case "zh-Hans":
+        return `等待空间`;
+      case "zh-Hant":
+        return `等待空間`;
+      case "en-XA":
+        return `[ţĥé ŵáîţ ƒöŕ ŕööɱ ~~~~~~]`;
+      case "ar-XB":
+        return `‮the wait for room‬`;
+    }
+    return `the wait for room`;
+  }
   function taskHoldStory() {
     switch (currentLanguage()) {
       case "ar":
@@ -332278,6 +332384,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The app stopped unexpectedly twice during its turn, so your first mate chooses how it goes on.‬`;
     }
     return `The app stopped unexpectedly twice during its turn, so your first mate chooses how it goes on.`;
+  }
+  function taskMoveNoRoomWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنها لا تنتظر سعة على حاسوب.`;
+      case "cs":
+        return `Nečeká na volnou kapacitu na počítači.`;
+      case "de":
+        return `Sie wartet nicht auf Platz auf einem Computer.`;
+      case "es":
+        return `No está esperando espacio en una computadora.`;
+      case "fr":
+        return `Elle n’attend pas de place sur un ordinateur.`;
+      case "ja":
+        return `コンピューターの余裕を待っている状態ではありません。`;
+      case "ko":
+        return `컴퓨터의 여유를 기다리고 있지 않아요.`;
+      case "pl":
+        return `Nie czeka na miejsce na komputerze.`;
+      case "pt-BR":
+        return `Ela não está aguardando espaço em um computador.`;
+      case "ru":
+        return `Она не ждёт места на компьютере.`;
+      case "vi":
+        return `Tác vụ không chờ chỗ trống trên máy tính.`;
+      case "zh-Hans":
+        return `它没有在等待电脑腾出空间。`;
+      case "zh-Hant":
+        return `它沒有在等待電腦騰出空間。`;
+      case "en-XA":
+        return `[Îţ ðöéš ñöţ ŵáîţ ƒöŕ ŕööɱ öñ á çöɱþûţéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It does not wait for room on a computer.‬`;
+    }
+    return `It does not wait for room on a computer.`;
   }
   function taskMoveWithFirstmate() {
     switch (currentLanguage()) {
@@ -334526,6 +334667,150 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Starting again by itself: a subscription where it runs has room now‬`;
     }
     return `Starting again by itself: a subscription where it runs has room now`;
+  }
+  function taskStartAnywayCritical(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ذاكرة ${computer} منخفضة إلى حد حرج. قد يؤدي بدء هذه المهمة إلى إبطائه.`;
+      case "cs":
+        return `${computer} má kriticky málo paměti. Spuštění tohoto úkolu ho může zpomalit.`;
+      case "de":
+        return `${computer} hat kritisch wenig Arbeitsspeicher. Diese Aufgabe zu starten kann den Computer verlangsamen.`;
+      case "es":
+        return `${computer} tiene la memoria en nivel crítico. Iniciar esta tarea puede ralentizar la computadora.`;
+      case "fr":
+        return `${computer} manque de mémoire à un niveau critique. Démarrer cette tâche peut ralentir l’ordinateur.`;
+      case "ja":
+        return `${computer} のメモリが危険なほど不足しています。このタスクを開始すると、動作が遅くなることがあります。`;
+      case "ko":
+        return `${computer}의 메모리가 위험할 만큼 부족해요. 이 작업을 시작하면 느려질 수 있어요.`;
+      case "pl":
+        return `${computer} ma krytycznie mało pamięci. Uruchomienie tego zadania może spowolnić ten komputer.`;
+      case "pt-BR":
+        return `${computer} está com a memória em nível crítico. Iniciar esta tarefa pode deixar o computador lento.`;
+      case "ru":
+        return `На ${computer} критически мало памяти. Запуск этой задачи может замедлить компьютер.`;
+      case "vi":
+        return `${computer} còn cực ít bộ nhớ. Bắt đầu tác vụ này có thể làm máy chậm lại.`;
+      case "zh-Hans":
+        return `${computer} 的内存严重不足。开始这个任务可能会让它变慢。`;
+      case "zh-Hant":
+        return `${computer} 的記憶體嚴重不足。開始這個任務可能會讓它變慢。`;
+      case "en-XA":
+        return `[${computer} îš çŕîţîçáļļý ļöŵ öñ ɱéɱöŕý. Šţáŕţîñĝ ţĥîš ţášķ çáñ šļöŵ îţ ðöŵñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ is critically low on memory. Starting this task can slow it down.‬`;
+    }
+    return `${computer} is critically low on memory. Starting this task can slow it down.`;
+  }
+  function taskStartAnywayMemory(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الذاكرة المتاحة على ${computer} قليلة. قد يؤدي بدء هذه المهمة إلى إبطائه.`;
+      case "cs":
+        return `${computer} má málo volné paměti. Spuštění tohoto úkolu ho může zpomalit.`;
+      case "de":
+        return `${computer} hat wenig freien Arbeitsspeicher. Diese Aufgabe zu starten kann den Computer verlangsamen.`;
+      case "es":
+        return `${computer} tiene poca memoria libre. Iniciar esta tarea puede ralentizar la computadora.`;
+      case "fr":
+        return `${computer} a peu de mémoire libre. Démarrer cette tâche peut ralentir l’ordinateur.`;
+      case "ja":
+        return `${computer} の空きメモリはわずかです。このタスクを開始すると、動作が遅くなることがあります。`;
+      case "ko":
+        return `${computer}에 남은 메모리가 적어요. 이 작업을 시작하면 느려질 수 있어요.`;
+      case "pl":
+        return `${computer} ma mało wolnej pamięci. Uruchomienie tego zadania może spowolnić ten komputer.`;
+      case "pt-BR":
+        return `${computer} tem pouca memória livre. Iniciar esta tarefa pode deixar o computador lento.`;
+      case "ru":
+        return `На ${computer} мало свободной памяти. Запуск этой задачи может замедлить компьютер.`;
+      case "vi":
+        return `${computer} còn ít bộ nhớ trống. Bắt đầu tác vụ này có thể làm máy chậm lại.`;
+      case "zh-Hans":
+        return `${computer} 的可用内存不多。开始这个任务可能会让它变慢。`;
+      case "zh-Hant":
+        return `${computer} 的可用記憶體不多。開始這個任務可能會讓它變慢。`;
+      case "en-XA":
+        return `[${computer} ĥáš ļîţţļé šþáŕé ɱéɱöŕý. Šţáŕţîñĝ ţĥîš ţášķ çáñ šļöŵ îţ ðöŵñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ has little spare memory. Starting this task can slow it down.‬`;
+    }
+    return `${computer} has little spare memory. Starting this task can slow it down.`;
+  }
+  function taskStartAnywayProcessor(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${computer} مشغول بعمل آخر. قد يؤدي بدء هذه المهمة إلى إبطائه.`;
+      case "cs":
+        return `${computer} je zaneprázdněný jinou prací. Spuštění tohoto úkolu ho může zpomalit.`;
+      case "de":
+        return `${computer} ist mit anderer Arbeit ausgelastet. Diese Aufgabe zu starten kann den Computer verlangsamen.`;
+      case "es":
+        return `${computer} está ocupada con otro trabajo. Iniciar esta tarea puede ralentizar la computadora.`;
+      case "fr":
+        return `${computer} est occupé par d’autres travaux. Démarrer cette tâche peut ralentir l’ordinateur.`;
+      case "ja":
+        return `${computer} はほかの作業で混み合っています。このタスクを開始すると、動作が遅くなることがあります。`;
+      case "ko":
+        return `${computer}이(가) 다른 일로 바빠요. 이 작업을 시작하면 느려질 수 있어요.`;
+      case "pl":
+        return `${computer} wykonuje dużo innej pracy. Uruchomienie tego zadania może spowolnić ten komputer.`;
+      case "pt-BR":
+        return `${computer} está ocupado com outro trabalho. Iniciar esta tarefa pode deixar o computador lento.`;
+      case "ru":
+        return `${computer} загружен другой работой. Запуск этой задачи может замедлить компьютер.`;
+      case "vi":
+        return `${computer} đang bận việc khác. Bắt đầu tác vụ này có thể làm máy chậm lại.`;
+      case "zh-Hans":
+        return `${computer} 正忙于其他工作。开始这个任务可能会让它变慢。`;
+      case "zh-Hant":
+        return `${computer} 正忙於其他工作。開始這個任務可能會讓它變慢。`;
+      case "en-XA":
+        return `[${computer} îš ƀûšý ŵîţĥ öţĥéŕ ŵöŕķ. Šţáŕţîñĝ ţĥîš ţášķ çáñ šļöŵ îţ ðöŵñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ is busy with other work. Starting this task can slow it down.‬`;
+    }
+    return `${computer} is busy with other work. Starting this task can slow it down.`;
+  }
+  function taskStartAnywayWarning(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ذاكرة ${computer} منخفضة. قد يؤدي بدء هذه المهمة إلى إبطائه.`;
+      case "cs":
+        return `${computer} má málo paměti. Spuštění tohoto úkolu ho může zpomalit.`;
+      case "de":
+        return `${computer} hat wenig Arbeitsspeicher. Diese Aufgabe zu starten kann den Computer verlangsamen.`;
+      case "es":
+        return `${computer} tiene poca memoria. Iniciar esta tarea puede ralentizar la computadora.`;
+      case "fr":
+        return `${computer} manque de mémoire. Démarrer cette tâche peut ralentir l’ordinateur.`;
+      case "ja":
+        return `${computer} のメモリが不足しています。このタスクを開始すると、動作が遅くなることがあります。`;
+      case "ko":
+        return `${computer}의 메모리가 부족해요. 이 작업을 시작하면 느려질 수 있어요.`;
+      case "pl":
+        return `${computer} ma mało pamięci. Uruchomienie tego zadania może spowolnić ten komputer.`;
+      case "pt-BR":
+        return `${computer} está com pouca memória. Iniciar esta tarefa pode deixar o computador lento.`;
+      case "ru":
+        return `На ${computer} мало памяти. Запуск этой задачи может замедлить компьютер.`;
+      case "vi":
+        return `${computer} còn ít bộ nhớ. Bắt đầu tác vụ này có thể làm máy chậm lại.`;
+      case "zh-Hans":
+        return `${computer} 的内存不足。开始这个任务可能会让它变慢。`;
+      case "zh-Hant":
+        return `${computer} 的記憶體不足。開始這個任務可能會讓它變慢。`;
+      case "en-XA":
+        return `[${computer} îš ļöŵ öñ ɱéɱöŕý. Šţáŕţîñĝ ţĥîš ţášķ çáñ šļöŵ îţ ðöŵñ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ is low on memory. Starting this task can slow it down.‬`;
+    }
+    return `${computer} is low on memory. Starting this task can slow it down.`;
   }
   function taskStartWaitsTag(input2) {
     const task = input2.task;
@@ -359717,6 +360002,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pastedFileRemoveNamed,
     placeAs,
     placeChose,
+    placeChoseAnyway,
     placeChoseBeside,
     placeChoseOneTask,
     placeDirectedAwayWait,
@@ -360689,6 +360975,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordSourceGone,
     recordStart,
     recordStartAgain,
+    recordStartNow,
     recordStarted,
     recordStartedCrewmate,
     recordStartedCrewmateOn,
@@ -364817,6 +365104,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskHoldParts,
     taskHoldProof,
     taskHoldRetired,
+    taskHoldRoomWait,
     taskHoldStory,
     taskHoldWaits,
     taskKeptAboutClosed,
@@ -364835,6 +365123,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskMarkersAdded,
     taskMarkersRemoved,
     taskMoveCrashHeld,
+    taskMoveNoRoomWait,
     taskMoveWithFirstmate,
     taskNextMoveCrewStopped,
     taskNextMoveFirstmateSilent,
@@ -364898,6 +365187,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskRecordRenewedTools,
     taskRecordRenewedUpdate,
     taskRecordStartAgainRoom,
+    taskStartAnywayCritical,
+    taskStartAnywayMemory,
+    taskStartAnywayProcessor,
+    taskStartAnywayWarning,
     taskStartWaitsTag,
     taskStartWithFirstmate,
     taskStatusAnswerReady,
@@ -368801,6 +369094,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "pastedFileRemoveNamed": ["name"],
     "placeAs": ["user"],
     "placeChose": ["computer"],
+    "placeChoseAnyway": ["computer"],
     "placeChoseBeside": ["computer", "task"],
     "placeChoseOneTask": ["computer"],
     "placeDirectedAwayWait": ["computer", "direction"],
@@ -369773,6 +370067,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordSourceGone": [],
     "recordStart": [],
     "recordStartAgain": [],
+    "recordStartNow": [],
     "recordStarted": ["who"],
     "recordStartedCrewmate": [],
     "recordStartedCrewmateOn": ["model"],
@@ -373901,6 +374196,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskHoldParts": [],
     "taskHoldProof": [],
     "taskHoldRetired": [],
+    "taskHoldRoomWait": [],
     "taskHoldStory": [],
     "taskHoldWaits": [],
     "taskKeptAboutClosed": ["closed"],
@@ -373919,6 +374215,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskMarkersAdded": ["markers"],
     "taskMarkersRemoved": ["markers"],
     "taskMoveCrashHeld": [],
+    "taskMoveNoRoomWait": [],
     "taskMoveWithFirstmate": [],
     "taskNextMoveCrewStopped": ["ago", "until", "why"],
     "taskNextMoveFirstmateSilent": [],
@@ -373982,6 +374279,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskRecordRenewedTools": [],
     "taskRecordRenewedUpdate": [],
     "taskRecordStartAgainRoom": [],
+    "taskStartAnywayCritical": ["computer"],
+    "taskStartAnywayMemory": ["computer"],
+    "taskStartAnywayProcessor": ["computer"],
+    "taskStartAnywayWarning": ["computer"],
     "taskStartWaitsTag": ["task"],
     "taskStartWithFirstmate": ["task"],
     "taskStatusAnswerReady": [],
@@ -377672,6 +377973,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "dismiss-question",
     "start-task",
     "start-again",
+    "start-anyway",
     "stop-task",
     "continue-task",
     "drop-task",
@@ -390806,6 +391108,11 @@ ${FRAME_KEYBOARD_SCRIPT}
      * memory"); absent when it had room.
      */
     oneTask: literal(true).optional(),
+    /**
+     * No computer had room, and the captain's word started it on this one
+     * (docs/routing.md, "Starting a task that waits for room"); absent otherwise.
+     */
+    anyway: literal(true).optional(),
     demand: demandSchema,
     model: modelSchema,
     acceptedFallback: boolean(),
@@ -390855,6 +391162,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     preparationStarted: boolean().optional()
   });
   const placementWaitKindSchema = _enum(["model", "room", "other"]);
+  const roomShortSchema = _enum(["critical", "warning", "memory", "processor"]);
+  const roomStartSchema = object({ computer: string(), short: roomShortSchema });
   const placementWaitSchema = object({
     kind: placementWaitKindSchema,
     words: string(),
@@ -390866,7 +391175,9 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     said: saidPartSchema.optional(),
     /** When this kind of placement wait began; unchanged by fresh resource readings. */
-    since: number$1().optional()
+    since: number$1().optional(),
+    /** Where the captain's word starts it past the room wait; only a room wait carries one. */
+    start_now: roomStartSchema.optional()
   });
   const computerMoveSchema = object({
     from: string().min(1),
@@ -392842,6 +393153,14 @@ ${FRAME_KEYBOARD_SCRIPT}
       level: "soft",
       restsOn: "record",
       name: "the heavy-run line"
+    },
+    // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
+    "room-wait": {
+      appliesWhen: ["start"],
+      endedBy: ["outside"],
+      level: "soft",
+      restsOn: "record",
+      name: "the wait for a computer with room"
     },
     "cost-limit": {
       appliesWhen: ["run"],
@@ -396036,6 +396355,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     moves: object({
       "start-task": taskMoveAllowanceSchema,
       "start-again": taskMoveAllowanceSchema.optional(),
+      "start-anyway": taskMoveAllowanceSchema.optional(),
       "stop-task": taskMoveAllowanceSchema,
       "continue-task": taskMoveAllowanceSchema,
       "drop-task": taskMoveAllowanceSchema,
@@ -396075,7 +396395,13 @@ ${FRAME_KEYBOARD_SCRIPT}
       /** When it starts, while a set start time is all it waits for; `line` says that time. */
       starts: number$1().optional(),
       /** The wait's saved fact, which a display in another language words with `since`. Absent on older waits. */
-      said: saidPartSchema.optional()
+      said: saidPartSchema.optional(),
+      /**
+       * It waits for a computer with room, and Start now starts it anyway:
+       * on this computer, by its own name, short of this. Absent on every
+       * other wait, while no computer is refused for room alone, and on an older home.
+       */
+      startNow: roomStartSchema.optional()
     }).optional(),
     /**
      * Started work that went back to the backlog (INF-2062): when it went.
@@ -399521,7 +399847,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     const next = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : (
       // A plan card away for its critique comes forward early from its record
       // (docs/delivery-rigor.md, "Critiquing a plan").
-      task.awayCardId ? "show-card" : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
+      task.awayCardId ? "show-card" : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : task.status === "open" && task.startPolicy === "when-ready" && !parent && task.firstmate !== "handed" && task.queueWait?.startNow ? "start-anyway" : (
         // A held turn crashed the app twice: Continue would replay it, and the
         // first mate chooses the way on (docs/inbox.md, "A turn the app stops under twice").
         mark === "interrupted" && !task.workPosture?.crashHeld ? "continue" : null
@@ -399548,6 +399874,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
         "dismiss-question": no("This is not a question."),
         "start-task": captainOwns,
         "start-again": captainOwns,
+        "start-anyway": captainOwns,
         "stop-task": captainOwns,
         "continue-task": captainOwns,
         "drop-task": no("Ask your first mate to cancel this action with a reason."),
@@ -399590,6 +399917,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       "dismiss-question": no("This is not a question."),
       "start-task": start,
       "start-again": bar?.next === "start-again" ? OK : no("Only dropped work without a replacement or parts starts again."),
+      "start-anyway": bar?.next === "start-anyway" ? OK : no(taskMoveNoRoomWait()),
       "stop-task": stop,
       "continue-task": resume,
       "drop-task": drop,
