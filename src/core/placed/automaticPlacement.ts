@@ -677,6 +677,10 @@ export class AutomaticPlacement {
             ...(pick && !existing ? { pick } : {}),
           });
         let decision = evaluate(candidates);
+        // Work hours hold for a start past the room wait, so this reading with them kept
+        // names its computer, whatever the captain's first Start compares below.
+        const inHours = candidates;
+        const { roomOnly } = decision;
         // A captain's Start now starts at once: inside its computer's hours
         // when one has room, else on one outside them, and on a Mac short on
         // memory that takes one task only when neither has.
@@ -689,7 +693,10 @@ export class AutomaticPlacement {
           }
         }
         // Asked last, so a computer with room, or one inside its hours, comes first.
-        if (!decision.chosen && options.anyway) decision = evaluate(candidates, true);
+        if (!decision.chosen && options.anyway && roomOnly) {
+          candidates = inHours;
+          decision = evaluate(inHours, true);
+        }
         const chosen = decision.chosen;
         const nameOf = (id: string | null) =>
           computers.find((row) => row.computerId === id)?.name ?? "The other computer";
@@ -719,7 +726,7 @@ export class AutomaticPlacement {
                 ? ONE_TASK_ROOM_WAIT
                 : placementPickedWait(waitingFor, away, direction);
           wait = {
-            wait: this.startableWait(shown, decision.roomOnly, nameOf),
+            wait: this.startableWait(shown, roomOnly, nameOf),
             ...(leftOut.length ? { leftOut } : {}),
           };
           return undefined;
@@ -758,7 +765,7 @@ export class AutomaticPlacement {
           // A wait for the level is held on that level's reset alone.
           const signIn = held ? undefined : signInHold(candidates, decision.candidates);
           wait = {
-            wait: this.startableWait(shown, decision.roomOnly, nameOf),
+            wait: this.startableWait(shown, roomOnly, nameOf),
             ...(held ? { held } : {}),
             ...(signIn
               ? { signIn: { ...signIn, place: this.forgeWord(origin, signIn.host) } }
