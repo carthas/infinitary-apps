@@ -84,6 +84,8 @@ test("pictures of Community", async () => {
     await themed(app, page);
   };
   const community = async () => {
+    // The page reads the list again only when it opens again.
+    await runFromSearch(app, page, "settings.usage");
     await runFromSearch(app, page, "settings.community");
     await expect(page.locator("[data-community-find]")).toBeVisible();
   };
