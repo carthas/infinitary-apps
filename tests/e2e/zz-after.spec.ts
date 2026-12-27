@@ -6,7 +6,7 @@ import { MAC_ONLY_TAG } from "./tags";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { openRecord, recordCard } from "./rails";
-import { HELD_CREW_PROMPT_MARKER, heldCrewReport } from "./scenarios/heldCrewReport";
+import { heldCrewReport } from "./scenarios/heldCrewReport";
 import {
   askForRead,
   expectState,
@@ -20,7 +20,7 @@ import { pressKey, pressWindowKey } from "./windowKeys";
 // The Mac job keeps only this folder of a passing run.
 const OUT = "playwright-report/alone/pictures";
 const askForHeldTask = (app: LaunchedApp, name: string) =>
-  askForRead(app, `${name}: ${HELD_CREW_PROMPT_MARKER} in ${PROJECT}`);
+  askForRead(app, `${name} in ${PROJECT}`);
 test("after", { tag: MAC_ONLY_TAG }, async () => {
   test.setTimeout(300_000);
   mkdirSync(OUT, { recursive: true });
@@ -32,21 +32,15 @@ test("after", { tag: MAC_ONLY_TAG }, async () => {
   );
   try {
     await resizeWindow(app.app, app.page, { width: 1440, height: 900 });
-    const first = await askForHeldTask(app, "First");
+    const first = await askForHeldTask(app, "Check the monthly totals");
     await expectState(first, "started");
-    const second = await askForHeldTask(app, "Second");
+    const second = await askForHeldTask(app, "Tidy the import screen");
     await expectState(second, ONE_TASK_ROOM_WAIT.words);
     await pressWindowKey(app.app, "b", ["meta"]);
     await expect(boardTile(app.page, second.key)).toBeVisible();
     await pressKey(boardTile(app.page, second.key), "Space");
     await expect(boardMenu(app.page, second.key).menu).toBeVisible();
     await regionShot(boardEntry(app.page), `${OUT}/board-menu-after.png`);
-    await heroShot(app.app, app.page, {
-      region: boardMenu(app.page, second.key).menu,
-      anchors: [boardTile(app.page, second.key)],
-      name: "start-now-waits-for-room",
-      dir: OUT,
-    });
     await boardMenu(app.page, second.key).entry("start").click();
     await expect(boardConfirm(app.page, second.key).card).toBeVisible();
     await regionShot(boardEntry(app.page), `${OUT}/board-ask-after.png`);
@@ -56,6 +50,11 @@ test("after", { tag: MAC_ONLY_TAG }, async () => {
     await regionShot(recordCard(app.page), `${OUT}/record-after.png`);
     await recordCard(app.page).locator('[data-record-slot="next"] button').click();
     await regionShot(recordCard(app.page), `${OUT}/record-ask-after.png`);
+    await heroShot(app.app, app.page, {
+      region: recordCard(app.page),
+      name: "start-now-waits-for-room",
+      dir: OUT,
+    });
   } finally {
     await app.close();
   }
