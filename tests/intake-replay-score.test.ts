@@ -16,6 +16,7 @@ import {
 } from "../scripts/evals/intakeReplaySend";
 import { thankYouCases } from "../scripts/evals/intakeReplayThankYou";
 import { WAVE_BATCHES, wakeCases } from "../scripts/evals/intakeReplayWake";
+import { recommendedPicksState } from "./helpers/intakeRecommendedPicks";
 import { caseById, makeRun } from "./helpers/intakeReplayCase";
 import { FENCE_PASS, ISSUE, LINES_PASS, WAKE_PASS } from "./helpers/intakeReplayWakeStates";
 
@@ -407,6 +408,7 @@ describe("outside intake replay typed outcome scorer", () => {
   const passStates: Record<string, Record<string, unknown>> = {
     ...HIGH_BUG_STATES,
     ...IDEA_STATES,
+    "picks-recommended-under-direction": recommendedPicksState,
     ...DRAFT_STATES,
     "inc-02-wake-open-round": {
       records: [{ alias: "OPEN_LIST", key: "INF-1", title: "Outside intake list", status: "idle" }],
