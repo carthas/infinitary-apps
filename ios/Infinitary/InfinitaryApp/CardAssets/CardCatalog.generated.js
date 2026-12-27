@@ -158692,6 +158692,78 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `started while working on "${title}" (${key})`;
   }
+  function recordNoteCrewProjectFilesHeld(input) {
+    const files = input.files;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استغرقت قراءة ${files} وقتًا أطول من اللازم، لذا فُتحت هذه المحادثة دون بعض تعليمات المشروع ومهاراته.`;
+      case "cs":
+        return `Čtení ${files} trvalo příliš dlouho, takže se tato konverzace otevřela bez části vlastních pokynů a dovedností projektu.`;
+      case "de":
+        return `Das Lesen von ${files} hat zu lange gedauert, deshalb wurde diese Unterhaltung ohne einen Teil der eigenen Anweisungen und Skills des Projekts geöffnet.`;
+      case "es":
+        return `Leer ${files} tardó demasiado, así que esta conversación se abrió sin algunas de las instrucciones y habilidades propias del proyecto.`;
+      case "fr":
+        return `La lecture de ${files} a pris trop de temps : cette conversation s’est ouverte sans une partie des instructions et compétences du projet.`;
+      case "ja":
+        return `${files} の読み込みに時間がかかりすぎたため、この会話はプロジェクトの指示とスキルの一部がないまま始まりました。`;
+      case "ko":
+        return `${files} 읽기가 너무 오래 걸려서, 이 대화는 프로젝트의 지침과 스킬 일부 없이 열렸어요.`;
+      case "pl":
+        return `Odczyt ${files} trwał zbyt długo, więc ta rozmowa otworzyła się bez części własnych instrukcji i umiejętności projektu.`;
+      case "pt-BR":
+        return `A leitura de ${files} demorou demais, então esta conversa foi aberta sem algumas das instruções e habilidades do próprio projeto.`;
+      case "ru":
+        return `Чтение ${files} заняло слишком много времени, поэтому этот разговор открылся без части инструкций и навыков самого проекта.`;
+      case "vi":
+        return `Đọc ${files} mất quá nhiều thời gian, nên cuộc trò chuyện này mở ra mà thiếu một số chỉ dẫn và kỹ năng của chính dự án.`;
+      case "zh-Hans":
+        return `读取 ${files} 用时过长，所以这个对话打开时缺少项目自己的部分说明和技能。`;
+      case "zh-Hant":
+        return `讀取 ${files} 花費過久，所以這個對話開啟時缺少專案自己的部分指示和技能。`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ ${files} ţööķ ţöö ļöñĝ, šö ţĥîš çöñṽéŕšáţîöñ öþéñéð ŵîţĥöûţ šöɱé öƒ ţĥé þŕöĵéçţ'š öŵñ îñšţŕûçţîöñš áñð šķîļļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reading ‬${files}‮ took too long, so this conversation opened without some of the project's own instructions and skills.‬`;
+    }
+    return `Reading ${files} took too long, so this conversation opened without some of the project's own instructions and skills.`;
+  }
+  function recordNoteCrewProjectFilesOutside(input) {
+    const files = input.files;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُحمَّل لأن رابطًا يقود إلى خارج المشروع: ${files}. لاستخدامه هنا، ضع نسخة داخل المشروع.`;
+      case "cs":
+        return `Nenačteno, protože odkaz vede mimo projekt: ${files}. Chcete-li to zde použít, vložte kopii do projektu.`;
+      case "de":
+        return `Nicht geladen, weil ein Link aus dem Projekt herausführt: ${files}. Lege eine Kopie im Projekt ab, um den Inhalt hier zu verwenden.`;
+      case "es":
+        return `No se cargó porque un enlace lleva fuera del proyecto: ${files}. Para usarlo aquí, pon una copia dentro del proyecto.`;
+      case "fr":
+        return `Non chargé, car un lien mène hors du projet : ${files}. Pour l’utiliser ici, placez une copie dans le projet.`;
+      case "ja":
+        return `リンク先がプロジェクトの外にあるため、読み込みませんでした：${files}。ここで使うには、プロジェクトの中にコピーを置いてください。`;
+      case "ko":
+        return `링크가 프로젝트 밖으로 이어져서 불러오지 않았어요: ${files}. 여기서 쓰려면 프로젝트 안에 사본을 두세요.`;
+      case "pl":
+        return `Nie wczytano, ponieważ link prowadzi poza projekt: ${files}. Aby użyć tego tutaj, umieść kopię w projekcie.`;
+      case "pt-BR":
+        return `Não carregado, porque um link leva para fora do projeto: ${files}. Para usar aqui, coloque uma cópia dentro do projeto.`;
+      case "ru":
+        return `Не загружено, потому что ссылка ведёт за пределы проекта: ${files}. Чтобы использовать это здесь, поместите копию внутрь проекта.`;
+      case "vi":
+        return `Không tải vì liên kết dẫn ra ngoài dự án: ${files}. Để dùng ở đây, hãy đặt một bản sao bên trong dự án.`;
+      case "zh-Hans":
+        return `未加载，因为链接指向项目之外：${files}。要在这里使用，请在项目内放一份副本。`;
+      case "zh-Hant":
+        return `未載入，因為連結指向專案之外：${files}。要在這裡使用，請在專案內放一份副本。`;
+      case "en-XA":
+        return `[Ñöţ ļöáðéð, ƀéçáûšé á ļîñķ ļéáðš öûţšîðé ţĥé þŕöĵéçţ: ${files}. Ţö ûšé îţ ĥéŕé, þûţ á çöþý îñšîðé ţĥé þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not loaded, because a link leads outside the project: ‬${files}‮. To use it here, put a copy inside the project.‬`;
+    }
+    return `Not loaded, because a link leads outside the project: ${files}. To use it here, put a copy inside the project.`;
+  }
   function recordNoteCrewQueuedGuidanceDelivered() {
     switch (currentLanguage()) {
       case "ar":
@@ -361039,6 +361111,8 @@ var PhoneCardCatalog = (function(exports) {
     recordNoteCrewPersonalRead,
     recordNoteCrewPlacedOnRail,
     recordNoteCrewProgramStartedWhileWorking,
+    recordNoteCrewProjectFilesHeld,
+    recordNoteCrewProjectFilesOutside,
     recordNoteCrewQueuedGuidanceDelivered,
     recordNoteCrewQuietFor,
     recordNoteCrewQuietInsideCall,
@@ -370326,6 +370400,8 @@ var PhoneCardCatalog = (function(exports) {
     "recordNoteCrewPersonalRead": ["computer", "version"],
     "recordNoteCrewPlacedOnRail": ["placed"],
     "recordNoteCrewProgramStartedWhileWorking": ["key", "title"],
+    "recordNoteCrewProjectFilesHeld": ["files"],
+    "recordNoteCrewProjectFilesOutside": ["files"],
     "recordNoteCrewQueuedGuidanceDelivered": [],
     "recordNoteCrewQuietFor": ["minutes"],
     "recordNoteCrewQuietInsideCall": ["tool", "waited"],
@@ -379618,6 +379694,8 @@ var PhoneCardCatalog = (function(exports) {
     recordNoteCrewPersonalRead,
     recordNoteCrewPlacedOnRail,
     recordNoteCrewProgramStartedWhileWorking,
+    recordNoteCrewProjectFilesHeld,
+    recordNoteCrewProjectFilesOutside,
     recordNoteCrewQueuedGuidanceDelivered,
     recordNoteCrewQuietFor,
     recordNoteCrewQuietInsideCall,
