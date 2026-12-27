@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
@@ -14,7 +15,12 @@ import { crewmateSessionSpec } from "../orchestrator/crewSession";
 import { appPathsFor } from "../paths";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
-import { accessFlagSettings, type ClaudeAccessSettings, readClaudeAccess } from "./claudeAccess";
+import {
+  accessFlagSettings,
+  type ClaudeAccessSettings,
+  carriedAccess,
+  readClaudeAccess,
+} from "./claudeAccess";
 import { resolveClaudeExecutable } from "./claudeCli";
 import { CLAUDE_MODEL_PROVIDER } from "./claudeQueryCore";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
@@ -32,7 +38,7 @@ vi.setConfig({ testTimeout: 15_000 });
  * person's own Claude settings too"). The client the product would run is
  * boxed by the e2e stub with no key and no address of its own
  * (`credential: "settings"`), so the only way its turn reaches the stand-in
- * gateway is the flag settings the session hands it.
+ * gateway is the token command and address the session hands it.
  *
  * The token command is a script the case writes, printing a new token each
  * time it runs. The gateway refuses the first one, the way it refuses an
@@ -141,6 +147,25 @@ describe("a Claude crewmate on the gateway in the person's Claude settings", () 
     );
   });
 
+  // INF-19705: a token command is the person's own shell line, whatever carries it to the client.
+  it("runs a command of several lines, with a variable, quotes and a pipe", async () => {
+    const crewmate = boxedCrewmate(() => ({
+      apiKeyHelper: `KIND="second line's"\nprintf '%s\\n' 'first token' "$KIND token" |\n  tail -n 1 | tr " '" '--'`,
+      env: { ANTHROPIC_BASE_URL: api.url },
+    }));
+    api.answer((request, res) => answerText(request, res, "Aye from the gateway."));
+    const from = api.requests.length;
+    const session = await crewmate.factory.open(crewmate.spec);
+    await session.prompt("Say aye.");
+    session.dispose();
+    await session.closed();
+    const sent = api.requests.slice(from);
+    expect(sent.length, "the turn reached the gateway").toBeGreaterThan(0);
+    expect(sent.map((request) => request.credential)).toEqual(
+      sent.map(() => "second-line-s-token"),
+    );
+  });
+
   // The header from the settings file, from the login shell, and the settings file winning over the shell.
   it.each([
     { from: "the person's settings file", shell: undefined, settings: "X-Team-Id: platform" },
@@ -185,5 +210,77 @@ describe("a Claude crewmate on the gateway in the person's Claude settings", () 
       "every request carried the gateway's custom header",
     ).toEqual(sent.map(() => "platform"));
     expect(sent.map((request) => request.credential)).toEqual(sent.map(() => "gateway-token-1"));
+  });
+});
+
+/**
+ * INF-19705: on macOS and Linux the client runs a token command from its
+ * environment, and the command does what it does as the shell's own line.
+ *
+ * Bounded check on the computer's own `sh`, which is what the client runs a
+ * token command with: every form below alone, and every two of them joined
+ * by a new line, `;`, `&&` or a pipe, compared by what each prints and how
+ * it exits.
+ */
+describe.skipIf(process.platform === "win32")("a token command run from the environment", () => {
+  const FORMS = [
+    "echo token",
+    `printf '%s\\n' "it's" 'a "token"'`,
+    'echo "$HOME" ~ $HOME/bin',
+    'KEY="a  b"; echo $KEY "$KEY"',
+    'echo "$(echo "$((1 + 2))")" `echo four`',
+    "echo 'a\\b' \\\n  c\\ d",
+    "cat <<END\n$HOME 'token'\nEND",
+    "echo token # not a part",
+    "echo *",
+    'read -r line; echo "read $line"',
+    'echo "$#" "$-"',
+    'if [ -n "$HOME" ]; then echo set; fi',
+    "false",
+    "exit 3",
+  ];
+  const COMMANDS = [
+    ...FORMS,
+    ...FORMS.flatMap((first) =>
+      ["\n", "; ", " && ", " | "].flatMap((join) => FORMS.map((then) => first + join + then)),
+    ),
+  ];
+
+  type Ran = { printed: string; code: number | null };
+
+  function sh(line: string, env: Record<string, string>, cwd: string): Promise<Ran> {
+    return new Promise((done, fail) => {
+      const child = spawn("/bin/sh", ["-c", line], {
+        cwd,
+        env: { PATH: "/usr/bin:/bin", HOME: "/home/person", ...env },
+        stdio: ["pipe", "pipe", "ignore"],
+      });
+      let printed = "";
+      child.stdout.on("data", (chunk: Buffer) => {
+        printed += chunk.toString("utf8");
+      });
+      child.on("error", fail);
+      // A command that reads nothing has closed its input by now.
+      child.stdin.on("error", () => {});
+      child.stdin.end("typed\n");
+      child.on("close", (code) => done({ printed, code }));
+    });
+  }
+
+  it("prints and exits as it does as the shell's own line", async () => {
+    const cwd = scratchDir("infinitary-token-command-forms-");
+    writeFileSync(join(cwd, "a file"), "");
+    const left = COMMANDS.values();
+    const worker = async () => {
+      for (const command of left) {
+        const { env, settings } = carriedAccess({ apiKeyHelper: command });
+        const [carried, own] = await Promise.all([
+          sh(settings.apiKeyHelper ?? "", env, cwd),
+          sh(command, {}, cwd),
+        ]);
+        expect(carried, command).toEqual(own);
+      }
+    };
+    await Promise.all(Array.from({ length: 4 }, worker));
   });
 });

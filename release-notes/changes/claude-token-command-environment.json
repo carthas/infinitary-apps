@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "claude-token-command-environment",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Claude sessions get your gateway’s address and token command in their environment",
+      "body": "When your Claude Code settings name a gateway’s address and a token command, Infinitary now hands both to each Claude session in its environment. On Windows, only the address moves. Your command runs as before, and the gateway receives the same requests.",
+      "noPicture": "Nothing on screen changes; only how a Claude session is handed the address and token command does.",
+      "noDocsSite": "No page says how a Claude session is handed these settings.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -29,6 +29,12 @@ import {
 import { withIdleClaudeQuery } from "./claudeIdleQuery";
 import { claudeSessionOptions } from "./claudeSessionOptions";
 
+const on = vi.hoisted(() => ({ platform: process.platform as NodeJS.Platform }));
+vi.mock("../platform", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../platform")>()),
+  hostPlatform: () => on.platform,
+}));
+
 /**
  * What Infinitary reads of the Claude access an organization or the person
  * set up for Claude Code (INF-3449, the captain's words: "accept the
@@ -111,7 +117,7 @@ describe("Claude access set up for Claude Code", () => {
       }),
     );
     expect(read.access?.source).toBe("organization");
-    // The person's own keys still ride flag settings; the client ranks the
+    // The person's own keys still reach the client, which ranks the
     // organization's tier above them, so its own command and address win.
     expect(accessFlagSettings(read).apiKeyHelper).toBe("~/bin/gateway-token --profile work");
   });
@@ -270,18 +276,24 @@ describe("Claude Code's Amazon Bedrock settings", () => {
 });
 
 /**
- * INF-19683: the gateway headers a person set reach every client the app
- * starts in its environment, and the token command and address as flag
- * settings.
+ * INF-19683 and INF-19705: the token command, address and gateway headers a
+ * person set reach every client the app starts in its environment, and the
+ * flag settings hold only the line that runs the command from there; on
+ * Windows they hold the command.
  *
  * Bounded check on the client library's own start of a client: every kind of
  * session, every permission mode one can ask for, every mix of the three
- * keys, and an app environment with and without headers of its own. The
- * header texts are the forms Claude Code reads, one header to a line.
+ * keys, a Mac, Linux and Windows, and an app environment with and without
+ * headers of its own. The header texts are the forms Claude Code reads, one
+ * header to a line.
  */
-describe("the person's gateway headers as a client starts", () => {
-  const COMMANDS = [undefined, "~/bin/gateway-token --profile work"];
-  const ADDRESSES = [undefined, "https://llm-gateway.example.com"];
+describe("the person's Claude Code access as a client starts", () => {
+  const COMMANDS = [
+    undefined,
+    "~/bin/gateway-token --profile work-7f3a",
+    'GATEWAY_KEY="made-up-7f3a" \\\n  ~/bin/gateway-token | tr -d "\\n"',
+  ];
+  const ADDRESSES = [undefined, "https://llm-gateway.example.com/team-7f3a"];
   const HEADERS = [
     undefined,
     "X-Team-Id: platform-7f3a",
@@ -289,6 +301,11 @@ describe("the person's gateway headers as a client starts", () => {
     'X-Route: {"tier": "gold-7f3a"}\r\nX-Note: caf\u00e9 "7f3a"',
   ];
   const APP_HEADERS = "X-Team-Id: from-the-launch";
+  const PLATFORMS = ["darwin", "linux", "win32"] as const;
+
+  afterEach(() => {
+    on.platform = process.platform;
+  });
 
   const ACCESSES: ClaudeAccessSettings[] = COMMANDS.flatMap((apiKeyHelper) =>
     ADDRESSES.flatMap((ANTHROPIC_BASE_URL) =>
@@ -330,17 +347,21 @@ describe("the person's gateway headers as a client starts", () => {
   }
 
   function expectCarried(start: SpawnOptions, access: ClaudeAccessSettings, app?: string): void {
-    const { ANTHROPIC_CUSTOM_HEADERS: headers, ...rest } = access.env ?? {};
-    const where = JSON.stringify({ access, app });
-    expect(start.env.ANTHROPIC_CUSTOM_HEADERS, where).toBe(headers ?? app);
-    const args = start.args.join("\n");
-    expect(args, where).not.toContain("ANTHROPIC_CUSTOM_HEADERS");
-    // Every header text above holds this in each of its values.
-    expect(args, where).not.toContain("7f3a");
+    const where = JSON.stringify({ access, app, platform: on.platform });
+    const command = access.apiKeyHelper;
+    const fromEnv = command !== undefined && on.platform !== "win32";
+    expect(start.env.ANTHROPIC_CUSTOM_HEADERS, where).toBe(
+      access.env?.ANTHROPIC_CUSTOM_HEADERS ?? app,
+    );
+    expect(start.env.ANTHROPIC_BASE_URL, where).toBe(access.env?.ANTHROPIC_BASE_URL);
+    expect(start.env.INFINITARY_CLAUDE_TOKEN_COMMAND, where).toBe(fromEnv ? command : undefined);
     const at = start.args.indexOf("--settings");
-    const settings = at < 0 ? {} : JSON.parse(start.args[at + 1] ?? "");
-    expect(settings.apiKeyHelper, where).toBe(access.apiKeyHelper);
-    expect(settings.env, where).toEqual(rest.ANTHROPIC_BASE_URL ? rest : undefined);
+    const { apiKeyHelper, ...settings } = at < 0 ? {} : JSON.parse(start.args[at + 1] ?? "");
+    expect(apiKeyHelper, where).toBe(fromEnv ? 'eval "$INFINITARY_CLAUDE_TOKEN_COMMAND"' : command);
+    expect(settings.env, where).toBeUndefined();
+    // Every value above holds this.
+    const others = start.args.filter((_, index) => at < 0 || index !== at + 1);
+    expect([...others, JSON.stringify(settings)].join("\n"), where).not.toContain("7f3a");
   }
 
   const binding = { backend: "claude", accountId: "acct_gateway" } as const;
@@ -374,49 +395,55 @@ describe("the person's gateway headers as a client starts", () => {
         () => {},
       ),
     },
-  ])("ride the environment of a $kind session", ({ spec, attachment }) => {
-    for (const access of ACCESSES)
-      for (const mode of ["bypassPermissions", "auto", "default"] as const)
-        for (const app of [undefined, APP_HEADERS])
+  ])("rides the environment of a $kind session", ({ spec, attachment }) => {
+    for (const platform of PLATFORMS) {
+      on.platform = platform;
+      for (const access of ACCESSES)
+        for (const mode of ["bypassPermissions", "auto", "default"] as const)
+          for (const app of [undefined, APP_HEADERS])
+            expectCarried(
+              startOf(
+                claudeSessionOptions({
+                  spec,
+                  env: { PATH: "/usr/bin", ...(app ? { ANTHROPIC_CUSTOM_HEADERS: app } : {}) },
+                  executable: "/usr/local/bin/claude",
+                  stderr: () => {},
+                  access,
+                  mode,
+                  ...(attachment ? { attachment } : {}),
+                }),
+              ),
+              access,
+              app,
+            );
+    }
+  });
+
+  it("rides the environment of the read that lists an account's models", async () => {
+    for (const platform of PLATFORMS) {
+      on.platform = platform;
+      for (const access of ACCESSES)
+        for (const app of [undefined, APP_HEADERS]) {
+          vi.stubEnv("ANTHROPIC_CUSTOM_HEADERS", app);
+          let opened: Options | undefined;
+          await withIdleClaudeQuery(
+            {
+              timeoutMs: 5_000,
+              timeoutText: "not in time",
+              settings: access,
+              factory: ({ options }) => {
+                opened = options;
+                return { close: () => {} };
+              },
+            },
+            async () => {},
+          );
           expectCarried(
-            startOf(
-              claudeSessionOptions({
-                spec,
-                env: { PATH: "/usr/bin", ...(app ? { ANTHROPIC_CUSTOM_HEADERS: app } : {}) },
-                executable: "/usr/local/bin/claude",
-                stderr: () => {},
-                access,
-                mode,
-                ...(attachment ? { attachment } : {}),
-              }),
-            ),
+            startOf({ ...opened, pathToClaudeCodeExecutable: "/usr/local/bin/claude" }),
             access,
             app,
           );
-  });
-
-  it("ride the environment of the read that lists an account's models", async () => {
-    for (const access of ACCESSES)
-      for (const app of [undefined, APP_HEADERS]) {
-        vi.stubEnv("ANTHROPIC_CUSTOM_HEADERS", app);
-        let opened: Options | undefined;
-        await withIdleClaudeQuery(
-          {
-            timeoutMs: 5_000,
-            timeoutText: "not in time",
-            settings: access,
-            factory: ({ options }) => {
-              opened = options;
-              return { close: () => {} };
-            },
-          },
-          async () => {},
-        );
-        expectCarried(
-          startOf({ ...opened, pathToClaudeCodeExecutable: "/usr/local/bin/claude" }),
-          access,
-          app,
-        );
-      }
+        }
+    }
   });
 });

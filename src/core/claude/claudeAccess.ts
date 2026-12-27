@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { ResolvedSettings, ResolveSettingsOptions } from "@anthropic-ai/claude-agent-sdk";
 import type { ClaudeAccessSource } from "@shared/claudeAccess";
 import { loginPathCapture } from "../hostEnv";
+import { hostPlatform } from "../platform";
 import { type ClaudeModePolicy, claudeModePolicy } from "./claudePermissionMode";
 
 /**
@@ -29,11 +30,10 @@ import { type ClaudeModePolicy, claudeModePolicy } from "./claudePermissionMode"
  * every session whatever `settingSources` says. Of the person's own
  * settings only these two keys, and the custom headers a gateway asks for
  * (`ANTHROPIC_CUSTOM_HEADERS`, such as a team id), reach a session
- * (`accessSettings`): the two keys as the app's own flag settings, the
- * headers in the client's environment (`carriedAccess`). The only other
- * parts of that file read are a company's usage reporting setup, which the
- * app's receiver passes on (`claudeReporting.ts`), and the Amazon Bedrock
- * address, region and profile the Bedrock sign-in starts from
+ * (`accessSettings`), in the client's environment (`carriedAccess`). The
+ * only other parts of that file read are a company's usage reporting setup,
+ * which the app's receiver passes on (`claudeReporting.ts`), and the Amazon
+ * Bedrock address, region and profile the Bedrock sign-in starts from
  * (`readClaudeBedrockSetup`); everything else stays out. The headers may also
  * come from the person's login shell, where the settings file's own win, as
  * they do in the client.
@@ -293,22 +293,38 @@ export function accessFlagSettings(read: ClaudeAccessRead | undefined): ClaudeAc
 }
 
 /**
- * How each client start carries the person's access settings: the gateway
- * headers in the client's environment, the token command and address as flag
- * settings. The client lays its organization's tier over both, so where that
- * tier sets any of these, its own wins.
+ * Holds the person's token command in the environment of a client on macOS
+ * or Linux. A crewmate's own commands run without it
+ * (`resources/axi-bin/infinitary-crew-shell`).
+ */
+export const CLAUDE_TOKEN_COMMAND_ENV = "INFINITARY_CLAUDE_TOKEN_COMMAND";
+
+/**
+ * The token command such a client is set: it runs one through `sh -c` in its
+ * own environment, where `eval` reads the person's command as `-c` would.
+ */
+// i18n-exempt: a shell line the client runs, never shown to a person.
+const TOKEN_COMMAND_FROM_ENV = `eval "$${CLAUDE_TOKEN_COMMAND_ENV}"`;
+
+/**
+ * How each client start carries the person's access settings: the token
+ * command, address and gateway headers in the client's environment, with one
+ * flag setting that runs the command from there. On Windows that setting is
+ * the command itself: `cmd.exe` expands variables once, so those a command
+ * names would stay as written if it came out of another. The client lays its
+ * organization's tier over both, so where that tier sets any of these, its
+ * own wins.
  */
 export function carriedAccess(access: ClaudeAccessSettings = {}): {
-  env: { ANTHROPIC_CUSTOM_HEADERS?: string };
-  settings: { apiKeyHelper?: string; env?: { ANTHROPIC_BASE_URL?: string } };
+  env: NonNullable<ClaudeAccessSettings["env"]> & { [CLAUDE_TOKEN_COMMAND_ENV]?: string };
+  settings: { apiKeyHelper?: string };
 } {
-  const { ANTHROPIC_CUSTOM_HEADERS: headers, ...env } = access.env ?? {};
+  const { apiKeyHelper: command, env } = access;
+  if (command === undefined) return { env: { ...env }, settings: {} };
+  if (hostPlatform() === "win32") return { env: { ...env }, settings: { apiKeyHelper: command } };
   return {
-    env: headers === undefined ? {} : { ANTHROPIC_CUSTOM_HEADERS: headers },
-    settings: {
-      ...(access.apiKeyHelper === undefined ? {} : { apiKeyHelper: access.apiKeyHelper }),
-      ...(Object.keys(env).length > 0 ? { env } : {}),
-    },
+    env: { ...env, [CLAUDE_TOKEN_COMMAND_ENV]: command },
+    settings: { apiKeyHelper: TOKEN_COMMAND_FROM_ENV },
   };
 }
 

@@ -410,11 +410,11 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ...(coding && hostPlatform() !== "win32" ? { owner: spec.owner } : {}),
         ...(input.exit ? { exit: input.exit } : {}),
       }),
-      // The account's own login and nothing ambient, the person's gateway
-      // headers, none of their Claude notes, plus the session state events
-      // the settle rule reads, the output bound, for the seat none of the
-      // client's per-turn extras, and for a coding session the longest
-      // command time limit.
+      // The account's own login and nothing ambient, the person's own token
+      // command, address and gateway headers, none of their Claude notes,
+      // plus the session state events the settle rule reads, the output
+      // bound, for the seat none of the client's per-turn extras, and for a
+      // coding session the longest command time limit.
       env: {
         ...claudeSessionEnv(input.env, input.configDir),
         ...access.env,
@@ -428,10 +428,9 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       },
       // The person's own Claude configuration is not the app's: a session
       // imports no settings source on any machine. Of the person's own
-      // settings only the token command and address ride the flag settings
-      // and the gateway headers the environment (`carriedAccess`), a
-      // company's usage reporting setup is passed on by the app's receiver
-      // (`claudeReporting.ts`), and an organization's
+      // settings only the token command, address and gateway headers reach
+      // it (`carriedAccess`), a company's usage reporting setup is passed on
+      // by the app's receiver (`claudeReporting.ts`), and an organization's
       // managed settings reach the client whatever this says. Nor is a
       // project's configuration the app's: its settings
       // file would bring its hooks, permission rules and environment, so a
@@ -512,8 +511,8 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
           }
         : {}),
       // A coding session's commits and pull requests carry no attribution,
-      // and no hook a skill declares runs. The person's own token command
-      // and address, when they set them up for Claude Code, ride along.
+      // and no hook a skill declares runs. When the person set a token
+      // command up for Claude Code, the setting that runs it rides along.
       settings: {
         ...access.settings,
         ...claudeCompactionSettings(compactionNow(spec.compaction) ?? SESSION_COMPACTION),
@@ -570,8 +569,9 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       stderr: input.stderr,
       ...(input.exit ? { exit: input.exit } : {}),
     }),
-    // The account's own login and nothing ambient, the person's gateway
-    // headers, none of the person's Claude notes, plus the output bound.
+    // The account's own login and nothing ambient, the person's own token
+    // command, address and gateway headers, none of their Claude notes, plus
+    // the output bound.
     env: {
       ...claudeSessionEnv(input.env, input.configDir),
       ...access.env,

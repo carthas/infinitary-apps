@@ -30,10 +30,18 @@ When the app cannot be told within the program's wait, the command still runs.
 The command's shell runs the person's start-up files first, which may set another search path (nix-darwin's `/etc/zshenv` does), and the client's command sets its own again from the client's shell snapshot.
 The client stops writing that snapshot after 10 s, before its search path line, when start-up files run slowly, as when many sessions start at once after the app restarts.
 So on a Mac or Linux the session also hands its client its search path in `INFINITARY_CREW_SHELL_PATH`, which start-up files leave alone, and the program sets it ahead of the command, after which a whole snapshot sets its own.
+The program also takes the person's token command out of the command's environment, since only the client needs it ("Access a company set up"); with a prefix of the person's own, it stays in.
 With a prefix, the client also runs its command-line tool servers and command hooks through it; a crewmate's session declares neither (`settingSources: []`, `strictMcpConfig: true`, and its hooks are the app's own in-process callbacks), and those would run in the client's group, which neither they nor the client leads, so the channel would keep none of them.
 On Windows the client runs every command in Git Bash, so the app sets only the prefix, and the program runs the command in Git Bash's bash; the app makes the program lead a Windows job in place of a process group (`docs/heavy-runs.md`, "On Windows").
 A prefix the person set for their own client stays theirs, so a command left running from that crewmate's shell is not refused; a command folder whose path the client would split at ` -` gets no prefix.
-`claudeSession.test.ts` (and its record, upgrade and guardrail groups in `claudeSession.record.test.ts`) holds the two settings and a person's own prefix kept, `captainCommands.test.ts` a program left running from a shell started the client's way, refused after the shell ended, and `claudeCrewShell.integration.test.ts` a command started the client's way with a cut snapshot, in a zsh or bash whose start-up file sets the system's folders, running on the client's search path.
+`claudeSession.test.ts` (and its record,
+upgrade and guardrail groups in `claudeSession.record.test.ts`) holds the two settings and a person's own prefix kept,
+`captainCommands.test.ts` a program left running from a shell started the client's way,
+refused after the shell ended,
+and `claudeCrewShell.integration.test.ts` a command started the client's way with a cut snapshot,
+in a zsh or bash whose start-up file sets the system's folders,
+running on the client's search path,
+and one running without the person's token command.
 
 The client keeps its own scratch,
 a folder per session with its background commands' output and its scratchpad,
@@ -669,10 +677,19 @@ Of the person's own settings the token command,
 the address and a gateway's custom headers (below) reach a session (`accessSettings` on the session deps),
 read again each time a client starts,
 and `settingSources` stays empty.
-The command and address go as the app's own flag settings,
-laid under its other flag settings,
-and the headers go in the client's environment (`carriedAccess`);
-`claudeAccess.test.ts` holds both for every kind of session and for the read that lists an account's models.
+All three go in the client's environment (`carriedAccess`):
+the address and headers under Claude Code's own names,
+and the command as `INFINITARY_CLAUDE_TOKEN_COMMAND`,
+with one flag setting,
+`apiKeyHelper: eval "$INFINITARY_CLAUDE_TOKEN_COMMAND"`,
+that runs it from there.
+The client runs a token command through `sh -c` in its own environment,
+so the person's command keeps its quotes, variables and pipes (`claudeAccess.integration.test.ts`),
+and a crewmate's own commands run without the variable ("A crewmate's shell").
+On Windows that flag setting is the command itself,
+since `cmd.exe` expands variables once,
+so those a command names would stay as written if it came out of another.
+`claudeAccess.test.ts` holds this for every kind of session and for the read that lists an account's models.
 Two other parts of that file are read: a company's usage reporting setup, its `env` reporting keys and its `otelHeadersHelper`, which the app runs itself and passes on through its receiver (`docs/usage.md`, "A company's Claude Code setup"); and, when its `env` turns Amazon Bedrock on, the Bedrock address, region and profile an Amazon Bedrock sign-in starts from, and whether it skips AWS auth, never a key (`readClaudeBedrockSetup`, `docs/subscriptions-tab.md`, "Amazon Bedrock"); everything else in that file stays out.
 The organization's tier ranks above flag settings and the environment in the client, so where it sets any of these keys, its own wins.
 An address alone, with no token command, also reaches sessions, as it reaches Claude Code.
