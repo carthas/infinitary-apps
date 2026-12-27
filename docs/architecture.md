@@ -1420,7 +1420,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   in as many instructions,
   and brings the library's own page hashes up to date with no `codesign` and no keychain.
   It covers every call, in the app and in work mode, since both load that one file, which packaging copies from the install.
-  It runs in our own `postinstall`, and before `pnpm build` and `pnpm dev`, since pnpm runs no `postinstall` over an install it finds complete.
+  It runs in our own `postinstall`, and before `pnpm build`, `pnpm dev`, `pnpm package:mac` and `pnpm dist:mac`, since pnpm runs no `postinstall` over an install it finds complete.
   A koffi update whose call code differs fails the install until someone reads the new code.
   Version 3.5.1 still loads in the published order,
   and also stores a returned structure of floating-point numbers below the stack pointer,

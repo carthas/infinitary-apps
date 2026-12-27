@@ -24,8 +24,9 @@
 // up to it, or drop this step once koffi loads before it moves the stack
 // pointer.
 //
-// It runs in the project's own postinstall, and before a build or `pnpm dev`,
-// since pnpm runs no postinstall over an install it finds complete.
+// It runs in the project's own postinstall, and before a build, `pnpm dev` or
+// a local package, since pnpm runs no postinstall over an install it finds
+// complete.
 
 import { createHash } from "node:crypto";
 import { readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
