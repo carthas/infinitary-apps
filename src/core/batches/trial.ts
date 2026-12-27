@@ -18,6 +18,7 @@ import {
   hasJoinedFixRefusal,
   hasMemberRefusal,
   promoted,
+  refusedOf,
   restoresHeldVersion,
   setFixRefusal,
   setMemberRefusal,
@@ -140,52 +141,35 @@ export async function startTrial(owner: TrialOwner, repoId: string, fix: Confirm
   const joined = result.members.at(-1);
   if (result.leftOut.length > 0) {
     const based = withBases(record, result);
-    const fixLeft = result.leftOut.find((entry) => entry.change.taskId === fix.taskId);
-    const memberLeft = result.leftOut.find((entry) => entry.change.taskId !== fix.taskId);
-    if (memberLeft && !fixLeft) {
-      const refused = setMemberRefusal(based, memberLeft.change.taskId, {
-        head: memberLeft.change.head,
-        reason: memberLeft.reason,
-        at,
-        cause: "combine",
-      });
-      if (refused.record !== record) owner.save(repoId, refused.record);
-      if (refused.fresh) {
-        options.repairRefused?.({
+    let next = based;
+    const heard: Parameters<NonNullable<BatchesOptions["repairRefused"]>>[0][] = [];
+    for (const { change, reason } of refusedOf(
+      result.leftOut,
+      open.members,
+      new Set([fix.taskId]),
+    )) {
+      const { taskId, head } = change;
+      const refusal = { head, reason, at, cause: "combine" as const };
+      const isFix = taskId === fix.taskId;
+      const refused = isFix
+        ? setFixRefusal(next, repair, refusal)
+        : setMemberRefusal(next, taskId, refusal);
+      next = refused.record;
+      if (refused.fresh)
+        heard.push({
           repo,
           open,
-          kind: "member",
-          taskId: memberLeft.change.taskId,
-          head: memberLeft.change.head,
-          reason: memberLeft.reason,
+          kind: isFix ? "fix" : "member",
+          taskId,
+          head,
+          reason,
           cause: "combine",
           trial: true,
         });
-        options.settle([memberLeft.change.taskId]);
-      }
-      return;
     }
-    const reason = fixLeft ? fixLeft.reason : BATCH_WORDS.trialNotCarried(hold.head);
-    const refused = setFixRefusal(based, repair, {
-      head: fix.head,
-      reason,
-      at,
-      cause: "combine",
-    });
-    if (refused.record !== record) owner.save(repoId, refused.record);
-    if (refused.fresh) {
-      options.repairRefused?.({
-        repo,
-        open,
-        kind: "fix",
-        taskId: fix.taskId,
-        head: fix.head,
-        reason,
-        cause: "combine",
-        trial: true,
-      });
-      options.settle([fix.taskId]);
-    }
+    if (next !== record) owner.save(repoId, next);
+    for (const each of heard) options.repairRefused?.(each);
+    if (heard.length) options.settle(heard.map((each) => each.taskId));
     return;
   }
   const waiting = result.waiting ?? [];

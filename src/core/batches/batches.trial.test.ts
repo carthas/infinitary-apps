@@ -658,6 +658,27 @@ describe("a held batch's early run with its declared fix", () => {
     });
   });
 
+  // Intent: outside request #978, a bug being fixed: a held change whose branch moved was left out,
+  // the fix that edits its file clashed without it, and only the fix was refused and told to
+  // rebuild. The held change is named, and the fix keeps no refusal.
+  it("names the held change it could not carry, and leaves the fix that clashed without it unrefused", async () => {
+    const { home, held } = await heldWithFix();
+    home.conflicting.add(EXPORT.taskId);
+    home.conflicting.add(FIX.taskId);
+    const pushesBefore = home.heard.pushes.length;
+
+    await confirm(home, FIX);
+
+    expect(home.heard.pushes).toHaveLength(pushesBefore);
+    expect(home.open().hold?.head).toBe(held.head);
+    expect(home.heard.repairRefused.map(({ kind, taskId }) => ({ kind, taskId }))).toEqual([
+      { kind: "member", taskId: "t-export" },
+    ]);
+    const { members, fixes } = home.record().repairSet ?? {};
+    expect(members?.filter((m) => m.refusal).map((m) => m.taskId)).toEqual(["t-export"]);
+    expect(fixes?.filter((f) => f.refusal)).toEqual([]);
+  });
+
   // When a held member's approval ends while an early run is running, a passing
   // run with the fix approved must not promote and silently drop that member.
   it("keeps the batch held without promoting when a held member's approval ended during an early run", async () => {

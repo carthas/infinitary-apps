@@ -1971,7 +1971,15 @@ When the change ahead merges with its batch, `clashesEnded` records a clash with
 Its crewmate hears to bring it up to date unless its rebuild on that batch still stands.
 When the change ahead leaves the batch and the line without merging, the exclusion is cleared and the kept merge runs again, except while a changed open batch must recheck the rebuild or the exclusion names a recovery.
 Each fetch and the push wait at most `REMOTE_TIMEOUT_MS` on the place the project lives, because every writer of the project's batch waits behind them.
-A call that limit ends fails the pass, so the next one reads again, and a change is never left out for a branch that could not be read in time.
+A call that limit ends fails the pass, so the next one reads again, and a change is never left out for a branch that could not be read.
+A fetch that fails any other way,
+such as a dropped connection,
+is no reading of the branch either:
+git ends it as it ends one for a branch that is gone,
+so the combine asks the host to list the branch,
+leaves the change out only when the list does not hold it,
+and otherwise fetches it once more before the pass fails (`remoteCommit`,
+`src/core/batches/stackReplay.ts`).
 The combined version is pushed with a lease to a branch the app owns, `infinitary-batch/<id>` (`BATCH_BRANCH_PREFIX`), and opened as one pull request with the captain's sign-in.
 A batch of one carries its change's own title and story, so it reads as that change's pull request would.
 So confirming a story on the pushed branch counts it, the words around it included, against the host's limit on a description, as a pull request of the change's own is counted before publishing, and refuses one the limit cannot hold (`ChangePresentations.confirmBranch`).
@@ -2586,7 +2594,20 @@ A task recorded as the batch's repair while a held member's approval-ended refus
 A combine refusal on a held member stops every later automatic combine until Try again or a send-back of that member; a combine refusal on a joined fix likewise stops every later automatic combine, skips early runs (a confirmed new version starts no early run while the refusal stands), and keeps the hold through a green rerun or declared pass until Try again, an approved new version of the fix, a send-back of the fix, or its withdrawal.
 An approval-ended refusal stops every combine, Try again and a green rerun or declared pass included, until the held version itself is re-approved or sent back (an approval of a refused member's new version waits in line for the next batch while the held version stays answerable by send-back).
 Try again under that stop pushes nothing and is refused in words, in Settings and to the first mate alike, naming the changes whose approval ended, the held version and the two answers that let the batch go on (`BATCH_WORDS.retryApprovalEnded`).
-`startTrial` records the same refusal instead of returning in silence (`src/core/batches/trial.ts`); its combine reads what the batch's own combine reads, the merged-base facts of a member built on a task that merged since and whether the host allows a merge commit among them (`batchCombineInput`, `src/core/batches/combineInput.ts`), so it leaves a held member out exactly where that combine would.
+A combine that leaves out both a held change and a fix refuses the held change alone,
+since the fix builds on what the batch holds and may clash only because that change is missing;
+the fix stays unrefused and is tried again once the held change is answered (`refusedOf`,
+`src/core/batches/repairSet.ts`).
+While a refusal stops the combine,
+the answer to a fix's declaration names each refused change,
+its reason and the answers that end it,
+instead of saying the batch combines now (`combineStops`,
+`BATCH_DECLARATION_WORDS.fixStopped`).
+`startTrial` records the same refusals instead of returning in silence (`src/core/batches/trial.ts`);
+its combine reads what the batch's own combine reads,
+the merged-base facts of a member built on a task that merged since and whether the host allows a merge commit among them (`batchCombineInput`,
+`src/core/batches/combineInput.ts`),
+so it leaves a held member out exactly where that combine would.
 Once a batch has held, no later combine of it takes a change from the line, a change rebuilt on its version included, whether it fell behind the default branch, a member was reworded, the last look found an approval gone or its branch moved; the line forms the next batch once the held batch merges or ends, as any batch forms ("The batch gap").
 The order of approval and declaration does not matter: a change already approved and waiting in line has its repair-set fix entry updated as it is declared and joins on the pass the declaration starts, and one approved later updates its repair-set fix entry as it goes in line (`Batches.declareFix`, `Batches.enqueue`).
 An approval of the same version again keeps its place.

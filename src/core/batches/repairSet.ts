@@ -205,6 +205,61 @@ export function heldVersions(record: BatchRecord): string[] {
   return head && !held.includes(head) ? [head, ...held] : held;
 }
 
+/**
+ * Of the changes a stopped combine of a held batch left out, those it refuses: the held changes,
+ * else the declared fixes that joined it, else the fixes joining now. A fix builds on what the
+ * batch holds, so one left out beside a held change may clash only because that change is
+ * missing: it is tried again, unrefused, once the held change is answered.
+ */
+export function refusedOf<T extends { change: Pick<BatchChange, "taskId"> }>(
+  leftOut: readonly T[],
+  members: readonly Pick<BatchChange, "taskId">[],
+  fixTasks: ReadonlySet<string>,
+): T[] {
+  const held = new Set(members.map((member) => member.taskId));
+  const of = (inBatch: boolean, isFix: boolean) =>
+    leftOut.filter(
+      ({ change }) => held.has(change.taskId) === inBatch && fixTasks.has(change.taskId) === isFix,
+    );
+  return [of(true, false), of(true, true), of(false, true)].find((some) => some.length > 0) ?? [];
+}
+
+/** What stops a held batch from combining: a held change or a declared fix it could not carry. */
+export type CombineStop = {
+  taskId: string;
+  role: "member" | "fix";
+  /** The held version a refused fix is rebuilt on. */
+  base?: string;
+} & Pick<BatchRepairRefusal, "head" | "reason" | "cause">;
+
+/**
+ * The refusals that keep a held batch from combining with `taskId`'s declared fix, for the
+ * answer to its declaration: a held change's, a joined fix's, that of another fix refused in
+ * line, which every combine still carries, and this fix's own at the commit it declared.
+ */
+export function combineStops(record: BatchRecord, taskId: string): CombineStop[] {
+  const rs = record.repairSet;
+  const open = record.open;
+  if (!open?.hold || !rs) return [];
+  const held = open.hold.head;
+  return [
+    ...rs.members.flatMap(({ taskId: id, refusal }) =>
+      refusal && hasMemberRefusal(record, undefined, id)
+        ? [{ ...refusal, taskId: id, role: "member" as const }]
+        : [],
+    ),
+    ...rs.fixes.flatMap(({ taskId: id, refusal, base = held }) => {
+      const carriers = [...open.members, ...record.line].filter((entry) =>
+        declarationsOf(record, entry).includes(id),
+      );
+      const stops =
+        carriers.some((entry) => entry.head === refusal?.head) ||
+        (id === taskId && carriers.length === 0);
+      return refusal && stops ? [{ ...refusal, taskId: id, role: "fix" as const, base }] : [];
+    }),
+  ];
+}
+
 /** Whether an approved change in line is refused at its current version in `repairSet`. */
 export function isRefusedFix(
   record: BatchRecord,

@@ -451,6 +451,62 @@ describe("a repair's answer to its project's held batch", () => {
     expect(at.forge.batchHead).not.toBe(before);
   });
 
+  // Intent: outside request #978, a bug being fixed: while a held change could not be carried, a
+  // fix declared next was told the batch is combined again now, and nothing ever combined.
+  it.each([
+    ["approved", true],
+    ["not approved yet", false],
+  ])(
+    "answers a fix declared while a held change stops the batch, %s, with that change, why and what ends it",
+    async (_when, approved) => {
+      const at = await held();
+      const before = at.forge.batchHead;
+      at.conflicting.add("parser01");
+      at.other("first001", "test: match the date test to the parser", AXIS_HEAD);
+      await at.batches.declareFix(REPO, "first001");
+      await at.pass();
+      at.conflicting.clear();
+      await at.confirmed();
+      if (approved) await at.service.merges.merge(TASK, at.guard());
+
+      const answer = await at.service.checkTool.checkForCrew(TASK, {
+        batch: { fix: true, evidence },
+      });
+      for (let pass = 0; pass < 3; pass++) await at.pass();
+
+      expect(at.forge.batchHead).toBe(before);
+      const parser = at.tasks.get("parser01")?.key;
+      expect(parser).toBeTruthy();
+      expect(answer).toContain("combines nothing");
+      expect(answer).toContain(`${parser}, a change in it, could not be carried at ${PARSER_HEAD}`);
+      expect(answer).toContain("it no longer combines with the branch work goes into");
+      expect(answer).toContain(`send ${parser} back`);
+      expect(answer).not.toContain("combined again and its checks run again");
+    },
+  );
+
+  // Intent: outside request #978: another fix refused in line also stops the combine this fix joins.
+  it("answers a fix declared behind another refused fix with that fix and why", async () => {
+    const at = await held();
+    const before = at.forge.batchHead;
+    at.conflicting.add("first001");
+    at.other("first001", "test: match the date test to the parser", AXIS_HEAD);
+    await at.batches.declareFix(REPO, "first001");
+    await at.pass();
+    await at.confirmed();
+    await at.service.merges.merge(TASK, at.guard());
+
+    const answer = await at.service.checkTool.checkForCrew(TASK, {
+      batch: { fix: true, evidence },
+    });
+    await at.pass();
+
+    expect(at.forge.batchHead).toBe(before);
+    const first = at.tasks.get("first001")?.key;
+    expect(first).toBeTruthy();
+    expect(answer).toContain(`${first}'s fix could not be carried at ${AXIS_HEAD}`);
+  });
+
   // Intent: a bug being fixed: a passed version held by a rule of the default branch keeps, and
   // its fix goes to the next batch (docs/forge.md, "A held batch"), so the answer to the
   // declaration says so and what happens is what it says.
