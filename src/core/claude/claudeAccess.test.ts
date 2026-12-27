@@ -350,7 +350,7 @@ describe("the person's gateway headers as a client starts", () => {
 
   it.each([
     { kind: "crewmate", spec: crewmate, attachment },
-    { kind: "fenced crewmate", spec: { ...crewmate, fenced: true }, attachment },
+    { kind: "fenced crewmate", spec: { ...crewmate, fenced: true as const }, attachment },
     {
       kind: "first mate",
       spec: seatSpec({ binding, model, cwd: ".", sessionsDir: ".", tools: [] }),
