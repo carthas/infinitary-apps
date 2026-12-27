@@ -99,6 +99,11 @@ export class WorkPresentation {
 
   private due(): void {
     this.cancelWait = undefined;
+    // Diagnostic only: hold the first pass until the board is built, as a slow computer orders them.
+    if ((this.options.protocol as unknown as { late?: () => boolean }).late?.()) {
+      this.schedule();
+      return;
+    }
     try {
       if (this.holds > 0 || this.disposed) return;
       this.queued = false;

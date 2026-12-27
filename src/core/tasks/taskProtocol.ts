@@ -482,6 +482,11 @@ export class TaskProtocol {
     return waited;
   }
 
+  /** Diagnostic only. */
+  late(): boolean {
+    return this.unbuilt();
+  }
+
   private unbuilt(): boolean {
     return !this.disposed && (this.warming !== undefined || !this.cache || this.rebuildAll);
   }

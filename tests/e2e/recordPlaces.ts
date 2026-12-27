@@ -300,6 +300,7 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
         last = result;
       }
       const sorted = times.toSorted((a, b) => a - b);
+      console.log(`[freeze diag] at rest, ${place}: ${times.map((ms) => ms.toFixed(1)).join(" ")}`);
       readings.push({
         place,
         runs,

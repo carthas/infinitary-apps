@@ -399,6 +399,10 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     console.log(
       `[freeze journey] ${record.length} stall(s); busiest: ${busiest ? described(busiest, steps) : "none"}`,
     );
+    for (const line of record.toSorted((a, b) => b.cpuMs - a.cpuMs).slice(0, 8))
+      console.log(
+        `[freeze diag] ${described(line, steps).slice(0, 420)} | ${JSON.stringify({ speed: line.speed, gc: line.gc, step: line.step })}`,
+      );
     // How many stalls have a call path, and how long each took to arrive once
     // asked for: the wait until the main thread next ran JavaScript, as well
     // as the read itself.
