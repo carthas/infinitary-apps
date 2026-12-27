@@ -1,0 +1,34 @@
+--- a/src/core/devices/firewall.ts
++++ b/src/core/devices/firewall.ts
+@@ -69,6 +69,20 @@
+ const NIXOS_TABLE = /^\s*table\s+inet\s+nixos-fw\s*\{/;
+ /** Fedora Workstation's own zone, which lets every port from 1025 in. */
+ const OPEN_ZONE = "FedoraWorkstation";
++/**
++ * What `pkcheck` is asked before firewalld is: whether this user may read its
++ * ports. firewalld puts the same question to polkit in the mode that may raise
++ * the desktop's password prompt, and under its server policy, which Ubuntu
++ * ships, every query raised one. `pkcheck` answers without a prompt unless
++ * `--allow-user-interaction` is given.
++ */
++const FIREWALLD_TELLS = [
++  "--action-id",
++  "org.fedoraproject.FirewallD1.config.info",
++  "--process",
++  String(process.pid),
++];
++
+ /** The firewall that may keep devices out of this Linux computer, or null when none is known to. */
+ export async function firewallKeepsOut(look: FirewallLook): Promise<DeviceFirewall | null> {
+   const readFile = look.readFile ?? readable;
+@@ -85,7 +99,9 @@
+     (await run(systemctl, ["is-active", "--quiet", service])).ok;
+   const firewallCmd = which("firewall-cmd");
+   if (firewallCmd && (await active("firewalld.service"))) {
+-    if ((await run(firewallCmd, [`--query-port=${port}/tcp`])).ok) return null;
++    const pkcheck = which("pkcheck");
++    const tells = !pkcheck || (await run(pkcheck, FIREWALLD_TELLS)).ok;
++    if (tells && (await run(firewallCmd, [`--query-port=${port}/tcp`])).ok) return null;
+     const zone = await run(firewallCmd, ["--get-default-zone"]);
+     return zone.ok && zone.output === OPEN_ZONE ? null : { name: "firewalld", port };
+   }
