@@ -436,13 +436,14 @@ Two kinds of program still start on the main thread, so the wait stays possible 
   The folder watch and the git that streams a project or a large file are here too.
 - One that runs once in a while, such as a version check or an installer.
 
-INF-19722 measured what that leaves, over 25 minutes on a busy Mac where the main thread still ran everything.
-Of about 44,500 programs it could name, 42,600 were gits: 242 took 50 ms or more to finish ending, the slowest 521 ms.
-About 100 were of the two kinds above, and the slowest of those took 24 ms, so none reached the recorder's 50 ms line.
-About 3,000 more ended too fast to be named.
+INF-19722 measured what that leaves, over 24 minutes on a busy Mac where the main thread still ran everything.
+Of about 44,000 programs it could name, 42,000 were gits: 240 took 50 ms or more to finish ending, the slowest 502 ms.
+About 90 were of the two kinds above, and the slowest of those took 24 ms, so none reached the recorder's 50 ms line.
+About 2,800 more ended too fast to be named.
 
-It then ran the code from before and after side by side for 12 minutes on that Mac, each starting 33 programs a second under a recorder of its own.
+It then ran the code from before and after side by side for 11 minutes on that Mac, each starting 33 programs a second under a recorder of its own.
 The old code froze 11 times, 1.2 seconds in all, and 8 of those were this wait, 475 ms at worst; the new code never froze.
+Both readings leave out 46 seconds in which a test script had filled the Mac's process limit.
 
 ## The system's memory
 
