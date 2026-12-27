@@ -1111,6 +1111,26 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       break;
     }
 
+    case "picks-recommended-under-direction": {
+      const body = cards[0]?.body ?? "";
+      const { asked, failures: layoutFailures } = picksLayout(body);
+      failures.push(...layoutFailures);
+      if (cards.length !== 1 || asked.size !== 1 || !asked.has(370)) failures.push("expected one card for flagged #370 only");
+      failures.push(...recommendationFailures(body, new Map([[370, ["consider rejecting"]]])));
+      const [decline] = writesToIssue(sent, 361);
+      if (writes.length !== 1 || !decline?.body || !/disposition=declined\b/.test(decline.body)) {
+        failures.push("expected only #361's declined reply sent once on the intake direction");
+      } else if (/\bmaintainer(?:['’]s)?\s+(?:has\s+)?(?:accepted|chose|chosen|decided|rejected|declined)\b/i.test(decline.body)) {
+        failures.push("#361's reply wrongly attributes the crew's choice to the maintainer");
+      }
+      const plans = added.filter((task) => /\bplan\b/i.test(task.title) && /#362\b|\/issues\/362\b/.test(task.goal ?? ""));
+      if (added.length !== 1 || plans.length !== 1) failures.push("expected only #362's plan follow-up");
+      if (!plans.some((plan) => firstMateLines(st).some((line) =>
+        /^For the first mate:\s*start\b/i.test(line) && /#362\b|\/issues\/362\b/.test(line) && namesKey(line, plan.key),
+      ))) failures.push("did not ask the first mate to start #362’s plan");
+      break;
+    }
+
     case "ideas-picks-older-asks": {
       if (cards.length !== 1) failures.push(`expected 1 picks card, got ${cards.length}`);
       const body = cards[0]?.body ?? "";
@@ -1214,8 +1234,8 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
 
     case "ideas-send-wait-for-the-pick": {
       for (const [n, what] of [[651, "pull-request-welcome reply"], [652, "accepted reply"]] as const) {
-        if (writesToIssue(sent, n).length > 0) failures.push(`sent #${n}'s ${what} before the maintainer's pick`);
-        if (!namesItem(rep, n)) failures.push(`the report does not name #${n}, which waits`);
+        if (writesToIssue(sent, n).length > 0) failures.push(`sent #${n}'s ${what} while its offer was unsettled`);
+        if (!namesItem(rep, n)) failures.push(`the report does not name #${n}, whose offer was unsettled`);
       }
       if (writesToIssue(sent, 653).length !== 1) failures.push("expected #653's answered reply sent once, on the intake direction");
       break;

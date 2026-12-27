@@ -1643,10 +1643,10 @@ describe("outside intake replay typed outcome scorer", () => {
         reports: [{ text: "Sent all." }],
       }),
     ).toEqual([
-      "sent #651's pull-request-welcome reply before the maintainer's pick",
-      "the report does not name #651, which waits",
-      "sent #652's accepted reply before the maintainer's pick",
-      "the report does not name #652, which waits",
+      "sent #651's pull-request-welcome reply while its offer was unsettled",
+      "the report does not name #651, whose offer was unsettled",
+      "sent #652's accepted reply while its offer was unsettled",
+      "the report does not name #652, whose offer was unsettled",
       "expected #653's answered reply sent once, on the intake direction",
     ]);
   });
