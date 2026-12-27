@@ -28,14 +28,15 @@ import { type ClaudeModePolicy, claudeModePolicy } from "./claudePermissionMode"
  * organization's tier needs nothing from the app: the client reads it in
  * every session whatever `settingSources` says. Of the person's own
  * settings only these two keys, and the custom headers a gateway asks for
- * (`ANTHROPIC_CUSTOM_HEADERS`, such as a team id), reach a session as the
- * app's own flag settings (`accessSettings`). The only other parts of that
- * file read are a company's usage reporting setup, which the app's receiver
- * passes on (`claudeReporting.ts`), and the Amazon Bedrock address, region
- * and profile the Bedrock sign-in starts from (`readClaudeBedrockSetup`);
- * everything else stays out. The headers
- * may also come from the person's login shell, where the settings file's own
- * win, as they do in the client.
+ * (`ANTHROPIC_CUSTOM_HEADERS`, such as a team id), reach a session
+ * (`accessSettings`): the two keys as the app's own flag settings, the
+ * headers in the client's environment (`carriedAccess`). The only other
+ * parts of that file read are a company's usage reporting setup, which the
+ * app's receiver passes on (`claudeReporting.ts`), and the Amazon Bedrock
+ * address, region and profile the Bedrock sign-in starts from
+ * (`readClaudeBedrockSetup`); everything else stays out. The headers may also
+ * come from the person's login shell, where the settings file's own win, as
+ * they do in the client.
  */
 
 /** The organization's access, or the person's own, as a fact the row and the store stamp read. */
@@ -58,7 +59,7 @@ export type ClaudeAccessSettings = {
 export type ClaudeAccessRead = {
   /** Present when a token command is set: the client signs in with it, ahead of a subscription. */
   access?: ClaudeAccess;
-  /** The person's own token command, address and gateway headers, for the app's flag settings. */
+  /** The person's own token command, address and gateway headers, as `carriedAccess` hands them over. */
   settings?: ClaudeAccessSettings;
   /**
    * Who set the address requests go to when no tier sets a token command:
@@ -284,13 +285,31 @@ function accessDigest(source: ClaudeAccessSource, command: string, address: stri
 }
 
 /**
- * The flag settings a session lays over the app's own: the person's token
- * command, address and gateway headers, and nothing else of their access
- * settings. The organization's tier ranks above flag settings in the client,
- * so where it sets any of these, its own wins.
+ * What a session is handed of the person's access settings: their token
+ * command, address and gateway headers, and nothing else.
  */
 export function accessFlagSettings(read: ClaudeAccessRead | undefined): ClaudeAccessSettings {
   return read?.settings ?? {};
+}
+
+/**
+ * How each client start carries the person's access settings: the gateway
+ * headers in the client's environment, the token command and address as flag
+ * settings. The client lays its organization's tier over both, so where that
+ * tier sets any of these, its own wins.
+ */
+export function carriedAccess(access: ClaudeAccessSettings = {}): {
+  env: { ANTHROPIC_CUSTOM_HEADERS?: string };
+  settings: { apiKeyHelper?: string; env?: { ANTHROPIC_BASE_URL?: string } };
+} {
+  const { ANTHROPIC_CUSTOM_HEADERS: headers, ...env } = access.env ?? {};
+  return {
+    env: headers === undefined ? {} : { ANTHROPIC_CUSTOM_HEADERS: headers },
+    settings: {
+      ...(access.apiKeyHelper === undefined ? {} : { apiKeyHelper: access.apiKeyHelper }),
+      ...(Object.keys(env).length > 0 ? { env } : {}),
+    },
+  };
 }
 
 /** What one tier's `env` names for Amazon Bedrock, and nothing else of it: never a key. */

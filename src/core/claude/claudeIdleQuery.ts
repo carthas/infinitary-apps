@@ -8,7 +8,7 @@ import type {
 } from "@anthropic-ai/claude-agent-sdk";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "@shared/claudeClient";
 import { atUtilityQos } from "../utilityQos";
-import type { ClaudeAccessSettings } from "./claudeAccess";
+import { type ClaudeAccessSettings, carriedAccess } from "./claudeAccess";
 import { claudeEnvFor, resolveClaudeExecutable } from "./claudeCli";
 import { ClaudeClientExit } from "./claudeClientProcess";
 
@@ -104,6 +104,7 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
       .query as unknown as IdleClaudeQueryFactory<Q>);
   // Stopped before its client spawned: start none while a sign-in waits.
   if (options.stop?.aborted) throw new IdleClaudeQueryStopped();
+  const access = carriedAccess(options.settings);
   const input = idleInput();
   const output = options.output ? stderrReader(options.output) : undefined;
   const exits = options.stop
@@ -115,13 +116,11 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
       cwd: options.cwd ?? process.cwd(),
       // The account's own login, or the machine's default, and nothing
       // ambient - the same boundary a crewmate session runs under (claudeCli.ts).
-      env: { ...claudeEnvFor(undefined, options.configDir), ...options.env },
+      env: { ...claudeEnvFor(undefined, options.configDir), ...access.env, ...options.env },
       // The user's own machine-wide Claude configuration is theirs: the
       // client answers as a crewmate run would see it.
       settingSources: [],
-      ...(options.settings && Object.keys(options.settings).length > 0
-        ? { settings: options.settings }
-        : {}),
+      ...(Object.keys(access.settings).length > 0 ? { settings: access.settings } : {}),
       // Only the app's own tool servers, here none: the person's
       // connectors, plugins and project `.mcp.json` never mount.
       strictMcpConfig: true,

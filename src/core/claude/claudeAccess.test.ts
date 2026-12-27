@@ -1,16 +1,33 @@
+import { EventEmitter } from "node:events";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { resolveSettings } from "@anthropic-ai/claude-agent-sdk";
+import { PassThrough } from "node:stream";
+import {
+  type Options,
+  query,
+  resolveSettings,
+  type SDKUserMessage,
+  type SpawnedProcess,
+  type SpawnOptions,
+} from "@anthropic-ai/claude-agent-sdk";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { seatSpec } from "../../../tests/helpers/seatSession";
+import { claudeSearchSpec } from "../search/claudeSearch";
+import { questionSessionSpec } from "../session/questionSession";
+import { LOCAL_MACHINE_ID } from "../session/session";
 import {
   accessFlagSettings,
   assertClaudeWorkSettings,
+  type ClaudeAccessSettings,
   type ResolveClaudeSettings,
   readClaudeAccess,
   readClaudeBedrockSetup,
   readClaudeWorkSettings,
 } from "./claudeAccess";
+import { withIdleClaudeQuery } from "./claudeIdleQuery";
+import { claudeSessionOptions } from "./claudeSessionOptions";
 
 /**
  * What Infinitary reads of the Claude access an organization or the person
@@ -249,5 +266,157 @@ describe("Claude Code's Amazon Bedrock settings", () => {
         throw new Error("plutil failed");
       }),
     ).toBeUndefined();
+  });
+});
+
+/**
+ * INF-19683: the gateway headers a person set reach every client the app
+ * starts in its environment, and the token command and address as flag
+ * settings.
+ *
+ * Bounded check on the client library's own start of a client: every kind of
+ * session, every permission mode one can ask for, every mix of the three
+ * keys, and an app environment with and without headers of its own. The
+ * header texts are the forms Claude Code reads, one header to a line.
+ */
+describe("the person's gateway headers as a client starts", () => {
+  const COMMANDS = [undefined, "~/bin/gateway-token --profile work"];
+  const ADDRESSES = [undefined, "https://llm-gateway.example.com"];
+  const HEADERS = [
+    undefined,
+    "X-Team-Id: platform-7f3a",
+    "X-Gateway-Key: made-up-key-7f3a\nX-Team-Id: platform-7f3a",
+    'X-Route: {"tier": "gold-7f3a"}\r\nX-Note: caf\u00e9 "7f3a"',
+  ];
+  const APP_HEADERS = "X-Team-Id: from-the-launch";
+
+  const ACCESSES: ClaudeAccessSettings[] = COMMANDS.flatMap((apiKeyHelper) =>
+    ADDRESSES.flatMap((ANTHROPIC_BASE_URL) =>
+      HEADERS.map((ANTHROPIC_CUSTOM_HEADERS) => {
+        const env = {
+          ...(ANTHROPIC_BASE_URL ? { ANTHROPIC_BASE_URL } : {}),
+          ...(ANTHROPIC_CUSTOM_HEADERS ? { ANTHROPIC_CUSTOM_HEADERS } : {}),
+        };
+        return {
+          ...(apiKeyHelper ? { apiKeyHelper } : {}),
+          ...(Object.keys(env).length > 0 ? { env } : {}),
+        };
+      }),
+    ),
+  );
+
+  /** What the client library asks to start for `options`; the stand-in runs nothing. */
+  function startOf(options: Options): SpawnOptions {
+    const starts: SpawnOptions[] = [];
+    const session = query({
+      prompt: (async function* (): AsyncGenerator<SDKUserMessage> {})(),
+      options: {
+        ...options,
+        spawnClaudeCodeProcess: (start) => {
+          starts.push(start);
+          return Object.assign(new EventEmitter(), {
+            stdin: new PassThrough(),
+            stdout: new PassThrough(),
+            killed: false,
+            exitCode: 0,
+            kill: () => true,
+          }) as SpawnedProcess;
+        },
+      },
+    });
+    session.close();
+    expect(starts).toHaveLength(1);
+    return starts[0] as SpawnOptions;
+  }
+
+  function expectCarried(start: SpawnOptions, access: ClaudeAccessSettings, app?: string): void {
+    const { ANTHROPIC_CUSTOM_HEADERS: headers, ...rest } = access.env ?? {};
+    const where = JSON.stringify({ access, app });
+    expect(start.env.ANTHROPIC_CUSTOM_HEADERS, where).toBe(headers ?? app);
+    const args = start.args.join("\n");
+    expect(args, where).not.toContain("ANTHROPIC_CUSTOM_HEADERS");
+    // Every header text above holds this in each of its values.
+    expect(args, where).not.toContain("7f3a");
+    const at = start.args.indexOf("--settings");
+    const settings = at < 0 ? {} : JSON.parse(start.args[at + 1] ?? "");
+    expect(settings.apiKeyHelper, where).toBe(access.apiKeyHelper);
+    expect(settings.env, where).toEqual(rest.ANTHROPIC_BASE_URL ? rest : undefined);
+  }
+
+  const binding = { backend: "claude", accountId: "acct_gateway" } as const;
+  const model = { provider: "anthropic-claude", id: "claude-haiku-4-5" };
+  const attachment = { session: { sessionId: "6f1c1f5e-3c0f-4c0e-9d51-0b7f4a1f2c3d" } };
+  const crewmate = codingSpec({ binding, model, cwd: ".", recordDir: "." });
+
+  it.each([
+    { kind: "crewmate", spec: crewmate, attachment },
+    { kind: "fenced crewmate", spec: { ...crewmate, fenced: true }, attachment },
+    {
+      kind: "first mate",
+      spec: seatSpec({ binding, model, cwd: ".", sessionsDir: ".", tools: [] }),
+      attachment,
+    },
+    {
+      kind: "question",
+      spec: questionSessionSpec({ binding, model, homeDir: ".", instruction: "Pick one." }),
+    },
+    {
+      kind: "web search",
+      spec: claudeSearchSpec(
+        {
+          open: () => Promise.reject(new Error("no session opens here")),
+          machine: LOCAL_MACHINE_ID,
+          owner: "task-1",
+          cwd: "/",
+          accountId: binding.accountId,
+          model,
+        },
+        () => {},
+      ),
+    },
+  ])("ride the environment of a $kind session", ({ spec, attachment }) => {
+    for (const access of ACCESSES)
+      for (const mode of ["bypassPermissions", "auto", "default"] as const)
+        for (const app of [undefined, APP_HEADERS])
+          expectCarried(
+            startOf(
+              claudeSessionOptions({
+                spec,
+                env: { PATH: "/usr/bin", ...(app ? { ANTHROPIC_CUSTOM_HEADERS: app } : {}) },
+                executable: "/usr/local/bin/claude",
+                stderr: () => {},
+                access,
+                mode,
+                ...(attachment ? { attachment } : {}),
+              }),
+            ),
+            access,
+            app,
+          );
+  });
+
+  it("ride the environment of the read that lists an account's models", async () => {
+    for (const access of ACCESSES)
+      for (const app of [undefined, APP_HEADERS]) {
+        vi.stubEnv("ANTHROPIC_CUSTOM_HEADERS", app);
+        let opened: Options | undefined;
+        await withIdleClaudeQuery(
+          {
+            timeoutMs: 5_000,
+            timeoutText: "not in time",
+            settings: access,
+            factory: ({ options }) => {
+              opened = options;
+              return { close: () => {} };
+            },
+          },
+          async () => {},
+        );
+        expectCarried(
+          startOf({ ...opened, pathToClaudeCodeExecutable: "/usr/local/bin/claude" }),
+          access,
+          app,
+        );
+      }
   });
 });

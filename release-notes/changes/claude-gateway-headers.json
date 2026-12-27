@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "claude-gateway-headers",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Claude sessions get your gateway’s headers in their environment",
+      "body": "When you set extra headers for a gateway in your Claude Code settings or your login shell, Infinitary now hands them to each Claude session in its environment. The gateway receives the same headers as before.",
+      "noPicture": "Nothing on screen changes; only how a Claude session is handed the headers does.",
+      "noDocsSite": "No page says how a Claude session is handed these headers.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -10,7 +10,7 @@ import { compactionNow, SESSION_COMPACTION } from "../session/compaction";
 import type { SessionCompaction, SessionSpec } from "../session/session";
 import type { BoundTool } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
-import type { ClaudeAccessSettings } from "./claudeAccess";
+import { type ClaudeAccessSettings, carriedAccess } from "./claudeAccess";
 import { claudeEnvFor } from "./claudeCli";
 import { type ClaudeClientExit, claudeClientSpawn } from "./claudeClientProcess";
 import {
@@ -372,6 +372,7 @@ export function claudeSummaryInstructions(instructions: string): HookCallback {
  */
 export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options {
   const { spec } = input;
+  const access = carriedAccess(input.access);
   const request = spec.bounds?.request;
   const level = spec.thinking.level;
   const attachment = input.attachment;
@@ -409,12 +410,14 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ...(coding && hostPlatform() !== "win32" ? { owner: spec.owner } : {}),
         ...(input.exit ? { exit: input.exit } : {}),
       }),
-      // The account's own login and nothing ambient, none of the
-      // person's Claude notes, plus the session state events the settle rule
-      // reads, the output bound, for the seat none of the client's per-turn
-      // extras, and for a coding session the longest command time limit.
+      // The account's own login and nothing ambient, the person's gateway
+      // headers, none of their Claude notes, plus the session state events
+      // the settle rule reads, the output bound, for the seat none of the
+      // client's per-turn extras, and for a coding session the longest
+      // command time limit.
       env: {
         ...claudeSessionEnv(input.env, input.configDir),
+        ...access.env,
         ...CLAUDE_SESSION_ENV,
         ...CLAUDE_ROLLING_ENV,
         ...(coding ? CLAUDE_CODING_ENV : CLAUDE_SEAT_ENV),
@@ -425,9 +428,9 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       },
       // The person's own Claude configuration is not the app's: a session
       // imports no settings source on any machine. Of the person's own
-      // settings only the token command, address and gateway headers ride
-      // the flag settings (`accessFlagSettings`), a company's usage
-      // reporting setup is passed on by the app's receiver
+      // settings only the token command and address ride the flag settings
+      // and the gateway headers the environment (`carriedAccess`), a
+      // company's usage reporting setup is passed on by the app's receiver
       // (`claudeReporting.ts`), and an organization's
       // managed settings reach the client whatever this says. Nor is a
       // project's configuration the app's: its settings
@@ -512,7 +515,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // and no hook a skill declares runs. The person's own token command
       // and address, when they set them up for Claude Code, ride along.
       settings: {
-        ...input.access,
+        ...access.settings,
         ...claudeCompactionSettings(compactionNow(spec.compaction) ?? SESSION_COMPACTION),
         ...(coding ? CLAUDE_CODING_SETTINGS : {}),
         ...(hooksOff ? { disableAllHooks: true } : {}),
@@ -567,10 +570,11 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       stderr: input.stderr,
       ...(input.exit ? { exit: input.exit } : {}),
     }),
-    // The account's own login and nothing ambient, none of the person's
-    // Claude notes, plus the output bound.
+    // The account's own login and nothing ambient, the person's gateway
+    // headers, none of the person's Claude notes, plus the output bound.
     env: {
       ...claudeSessionEnv(input.env, input.configDir),
+      ...access.env,
       ...CLAUDE_SESSION_ENV,
       // A one-shot without an explicit bound uses the client's allowance,
       // never an answer-only cap inherited from the shell (INF-1451).
@@ -578,7 +582,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       ...outputCap,
       ...(spec.promptCache === "5m" ? CLAUDE_FIVE_MINUTE_CACHE_ENV : {}),
     },
-    settings: { ...input.access, ...CLAUDE_COMPACTION_SETTINGS },
+    settings: { ...access.settings, ...CLAUDE_COMPACTION_SETTINGS },
     // The person's own Claude configuration is not the app's, but for the
     // token command, address and gateway headers above.
     settingSources: [],
