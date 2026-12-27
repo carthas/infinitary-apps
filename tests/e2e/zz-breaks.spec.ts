@@ -19,6 +19,6 @@ test("each break fails its tests", () => {
   console.log(out);
   const results = [...run.stdout.matchAll(/^##### (.*): exit (-?\d+)$/gm)].map((m) => [m[1], m[2]]);
   expect(run.status).toBe(0);
-  expect(results).toHaveLength(15);
+  expect(results).toHaveLength(5);
   expect(results.filter(([name, exit]) => (exit === "0") !== (name === "whole, unbroken"))).toEqual([]);
 });

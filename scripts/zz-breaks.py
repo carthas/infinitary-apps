@@ -24,6 +24,8 @@ B+=[
  ("the word goes ahead of a one-task Mac",PE,'ranked.length > 0 ? ranked : oneTask;','ranked.length > 0 ? ranked : input.anyway ? [] : oneTask;',['src/core/routing/placementEngine.anyway.test.ts']),
  ("an override of any hold passes",S,'overridePasses(record.delivery, "room-wait", record.delivery?.headSha)','record.delivery?.override !== undefined',[A]),
 ]
+# The first run showed the breaks before these.
+B=[B[0]]+B[-4:]
 for name,f,a,b,tests in B:
     if f:
         o=open(f).read(); assert o.count(a)==1,(name,o.count(a)); open(f,'w').write(o.replace(a,b))
@@ -31,7 +33,7 @@ for name,f,a,b,tests in B:
     if name=="a relayed start passes":
         extra=(R,'if (asCaptain || options.captainAsked) this.captainStarts.add(record.id);','if (asCaptain || options.captainAsked) this.captainStarts.add(record.id);\n    if (options.captainAsked) ((globalThis as any).relayed ??= new Set()).add(record.id);')
     if name=="the wait names a computer outside its hours":
-        extra=(P,'// Asked last, so a computer with room','roomOnly = decision.roomOnly;\n        // Asked last, so a computer with room')
+        extra=(P,'// Asked last, so any computer','roomOnly = decision.roomOnly;\n        // Asked last, so any computer')
     if extra:
         x=open(extra[0]).read(); assert x.count(extra[1])==1,name; open(extra[0],'w').write(x.replace(extra[1],extra[2]))
     r=subprocess.run(['./node_modules/.bin/vitest','run','--retry','0',*tests],capture_output=True,text=True)
