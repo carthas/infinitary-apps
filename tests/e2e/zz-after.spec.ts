@@ -40,6 +40,14 @@ test("after", { tag: MAC_ONLY_TAG }, async () => {
     await expect(boardTile(app.page, second.key)).toBeVisible();
     await pressKey(boardTile(app.page, second.key), "Space");
     await expect(boardMenu(app.page, second.key).menu).toBeVisible();
+    await boardMenu(app.page, second.key).menu.evaluate((menu) =>
+      Promise.all(
+        menu.ownerDocument
+          .getAnimations()
+          .filter((motion) => motion.effect?.getComputedTiming().iterations !== Infinity)
+          .map((motion) => motion.finished.catch(() => undefined)),
+      ),
+    );
     await regionShot(boardEntry(app.page), `${OUT}/board-menu-after.png`);
     await boardMenu(app.page, second.key).entry("start").click();
     await expect(boardConfirm(app.page, second.key).card).toBeVisible();
@@ -50,6 +58,7 @@ test("after", { tag: MAC_ONLY_TAG }, async () => {
     await regionShot(recordCard(app.page), `${OUT}/record-after.png`);
     await recordCard(app.page).locator('[data-record-slot="next"] button').click();
     await regionShot(recordCard(app.page), `${OUT}/record-ask-after.png`);
+    await resizeWindow(app.app, app.page, { width: 1640, height: 900 });
     await heroShot(app.app, app.page, {
       region: recordCard(app.page),
       name: "start-now-waits-for-room",
