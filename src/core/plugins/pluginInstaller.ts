@@ -765,14 +765,14 @@ export class PluginInstaller {
       // A runbook the policy locks serves as locked, so its switch is left alone.
       if (on && !this.options.runbooks?.locked(id)) this.options.runbooks?.set(id, true);
       const manifest = checkRunbookFiles(target);
-      if (listedUpdate) {
+      if (listedUpdate && staged.listing) {
         this.options.broadcast({
           type: "personalized",
           ...saidLine(
             said("feedRunbookUpdated", {
               title: staged.title,
-              author: staged.name,
-              version: staged.version,
+              author: staged.listing.author,
+              version: staged.listing.version,
             }),
           ),
         });
