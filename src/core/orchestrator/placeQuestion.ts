@@ -1,4 +1,3 @@
-import { PLACE_QUESTION } from "@shared/cardParts";
 import type { Card } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { fencedSpans } from "@shared/outsideData";
@@ -16,16 +15,15 @@ import { escapeCardText } from "./cardText";
  * holds a line of the app's own where they stand, and only a card on its way
  * to the captain's screens has them put in. So whatever else reads a card -
  * an agent's list of open cards, a notification, a card's earlier versions -
- * never copies them. Nor does a note the captain points at them with, which is
- * kept and sent as their own words (`withoutQuestionWords`).
+ * never copies them.
  */
 
 /** Where the question stands in its card's saved body. */
 export function questionSlot(askId: string): string {
-  return `<p ${PLACE_QUESTION}="${escapeCardText(askId)}">${escapeCardText(m.integrationsConfirmShown())}</p>`;
+  return `<p data-inf-place-question="${escapeCardText(askId)}">${escapeCardText(m.integrationsConfirmShown())}</p>`;
 }
 
-const SLOT = new RegExp(`<p ${PLACE_QUESTION}="([^"<>]+)">[^<]*</p>`);
+const SLOT = /<p data-inf-place-question="([^"<>]+)">[^<]*<\/p>/;
 
 type Drawn = Pick<Card, "author" | "id" | "taskId" | "body" | "changes" | "pictures" | "width">;
 
@@ -42,11 +40,10 @@ export function withPlaceQuestion<T extends Drawn>(card: T, tasks: QuestionTasks
   const task = card.taskId ? tasks.get(card.taskId) : tasks.capture.taskForCard(card.id);
   const ask = task?.delivery?.writeAsks?.find((kept) => kept.id === askId);
   const question = ask?.kind === "integration" ? ask.confirm : undefined;
-  const said =
+  const words =
     question && !isOutsideDataDeletedNote(question.message)
       ? questionWords(question)
       : `<p>${escapeCardText(m.integrationsConfirmGone())}</p>`;
-  const words = `<div ${PLACE_QUESTION}="${askId}">${said}</div>`;
   const after = slot.index + line.length;
   const body = card.body.slice(0, slot.index) + words + card.body.slice(after);
   const moved = words.length - line.length;

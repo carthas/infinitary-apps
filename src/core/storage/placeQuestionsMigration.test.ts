@@ -127,10 +127,8 @@ it("marks each question kept before it with the day it was asked, and takes its 
       return withPlaceQuestion(saved, tasks).body;
     };
     // The captain's screens still draw each question its ask keeps.
-    const drawn = (id: string, words: string) =>
-      `<div data-inf-place-question="${id}">${words}</div>${REST}`;
-    expect(shown("integration-ask-ia-1")).toBe(drawn("ia-1", `${SAVED}${SAVED_QUESTION}`));
-    expect(shown("integration-ask-ia-2")).toBe(drawn("ia-2", SAVED));
+    expect(shown("integration-ask-ia-1")).toBe(`${SAVED}${SAVED_QUESTION}${REST}`);
+    expect(shown("integration-ask-ia-2")).toBe(`${SAVED}${REST}`);
     expect(shown("integration-ask-ia-gone")).not.toContain("invoice 2214");
     expect(shown("plan-1")).toBe(other);
     expect(cards.history("integration-ask-ia-1").map((one) => one.body)).toEqual([
