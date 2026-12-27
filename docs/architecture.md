@@ -1410,10 +1410,9 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   so working copies share its 300 MB (`tests/install-clones.test.ts`);
   a kept version no install used for two weeks goes at the next install.
   Don't assume future Electron majors have this fixed - verify from the actual tarball (`npm pack`/`pnpm store`), not `npm view`, before relying on a real postinstall again.
-- koffi's library for Apple chips is repaired at install,
-  since as published a signal can change the arguments of a call it is making. koffi lays a call's arguments out in memory of its own and,
-  on an arm64 chip,
-  moves the stack pointer to their end before it loads them. macOS keeps a signal's handler off only the 128 bytes below the stack pointer,
+- The install repairs koffi's library for Apple chips, since as published a signal can change the arguments of a call it is making.
+  A call's arguments lie in memory of koffi's own, and on an arm64 chip it moves the stack pointer to their end before it loads them.
+  The system keeps a signal's handler off only the 128 bytes below the stack pointer on macOS,
   so a signal between those instructions overwrites the first three arguments,
   on the main thread and on koffi's worker threads alike.
   The app's main process takes a signal for every program it started that ends.
@@ -1422,7 +1421,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   and brings the library's own page hashes up to date with no `codesign` and no keychain.
   It covers every call, in the app and in work mode, since both load that one file, which packaging copies from the install.
   It runs in our own `postinstall`, and before `pnpm build` and `pnpm dev`, since pnpm runs no `postinstall` over an install it finds complete.
-  A koffi update whose call code differs fails the install until someone reads the new code. koffi 3.5.1 still loads in the published order,
+  A koffi update whose call code differs fails the install until someone reads the new code.
+  Version 3.5.1 still loads in the published order,
   and also stores a returned structure of floating-point numbers below the stack pointer,
   which the repair does not cover.
   `tests/koffi-calls.test.ts` steps through the installed library's routines with a signal before every instruction, on any computer.
