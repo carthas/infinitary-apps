@@ -136,7 +136,10 @@ const PUBLISHED = {
   vectors:
     "5f2403d5fd7bbfa9fd0300915d0000f9e90300aa3f600291269c476d2494466d228c456d2084446d282040f9261c43a9241442a9220c41a9200440a920013fd6bf030091fd7bc1a8c0035fd6",
 };
-const publishedLibrary = Buffer.from(PUBLISHED.plain.repeat(5) + PUBLISHED.vectors.repeat(5), "hex");
+const publishedLibrary = Buffer.from(
+  PUBLISHED.plain.repeat(5) + PUBLISHED.vectors.repeat(5),
+  "hex",
+);
 
 describe("koffi's calls on an Apple chip", () => {
   it("get every argument as given, whenever signals arrive, in the installed library", () => {
