@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { type Query, query as sdkQuery } from "@anthropic-ai/claude-agent-sdk";
 import type { FmUsage } from "@shared/events";
 import type { ModelSession, SessionEvent, SessionSpec } from "../session/session";
-import type { ClaudeAccessSettings } from "./claudeAccess";
+import type { ClientClaudeAccess } from "./claudeAccess";
 import { readClaudeWorkSettings } from "./claudeAccess";
 import { resolveClaudeExecutable } from "./claudeCli";
 import { ClaudeClientExit } from "./claudeClientProcess";
@@ -56,7 +56,7 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
     /** Hands the account's store back; the lease ignores a second call. */
     private readonly releaseLease: () => void,
     /** The person's own token command, address and gateway headers, read as the session opened. */
-    private readonly access?: ClaudeAccessSettings,
+    private readonly access?: ClientClaudeAccess,
   ) {
     super(spec.owner);
   }

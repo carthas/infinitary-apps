@@ -10,7 +10,8 @@ import {
   type SessionSpec,
 } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
-import { assertClaudeWorkSettings } from "./claudeAccess";
+import { accessForClient, assertClaudeWorkSettings } from "./claudeAccess";
+import { claudeEnvFor } from "./claudeCli";
 import { ClaudeCostReports } from "./claudeCostReports";
 import { withCrewShell } from "./claudeCrewShell";
 import { ClaudeOneShotSession } from "./claudeOneShotSession";
@@ -263,17 +264,18 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
       // The machine's own client (F14): a session whose client is gone or too
       // old fails its open with the client's sentence, as any attach does.
       await refuseMissingClient(deps, env);
-      await assertClaudeWorkSettings(
-        deps.resolveWorkSettings,
-        configDirFor(deps, binding.accountId),
-      );
+      const configDir = configDirFor(deps, binding.accountId);
+      await assertClaudeWorkSettings(deps.resolveWorkSettings, configDir);
       if (spec.shape.turns === "rolling" && clock) {
         return openRolling(spec, spec.shape.record, binding.accountId, clock, env);
       }
       // Held for the session's life: the client refreshes its own login
       // inside the run, and the refresh token behind it is single use.
-      const release = await acquireSessionLease(configDirFor(deps, binding.accountId));
-      const access = await deps.accessSettings?.().catch(() => undefined);
+      const release = await acquireSessionLease(configDir);
+      const access = await accessForClient(
+        await deps.accessSettings?.().catch(() => undefined),
+        claudeEnvFor(env, configDir),
+      );
       return new ClaudeOneShotSession(spec, binding.accountId, env, deps, release, access);
     },
   };

@@ -13,6 +13,7 @@ import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegat
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { crewmateSessionSpec } from "../orchestrator/crewSession";
 import { appPathsFor } from "../paths";
+import { questionSessionSpec } from "../session/questionSession";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
 import {
@@ -79,9 +80,13 @@ function tokenCommand(home: string): { command: string; runs: () => number } {
   return { command, runs: () => Number(readFileSync(count, "utf8")) };
 }
 
-/** A crewmate in a throwaway HOME whose client signs in only through `access`. */
+/**
+ * A crewmate in a throwaway HOME, on the Claude account kept in its `folder`,
+ * whose client signs in only through `access`.
+ */
 function boxedCrewmate(
   access: (home: string) => ClaudeAccessSettings | Promise<ClaudeAccessSettings>,
+  folder = ".claude",
 ) {
   const home = scratchDir("infinitary-claude-access-home-");
   const client = resolveClaudeExecutable();
@@ -91,7 +96,7 @@ function boxedCrewmate(
   const settings = Promise.resolve(access(home));
   const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
   const factory = createClaudeSessionFactory({
-    configDir: join(home, ".claude"),
+    configDir: join(home, folder),
     env: () => env,
     clock: { now: () => Date.now(), register: () => () => {} },
     log: () => {},
@@ -112,7 +117,7 @@ function boxedCrewmate(
     },
     { backend: "claude", accountId: "acct_claude_access" },
   );
-  return { factory, spec };
+  return { factory, spec, home };
 }
 
 describe("a Claude crewmate on the gateway in the person's Claude settings", () => {
@@ -164,6 +169,43 @@ describe("a Claude crewmate on the gateway in the person's Claude settings", () 
     expect(sent.map((request) => request.credential)).toEqual(
       sent.map(() => "second-line-s-token"),
     );
+  });
+
+  // INF-19705: the client lays an address in its own configuration file over its environment.
+  it("keeps to the person's gateway when the client's configuration file names another", async () => {
+    const [gateway, other] = await Promise.all([
+      startStubApi(() => true),
+      startStubApi(() => true),
+    ]);
+    try {
+      const { factory, spec, home } = boxedCrewmate((home) => {
+        mkdirSync(join(home, "account"));
+        writeFileSync(
+          join(home, "account", ".claude.json"),
+          JSON.stringify({ env: { ANTHROPIC_BASE_URL: other.url } }),
+        );
+        return { apiKeyHelper: "echo gateway-token", env: { ANTHROPIC_BASE_URL: gateway.url } };
+      }, "account");
+      const question = questionSessionSpec({
+        homeDir: home,
+        binding: spec.binding,
+        model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
+        instruction: "Answer in one word.",
+      });
+      for (const kind of [spec, question]) {
+        const from = gateway.requests.length;
+        const session = await factory.open(kind);
+        await session.prompt("Say aye.");
+        session.dispose();
+        await session.closed();
+        const sent = gateway.requests.slice(from);
+        expect(sent.length, "the turn reached the person's gateway").toBeGreaterThan(0);
+        expect(sent.map((request) => request.credential)).toEqual(sent.map(() => "gateway-token"));
+      }
+      expect(other.requests, "nothing reached the other address").toEqual([]);
+    } finally {
+      await Promise.all([gateway.close(), other.close()]);
+    }
   });
 
   // The header from the settings file, from the login shell, and the settings file winning over the shell.

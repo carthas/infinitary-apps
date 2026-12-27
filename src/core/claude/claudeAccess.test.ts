@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
 import {
@@ -420,6 +420,7 @@ describe("the person's Claude Code access as a client starts", () => {
   });
 
   it("rides the environment of the read that lists an account's models", async () => {
+    const home = scratchDir("infinitary-claude-access-home-");
     for (const platform of PLATFORMS) {
       on.platform = platform;
       for (const access of ACCESSES)
@@ -431,6 +432,7 @@ describe("the person's Claude Code access as a client starts", () => {
               timeoutMs: 5_000,
               timeoutText: "not in time",
               settings: access,
+              env: { HOME: home, USERPROFILE: home },
               factory: ({ options }) => {
                 opened = options;
                 return { close: () => {} };
@@ -443,6 +445,76 @@ describe("the person's Claude Code access as a client starts", () => {
             access,
             app,
           );
+        }
+    }
+  });
+
+  /**
+   * INF-19705: the client lays an address in its own configuration file over
+   * its environment and under its flag settings, so the person's address is
+   * a flag setting too where that file may set another, and only there.
+   *
+   * Bounded check: every content below in every place the client keeps that
+   * file, with and without a token command, on a Mac, Linux and Windows.
+   */
+  const ADDRESS = "https://llm-gateway.example.com/team-7f3a";
+  const setting = (env: Record<string, unknown>) => JSON.stringify({ numStartups: 3, env });
+  it.each([
+    { holds: "no file", text: undefined, flag: false },
+    { holds: "no variables", text: '{"numStartups":3}', flag: false },
+    { holds: "other variables", text: setting({ DISABLE_TELEMETRY: "1" }), flag: false },
+    { holds: "this address", text: setting({ ANTHROPIC_BASE_URL: ADDRESS }), flag: false },
+    {
+      holds: "another address",
+      text: setting({ ANTHROPIC_BASE_URL: "https://old-gateway.example.com" }),
+      flag: true,
+    },
+    { holds: "an empty address", text: setting({ ANTHROPIC_BASE_URL: "" }), flag: true },
+    { holds: "an address of null", text: setting({ ANTHROPIC_BASE_URL: null }), flag: true },
+    { holds: "half a file", text: '{"numStartups":3,"env":{"ANTHROPIC', flag: true },
+  ])("holds the address against a configuration file with $holds", async ({ text, flag }) => {
+    for (const platform of PLATFORMS) {
+      on.platform = platform;
+      for (const place of [
+        { file: ".claude.json" },
+        { file: "account/.claude.json", folder: "account" },
+        { file: ".claude/.config.json" },
+        { file: "account/.config.json", folder: "account" },
+      ])
+        for (const apiKeyHelper of COMMANDS) {
+          const home = scratchDir("infinitary-claude-access-config-");
+          mkdirSync(join(home, ".claude"));
+          mkdirSync(join(home, "account"));
+          if (text !== undefined) writeFileSync(join(home, place.file), text);
+          let opened: Options | undefined;
+          await withIdleClaudeQuery(
+            {
+              timeoutMs: 5_000,
+              timeoutText: "not in time",
+              settings: {
+                ...(apiKeyHelper ? { apiKeyHelper } : {}),
+                env: { ANTHROPIC_BASE_URL: ADDRESS },
+              },
+              ...(place.folder ? { configDir: join(home, place.folder) } : {}),
+              env: { HOME: home, USERPROFILE: home },
+              factory: ({ options }) => {
+                opened = options;
+                return { close: () => {} };
+              },
+            },
+            async () => {},
+          );
+          const start = startOf({
+            ...opened,
+            pathToClaudeCodeExecutable: "/usr/local/bin/claude",
+          });
+          const where = JSON.stringify({ platform, place, apiKeyHelper });
+          const at = start.args.indexOf("--settings");
+          const settings = at < 0 ? {} : JSON.parse(start.args[at + 1] ?? "");
+          expect(settings.env, where).toEqual(flag ? { ANTHROPIC_BASE_URL: ADDRESS } : undefined);
+          expect(start.env.ANTHROPIC_BASE_URL, where).toBe(ADDRESS);
+          if (platform !== "win32" && apiKeyHelper)
+            expect(start.args.join("\n"), where).not.toContain("gateway-token");
         }
     }
   });

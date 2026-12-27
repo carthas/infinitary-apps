@@ -6,6 +6,7 @@ import type { ClaudeAccessSource } from "@shared/claudeAccess";
 import { loginPathCapture } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { type ClaudeModePolicy, claudeModePolicy } from "./claudePermissionMode";
+import { claudeConfigFile, defaultClaudeConfigDir } from "./claudeQuota";
 
 /**
  * Claude access that is not a Claude subscription sign-in: a token command
@@ -54,6 +55,12 @@ export type ClaudeAccess = {
 export type ClaudeAccessSettings = {
   apiKeyHelper?: string;
   env?: { ANTHROPIC_BASE_URL?: string; ANTHROPIC_CUSTOM_HEADERS?: string };
+};
+
+/** Those settings for one client start (`accessForClient`). */
+export type ClientClaudeAccess = ClaudeAccessSettings & {
+  /** The client's own configuration file may set another address, over its environment's. */
+  addressOverridden?: true;
 };
 
 export type ClaudeAccessRead = {
@@ -293,6 +300,30 @@ export function accessFlagSettings(read: ClaudeAccessRead | undefined): ClaudeAc
 }
 
 /**
+ * The person's access settings for the client `env` starts. The client's own
+ * configuration file can hold environment variables too, which it lays over
+ * the environment it was started with and under its flag settings. A file
+ * that is there and cannot be read counts as setting another address: the
+ * token goes only where the person's settings send it.
+ */
+export async function accessForClient(
+  access: ClaudeAccessSettings | undefined,
+  env: NodeJS.ProcessEnv,
+): Promise<ClientClaudeAccess | undefined> {
+  const address = access?.env?.ANTHROPIC_BASE_URL;
+  if (address === undefined) return access;
+  const file = await claudeConfigFile(env.CLAUDE_CONFIG_DIR ?? defaultClaudeConfigDir(env), env);
+  let set: unknown;
+  try {
+    set = JSON.parse(await readFile(file, "utf8"))?.env?.ANTHROPIC_BASE_URL;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return access;
+    return { ...access, addressOverridden: true };
+  }
+  return set === undefined || set === address ? access : { ...access, addressOverridden: true };
+}
+
+/**
  * Holds the person's token command in the environment of a client on macOS
  * or Linux. A crewmate's own commands run without it
  * (`resources/axi-bin/infinitary-crew-shell`).
@@ -311,20 +342,24 @@ const TOKEN_COMMAND_FROM_ENV = `eval "$${CLAUDE_TOKEN_COMMAND_ENV}"`;
  * command, address and gateway headers in the client's environment, with one
  * flag setting that runs the command from there. On Windows that setting is
  * the command itself: `cmd.exe` expands variables once, so those a command
- * names would stay as written if it came out of another. The client lays its
- * organization's tier over both, so where that tier sets any of these, its
- * own wins.
+ * names would stay as written if it came out of another. An address the
+ * client's own configuration file would replace is a flag setting too. The
+ * client lays its organization's tier over both, so where that tier sets any
+ * of these, its own wins.
  */
-export function carriedAccess(access: ClaudeAccessSettings = {}): {
+export function carriedAccess(access: ClientClaudeAccess = {}): {
   env: NonNullable<ClaudeAccessSettings["env"]> & { [CLAUDE_TOKEN_COMMAND_ENV]?: string };
-  settings: { apiKeyHelper?: string };
+  settings: { apiKeyHelper?: string; env?: { ANTHROPIC_BASE_URL: string } };
 } {
   const { apiKeyHelper: command, env } = access;
-  if (command === undefined) return { env: { ...env }, settings: {} };
-  if (hostPlatform() === "win32") return { env: { ...env }, settings: { apiKeyHelper: command } };
+  const address = access.addressOverridden ? env?.ANTHROPIC_BASE_URL : undefined;
+  const settings = address === undefined ? {} : { env: { ANTHROPIC_BASE_URL: address } };
+  if (command === undefined) return { env: { ...env }, settings };
+  if (hostPlatform() === "win32")
+    return { env: { ...env }, settings: { ...settings, apiKeyHelper: command } };
   return {
     env: { ...env, [CLAUDE_TOKEN_COMMAND_ENV]: command },
-    settings: { apiKeyHelper: TOKEN_COMMAND_FROM_ENV },
+    settings: { ...settings, apiKeyHelper: TOKEN_COMMAND_FROM_ENV },
   };
 }
 

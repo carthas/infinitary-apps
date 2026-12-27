@@ -10,7 +10,7 @@ import { compactionNow, SESSION_COMPACTION } from "../session/compaction";
 import type { SessionCompaction, SessionSpec } from "../session/session";
 import type { BoundTool } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
-import { type ClaudeAccessSettings, carriedAccess } from "./claudeAccess";
+import { type ClientClaudeAccess, carriedAccess } from "./claudeAccess";
 import { claudeEnvFor } from "./claudeCli";
 import { type ClaudeClientExit, claudeClientSpawn } from "./claudeClientProcess";
 import {
@@ -209,7 +209,7 @@ type ClaudeSessionOptionsInput = {
    * their usage reporting setup goes to the app's receiver instead
    * (`claudeReporting.ts`).
    */
-  access?: ClaudeAccessSettings;
+  access?: ClientClaudeAccess;
   /**
    * The permission mode the client's policy allows this session to ask for
    * (`claudeRequestedMode`); bypass when left out.

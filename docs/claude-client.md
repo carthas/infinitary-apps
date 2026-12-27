@@ -689,6 +689,11 @@ and a crewmate's own commands run without the variable ("A crewmate's shell").
 On Windows that flag setting is the command itself,
 since `cmd.exe` expands variables once,
 so those a command names would stay as written if it came out of another.
+The client's own configuration file (`.claude.json`) can hold environment variables too,
+which it lays over the environment it was started with and under its flag settings.
+So where that file sets another address, or cannot be read,
+the address is a flag setting as well (`accessForClient`),
+and requests keep going where the person's settings send them.
 `claudeAccess.test.ts` holds this for every kind of session and for the read that lists an account's models.
 Two other parts of that file are read: a company's usage reporting setup, its `env` reporting keys and its `otelHeadersHelper`, which the app runs itself and passes on through its receiver (`docs/usage.md`, "A company's Claude Code setup"); and, when its `env` turns Amazon Bedrock on, the Bedrock address, region and profile an Amazon Bedrock sign-in starts from, and whether it skips AWS auth, never a key (`readClaudeBedrockSetup`, `docs/subscriptions-tab.md`, "Amazon Bedrock"); everything else in that file stays out.
 The organization's tier ranks above flag settings and the environment in the client, so where it sets any of these keys, its own wins.
