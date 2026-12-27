@@ -2,7 +2,7 @@ import type { Scenario } from "../mockProvider";
 import { calledTool } from "../providerRequest";
 
 /** What a task asks for when its crewmate's turn runs until the journey ends it. */
-export const HELD_CREW_PROMPT_MARKER = "work until told to finish";
+export const HELD_CREW_PROMPT_MARKER = "in ledger";
 
 /**
  * A crewmate at work: its first answer, a report, is kept back until the

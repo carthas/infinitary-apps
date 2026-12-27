@@ -173,8 +173,9 @@ export async function launchShortOnMemory(
     scenarios,
     userDataDir,
     withMockProvider: true,
+    deviceScaleFactor: 2,
     ...seeded,
-    env: { ...seeded.env, ...SHORT_TICK, INFINITARY_MEMORY_PRESSURE: pressure },
+    env: { ...seeded.env, ...SHORT_TICK, INFINITARY_MEMORY_PRESSURE: pressure, INFINITARY_DEVICE_NAME: "Mac mini" },
   });
   await declareProfile(app);
   const memory = await replayMemoryShort(app);
