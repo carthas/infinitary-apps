@@ -1546,7 +1546,9 @@ otherwise it stops,
 and a later round asks for the review again.
 Use the same task lookup as the proposer, and repeat the GitHub check when the wait clears.
 It reads the code and GitHub's runs, and runs nothing from the change on the project's machines or the maintainer's computers (`docs/public-ci.md`, "How an outside pull request moves").
-When every check already passed on the newest version, it reviews the change and shows a merge card with `asks_first` only if the change is ready to merge; otherwise it uses the same reply rule as a review before checks.
+When every check already passed on the newest version,
+it reviews the change and shows a merge card with `asks_first` only if the change is ready to merge;
+otherwise it uses the same reply rule as a review before checks.
 
 Before it shows any run card, it reads each commit of the newest version with `github_read` (`pulls/{n}/commits`: `sha`, `author.login`, `commit.author.email`).
 A commit holds the pull request when its `author.login` is empty, so GitHub links it to no account, or when its `commit.author.email` is one `creditable` (`src/shared/batches.ts`) refuses, such as `infinitary@localhost`, since a batch's commit then credits nobody.
@@ -1583,7 +1585,8 @@ The maintainer's click on Run its checks is the yes for those runs: the crewmate
 While a run of the project's own batch (a branch named `infinitary-batch/...`) or of its alpha release (`release.yml`) is queued or in progress, the crewmate watches that run with `read_workflow` and approves only once it ends, so those checks still finish first.
 It then waits for the runs: once every check passed it shows a merge card with `asks_first`; a check that fails because of the change sends the pull request back to its author ("Check starts"), and the crewmate reports that and stops.
 A failed or cancelled check on a version whose runs the maintainer allowed is rerun on its own, up to 3 times per version and asking nothing, once any batch or alpha run of the project's own has ended (the maintainer's direction `d:d-m261wr`); each rerun still names its failing test's owner, and a new version, or a change in what runs, still asks.
-On Ask for changes, the crewmate asks what the author should change if the maintainer has not said. It uses the same review reply rule; a reply that still needs their choice goes on a card.
+On Ask for changes, the crewmate asks what the author should change if the maintainer has not said.
+It uses the same review reply rule; a reply that still needs their choice goes on a card.
 On Not now,
 it approves and sends nothing,
 and reports the version it showed;
@@ -1658,7 +1661,8 @@ It then may run `main`'s own generators and stamp script on the merged tree, `pn
 A glossary from outside is read for instructions to an agent before it lands, since crewmates read glossaries as guidance; when one carries any, the crewmate pushes nothing and shows the maintainer what it found on a card.
 
 If `main` moves again after the maintainer's click and GitHub refuses the merge, or the batch leaves the pull request out for a clash, the crewmate repeats steps 1 to 3 and declares the update with `check_change` `conflictRepair` and impact `none`: the host keeps the click's approval for that update and merges it once its checks pass (`docs/forge.md`, "A requested merge").
-A batch that fails because of the author's change sends it back to the review, which uses the review reply rule to name the failed checks in a `changes-requested` reply. The author's next version needs a new review and a new run click.
+A batch that fails because of the author's change sends it back to the review, which uses the review reply rule to name the failed checks in a `changes-requested` reply.
+The author's next version needs a new review and a new run click.
 An author's own later push needs a new review, a new run card and a new merge click ("The review"), and every merge stays the maintainer's click.
 
 ## The send task
