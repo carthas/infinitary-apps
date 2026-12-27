@@ -176,7 +176,7 @@ function received({ id: _id, facts, ...end }: Answer): ProgramEnd {
  * process number before anything else happens. Its end is then waited for
  * here, as this file's opening says, so nothing that runs often belongs here.
  */
-export function startProgramHere(program: Program): ProgramRun & { pid: number | undefined } {
+export function startProgramInline(program: Program): ProgramRun & { pid: number | undefined } {
   // i18n-exempt: the thread's own source, which no person reads
   const make = new Function(`${CORE}\nreturn programs;`)() as (
     start: typeof spawn,

@@ -1,5 +1,5 @@
 import { hostPlatform } from "../platform";
-import { type ProgramEnd, startProgram, startProgramHere } from "../programThread";
+import { type ProgramEnd, startProgram, startProgramInline } from "../programThread";
 
 /**
  * One git process the host runs (`git.ts`), on the programs' thread
@@ -54,7 +54,7 @@ export async function runGitProcess(
       hostPlatform() !== "win32",
     ...(input === undefined ? {} : { input }),
   };
-  const here = onStart && startProgramHere(program);
+  const here = onStart && startProgramInline(program);
   const run = here ?? startProgram(program);
   let asked = false;
   let why: Error | undefined;
