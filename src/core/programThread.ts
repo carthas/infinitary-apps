@@ -23,7 +23,7 @@ import { hostEnv } from "./hostEnv";
  *   already collected, so a stop never reaches a stranger's process number.
  * - A program that talks both ways while it runs, or whose process number
  *   its caller needs at once, does not fit here and stays with its caller
- *   (docs/freeze-recorder.md, "Waiting to collect a program").
+ *   (docs/freeze-recorder.md, "Waiting to collect an ended program").
  */
 
 /** A program to run to its end. */
